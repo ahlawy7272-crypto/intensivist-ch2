@@ -201,14 +201,14 @@ h1{margin:2px 0 6px!important}
 .bgc{display:inline-flex;gap:8px;align-items:center}
 .mmcap{margin:6px 0 10px;padding:8px 10px;border-top:1px dashed var(--line)}
 .mmcap .bgrow{margin-bottom:6px}
-</style></head>
+</style><style>body.light .bknav{background:linear-gradient(#f3efe0,rgba(243,239,224,0))}html{background:#0b2a24}html:has(body.light){background:#f3efe0}#flPg,#qPg,.score{direction:ltr;unicode-bidi:isolate}</style></head>
 <body><div class="bknav"><div class="lks"><a class="lk" href="index.html">📖 فهرس الكتاب</a><a class="lk" href="ch1.html">الفصل الأول</a></div></div>
 <button class="tg" id="tg"></button>
 <div class="w">
 <h1>THE INTENSIVIST<br>الفصل الأول: المحاليل الوريدية <span class="en">(Parenteral Solutions)</span></h1>
 <div class="sub">شرح، ملخصات، جداول، كروت، وكويز</div>
 <div class="prog"><div class="row"><span id="pgSec"></span><span id="pgFc"></span><span id="pgQz"></span></div><div class="bar"><i id="pgBar"></i></div></div>
-<div class="srch"><input id="srch" type="search" placeholder="ابحث في الملف: Mannitol، Ceftriaxone، 72 ساعة..."><span id="srchN"></span></div>
+<div class="srch"><input id="srch" type="search" placeholder="ابحث في الملف: Mannitol، Ringer، 72 ساعة..."><span id="srchN"></span></div>
 <div class="tabs">
 <button class="on" data-t="exp">الشرح</button><button data-t="cmp">جداول</button><button data-t="kn">أرقام</button><button data-t="fl">الكروت</button><button data-t="qz">الكويز</button><button data-t="ms">دفتر الغلطات</button>
 </div>
@@ -770,9 +770,9 @@ const SUN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="c
 const MOON='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
 const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(LS+k))??d}catch(e){return d}};
 const jset=(k,v)=>localStorage.setItem(LS+k,JSON.stringify(v));
-function setT(l){document.body.classList.toggle('light',l);tg.innerHTML=(l?MOON+' ليلي':SUN+' نهاري');localStorage.setItem(LS+'theme',l?'l':'d')}
+function setT(l){document.body.classList.toggle('light',l);tg.innerHTML=(l?MOON+' ليلي':SUN+' نهاري');localStorage.setItem('intensivist_theme',l?'l':'d')}
 tg.onclick=()=>setT(!document.body.classList.contains('light'));
-setT(localStorage.getItem(LS+'theme')==='l');
+setT(localStorage.getItem('intensivist_theme')==='l');
 function showTab(t){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
 document.querySelectorAll('.mo').forEach(m=>m.classList.toggle('on',m.id===t));$('audioBar').style.display=(t==='exp')?'':'none';stopA();
 if(t==='ms')mshow();}
@@ -802,8 +802,8 @@ let done=jget('done',{});
 cards.forEach((c,i)=>{const h=c.querySelector('h2');const b=document.createElement('button');b.className='donebtn';b.textContent='خلصت القسم';
 b.onclick=()=>{done[i]=!done[i];jset('done',done);paint()};h.appendChild(b);c._b=b;c.dataset.i=i;});
 function paint(){let n=0;cards.forEach((c,i)=>{const d=!!done[i];if(d)n++;c.classList.toggle('isdone',d);c._b.classList.toggle('on',d);c._b.textContent=d?'تم':'خلصت القسم'});
-$('pgSec').textContent='الشرح: '+n+' / '+cards.length;
-const fs=jget('flash',{});const kc=Object.values(fs).filter(x=>x==='k').length;$('pgFc').textContent='كروت: '+kc+' / '+FC.length;
+$('pgSec').textContent='الشرح: \u2066'+n+' / '+cards.length+'\u2069';
+const fs=jget('flash',{});const kc=Object.values(fs).filter(x=>x==='k').length;$('pgFc').textContent='كروت: \u2066'+kc+' / '+FC.length+'\u2069';
 const best=jget('best',0);$('pgQz').textContent='أفضل كويز: '+best+'%';
 $('pgBar').style.width=Math.round(((n/cards.length)+(kc/FC.length)+(best/100))/3*100)+'%';}
 // ---- search
@@ -852,7 +852,7 @@ let mode='all',list=[],qi=0,qScore=0,qDone=false;
 function build(m){mode=m;qi=0;qScore=0;
 if(m==='all')list=QZ.map((q,i)=>i);
 else if(m==='case')list=QZ.map((q,i)=>i).filter(i=>QZ[i].c);
-else if(m==='rand'){const a=QZ.map((q,i)=>i).filter(i=>!QZ[i].c);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}list=a.slice(0,10)}
+else if(m==='rand'){const a=QZ.map((q,i)=>i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}list=a.slice(0,10)}
 else list=Object.keys(sr).filter(k=>sr[k].due<=Date.now()).map(Number);
 document.querySelectorAll('.modes button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));qshow();}
 document.querySelectorAll('.modes button').forEach(b=>b.onclick=()=>build(b.dataset.m));
@@ -933,5 +933,5 @@ const _pp=paint;paint=function(){_pp();gPaint()};
 gPaint();
 paint();build('all');
 </script>
-<script>(function(){const t=document.getElementById("tg"),b=document.querySelector(".bknav");if(t&&b)b.appendChild(t)})()</script></body>
+<script>(function(){const t=document.getElementById("tg"),b=document.querySelector(".bknav");if(t&&b)b.appendChild(t)})()</script><script>try{var _b=document.querySelector('[data-m=rand]'),_n=QZ.length;if(_b&&_n<10)_b.textContent=_n+' عشوائي'}catch(e){}</script></body>
 </html>
