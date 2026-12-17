@@ -19,7 +19,7 @@
 
 | # | القسم في الكتاب | صفحات الكتاب | الموضوعات / الملفات الجديدة | الحالة |
 |---|---|---|---|---|
-| 1 | Refrigerator Drugs | ص 36–52 | `topics/blood-thinners/index.html` (أدوية السيولة ص 36–37) + باقي أقسام الثلاجة | للمراجعة (الموضوع 1) |
+| 1 | Refrigerator Drugs | ص 36–52 | **الموضوع 1:** `topics/blood-thinners/index.html` (ص 36–37)<br>**الموضوع 2:** `topics/insulin/index.html` (ص 38) | للمراجعة (الموضوع 1 و 2) |
 | 2 | Antibiotics in ICU | ص 53–62 | — | قادم |
 | 3 | Emergency Drugs | ص 63–71 | — | قادم |
 | 4 | Narcotics | ص 72 | — | قادم |
@@ -44,6 +44,8 @@
 | F-05 | Substance B vs P | هل المقصود substance B أم substance P | مفتوحة | — |
 | F-06 | Perfalgan | جملة "حرارة أقل من 38" | مفتوحة | — |
 | F-07 | Heparin Lithium (ص 36) | الكتاب ذكره ضمن أمثلة الهيبارين الدوائية، لكن عملياً يُستخدم كمضاد تجلط في أنابيب سحب الدم المعملية | مفتوحة | — |
+| F-08 | Novorapid (ص 38) | الكتاب وضعه تحت `Short Acting Insulin`، بينما عملياً في الفارما `Novorapid (Insulin Aspart)` يُصنف `Rapid Acting` | مفتوحة | — |
+| F-09 | Rapid Acting Duration (ص 38) | الكتاب ذكر `Duration: 30–90 Min`، بينما عملياً ده وقت الذروة (`Peak`) والـ `Duration` حوالي 3–5 ساعات | مفتوحة | — |
 
 ---
 
