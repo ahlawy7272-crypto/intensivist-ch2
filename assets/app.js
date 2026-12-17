@@ -8,20 +8,20 @@ function setT(l){document.body.classList.toggle('light',l);tg.innerHTML=(l?MOON+
 tg.onclick=()=>setT(!document.body.classList.contains('light'));
 setT(localStorage.getItem('intensivist_theme')==='l');
 function showTab(t){document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
-document.querySelectorAll('.mo').forEach(m=>m.classList.toggle('on',m.id===t));$('audioBar').style.display=(t==='exp')?'':'none';stopA();
+document.querySelectorAll('.mo').forEach(m=>m.classList.toggle('on',m.id===t));if($('audioBar'))$('audioBar').style.display=(t==='exp')?'':'none';stopA();
 if(t==='ms')mshow();}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.t));
 // ---- audio
 let cur=null,curBtn=null,curSeg=0,playAll=false,rate=1;
 const segs=[...document.querySelectorAll('.play')].map(b=>parseInt(b.dataset.seg)).filter(n=>AUDIO[String(n)]).sort((a,b)=>a-b);
 document.querySelectorAll('.play').forEach(b=>{if(!AUDIO[b.dataset.seg])b.remove();});
-if(!segs.length)$('playAll').style.display='none';
+if(!segs.length&&$('playAll'))$('playAll').style.display='none';
 document.querySelectorAll('.spd').forEach(b=>b.onclick=()=>{document.querySelectorAll('.spd').forEach(x=>x.classList.remove('on'));b.classList.add('on');rate=parseFloat(b.dataset.s);if(cur)cur.playbackRate=rate;});
-function stopA(){if(cur){cur.pause();cur=null}if(curBtn){curBtn.textContent='تشغيل';curBtn=null}playAll=false;$('playAll').textContent='▶▶';}
+function stopA(){if(cur){cur.pause();cur=null}if(curBtn){curBtn.textContent='تشغيل';curBtn=null}playAll=false;if($('playAll'))$('playAll').textContent='▶▶';}
 function playSeg(n,btn){
 if(!AUDIO[String(n)])return;
 if(cur&&curSeg===n){stopA();return}
-{const pa=playAll;stopA();playAll=pa;if(pa)$('playAll').textContent='⏸';}
+{const pa=playAll;stopA();playAll=pa;if(pa&&$('playAll'))$('playAll').textContent='⏸';}
 cur=new Audio('data:audio/mpeg;base64,'+AUDIO[String(n)]);cur.playbackRate=rate;curSeg=n;curBtn=btn;if(btn)btn.textContent='⏸';
 cur.onended=()=>{if(curBtn)curBtn.textContent='تشغيل';
 const nx=segs.find(x=>x>n);
@@ -29,7 +29,7 @@ if(playAll&&nx){playSeg(nx,document.querySelector('.play[data-seg="'+nx+'"]'));}
 else if(playAll){stopA();}else{cur=null;curBtn=null;}};
 cur.play();}
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>playSeg(parseInt(b.dataset.seg),b));
-$('playAll').onclick=()=>{if(playAll||cur){stopA();return}if(!segs.length)return;playAll=true;$('playAll').textContent='⏸';playSeg(segs[0],document.querySelector('.play[data-seg="'+segs[0]+'"]'));};
+if($('playAll'))$('playAll').onclick=()=>{if(playAll||cur){stopA();return}if(!segs.length)return;playAll=true;$('playAll').textContent='⏸';playSeg(segs[0],document.querySelector('.play[data-seg="'+segs[0]+'"]'));};
 // ---- sections: done buttons + progress
 const cards=[...document.querySelectorAll('#exp .card')];
 let done=jget('done',{});
@@ -47,7 +47,7 @@ function markIn(el,q){const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT,
 const nodes=[];while(w.nextNode())nodes.push(w.currentNode);let cnt=0;const lq=q.toLowerCase();
 nodes.forEach(n=>{const t=n.nodeValue;const i=t.toLowerCase().indexOf(lq);if(i<0)return;cnt++;const f=document.createDocumentFragment();
 f.append(t.slice(0,i));const m=document.createElement('mark');m.textContent=t.slice(i,i+q.length);f.append(m,t.slice(i+q.length));n.replaceWith(f);});return cnt;}
-srch.oninput=()=>{const q=srch.value.trim();const groups=[...document.querySelectorAll('#exp .card')];
+if(srch)srch.oninput=()=>{const q=srch.value.trim();const groups=[...document.querySelectorAll('#exp .card')];
 groups.forEach(g=>{clearMarks(g);g.style.display=''});
 if(!q){$('srchN').textContent='';return}
 let tot=0,firstTab=null;
@@ -63,13 +63,13 @@ let fli=0,flip=false,revOnly=false,order=FC.map((c,i)=>i);
 let fstate=jget('flash',{});
 function fsave(){jset('flash',fstate);paint()}
 function fdeck(){return revOnly?order.filter(i=>fstate[i]==='r'):order}
-function fshow(){const d=fdeck();
+function fshow(){if(!$('fc'))return;const d=fdeck();
 if(!d.length){$('fc').innerHTML='مفيش كروت هنا. غيّر الفلتر أو صفّر الكروت.';$('flPg').textContent='';$('flBar').style.width='0';return}
 if(fli>=d.length)fli=0;const i=d[fli],c=FC[i];
 $('fc').innerHTML='<div><span class="side">'+(flip?'الإجابة':'السؤال، دوس عشان تقلب')+'</span>'+c[flip?1:0]+'</div>';
 $('flPg').textContent=(fli+1)+' / '+d.length+(fstate[i]==='k'?'  (عرفتها)':fstate[i]==='r'?'  (راجعني)':'');
 $('flBar').style.width=((fli+1)/d.length*100)+'%';}
-$('fc').onclick=()=>{flip=!flip;fshow()};
+if($('fc')){$('fc').onclick=()=>{flip=!flip;fshow()};
 $('flNext').onclick=()=>{fli++;flip=false;fshow()};
 $('flPrev').onclick=()=>{if(fli>0)fli--;flip=false;fshow()};
 $('flKnow').onclick=()=>{const d=fdeck();if(!d.length)return;fstate[d[fli]]='k';fsave();fli++;flip=false;fshow()};
@@ -77,7 +77,7 @@ $('flRev').onclick=()=>{const d=fdeck();if(!d.length)return;fstate[d[fli]]='r';f
 $('flRevOnly').onclick=e=>{revOnly=!revOnly;e.target.classList.toggle('on',revOnly);fli=0;flip=false;fshow()};
 $('flShuf').onclick=()=>{for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}fli=0;flip=false;fshow()};
 $('flReset').onclick=()=>{fstate={};fsave();fli=0;flip=false;fshow()};
-fshow();
+fshow();}
 // ---- quiz with spaced repetition of mistakes
 const DAY=86400000,STEPS=[0,1*DAY,3*DAY,7*DAY];
 let sr=jget('sr',{});           // {qid:{lv,due}}
@@ -138,10 +138,10 @@ window.addEventListener('popstate',()=>goHome());
 document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>openPage(+b.dataset.i));
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(history.state&&history.state.p!=null)history.back();else goHome()});
 const _paint=paint;paint=function(){_paint();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('dn',!!done[+t.dataset.i]))};
-const _si=srch.oninput;srch.oninput=()=>{document.body.classList.toggle('sq',!!srch.value.trim());_si();};
+const _si=srch.oninput;if(srch)srch.oninput=()=>{document.body.classList.toggle('sq',!!srch.value.trim());_si();};
 const _ps=playSeg;playSeg=function(n,btn){const c=document.querySelector('.play[data-seg="'+n+'"]');if(c){const i=cards.indexOf(c.closest('.card'));if(i>=0&&i!==curI)goSec(i,true);}_ps(n,btn)};
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>playSeg(parseInt(b.dataset.seg),b));
-$('playAll').onclick=()=>{if(playAll||cur){stopA();return}const mine=curI>=0?cards[curI].querySelector('.play'):null;const first=mine?parseInt(mine.dataset.seg):segs[0];playAll=true;$('playAll').textContent='⏸';playSeg(first,document.querySelector('.play[data-seg="'+first+'"]'));};
+if($('playAll'))$('playAll').onclick=()=>{if(playAll||cur){stopA();return}const mine=curI>=0?cards[curI].querySelector('.play'):null;const first=mine?parseInt(mine.dataset.seg):segs[0];playAll=true;$('playAll').textContent='⏸';playSeg(first,document.querySelector('.play[data-seg="'+first+'"]'));};
 goSec(-1,true);
 
 // ---- floating glass bottom bar
