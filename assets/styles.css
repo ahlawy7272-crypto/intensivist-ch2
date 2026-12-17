@@ -166,7 +166,6 @@ mark{background:rgba(223,168,78,.45);color:inherit;border-radius:3px;padding:0 2
 .bf.no .nb{height:130px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:8px;font-weight:700;direction:ltr;padding:4px}
 details.orig{margin:6px 0 12px}details.orig summary{cursor:pointer;color:var(--gold);font-size:13px}details.orig img{width:100%;margin-top:8px;border-radius:8px}
 
-.prog,.srch,.sub,.srch.on,#audioBar{display:none!important}
 .gbar .gi.ac{display:none!important}
 .w h1{text-align:center;margin:6px 0 14px!important;line-height:1.4}
 .w h1 span{display:block;white-space:nowrap}
@@ -333,3 +332,16 @@ body.light .bknav{background:linear-gradient(#f3efe0,rgba(243,239,224,0))}html{b
 .idxcard{display:block;background:var(--card2);border:1.5px solid var(--gold);border-radius:14px;padding:16px;color:var(--txt);text-decoration:none}
 .idxcard h2{margin:0 0 4px;color:var(--gold);font-size:17px}
 .idxcard p{margin:0;font-size:13.5px;color:var(--mut)}
+/* Topic components: tables, flags, and prev/next navigation */
+.flagbox{margin:14px 0;padding:12px 14px;border:1.5px dashed var(--bad);border-radius:12px;background:rgba(229,72,77,.08)}
+.flagbox .flgh{color:var(--bad);font-weight:700;font-size:14.5px;margin-bottom:4px}
+.flagbox p{margin:0;font-size:14px;line-height:1.9}
+.tblwrap{overflow-x:auto;margin:10px 0;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--line)}
+.dtbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.dtbl th,.dtbl td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top;word-break:break-word}
+.dtbl th:last-child,.dtbl td:last-child{border-inline-end:0}
+.dtbl tr:last-child td{border-bottom:0}
+.dtbl th{background:var(--card2);color:var(--gold);font-weight:700}
+.topicnav{display:flex;justify-content:space-between;gap:10px;margin:20px 0 8px;flex-wrap:wrap}
+.topicnav a{flex:1 1 140px;text-align:center;padding:10px 12px;border:1.5px solid var(--gold);border-radius:12px;color:var(--gold);text-decoration:none;font-size:13.5px;font-weight:700;background:var(--card2)}
+.topicnav a:hover{background:rgba(223,168,78,.14)}

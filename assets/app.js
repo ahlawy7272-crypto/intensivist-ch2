@@ -159,3 +159,21 @@ gPaint();
 paint();build('all');
 
 (function(){const t=document.getElementById("tg"),b=document.querySelector(".bknav");if(t&&b)b.appendChild(t)})()
+(function(){
+  const IC={
+    syr:'<path d="M3 21l4-4"/><path d="M7 17l-1.5-1.5 9.5-9.5 3 3-9.5 9.5z"/><path d="M13 8l3 3M17 4l3 3M15 6l3 3"/>',
+    vial:'<path d="M9 3h6M10 3v3M14 3v3"/><path d="M8.5 6h7v13a2 2 0 0 1-2 2h-3a2 2 0 0 1-2-2z"/><path d="M8.5 12h7"/>',
+    pen:'<rect x="8.5" y="2" width="7" height="5" rx="1"/><path d="M7.5 7h9v12l-4.5 3-4.5-3z"/><path d="M10 11h4M10 14h4"/>',
+    drop:'<path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/>',
+    clot:'<circle cx="12" cy="12" r="8.5" stroke-dasharray="3 3"/><circle cx="12" cy="12" r="3.2"/>',
+    book:'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>'
+  };
+  document.querySelectorAll('#home .tile').forEach(t=>{
+    if(t.querySelector('.ti')) return;
+    const k=t.dataset.ico||'vial';
+    const s=document.createElement('span');
+    s.className='ti';
+    s.innerHTML='<svg class="ic" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(IC[k]||IC.vial)+'</svg>';
+    t.insertBefore(s,t.firstChild);
+  });
+})();
