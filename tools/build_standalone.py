@@ -1,5 +1,7 @@
-"""Bundle an HTML page that links assets/ (or ../../assets/) into a single self-contained HTML file."""
+"""Bundle an HTML page that links assets/ and local img/ into a single self-contained HTML file."""
 
+import base64
+import mimetypes
 import pathlib
 import re
 import sys
@@ -8,6 +10,7 @@ import sys
 def inline_assets(src_path: pathlib.Path, out_path: pathlib.Path) -> None:
     repo_root = pathlib.Path(__file__).resolve().parent.parent
     assets_dir = repo_root / "assets"
+    topic_dir = src_path.parent
     html = src_path.read_text(encoding="utf-8")
 
     for css_name in ("fonts.css", "styles.css"):
@@ -21,6 +24,17 @@ def inline_assets(src_path: pathlib.Path, out_path: pathlib.Path) -> None:
         js_pattern = re.compile(r'<script\s+src="(?:\.\./)*assets/app\.js"\s*></script>')
         html = js_pattern.sub(lambda _: f"<script>\n{js_asset.read_text(encoding='utf-8')}</script>", html)
 
+    def _replace_img(m: re.Match) -> str:
+        rel = m.group(1)
+        img_file = (topic_dir / rel).resolve()
+        if not img_file.exists():
+            return m.group(0)
+        mime, _ = mimetypes.guess_type(str(img_file))
+        mime = mime or "image/jpeg"
+        b64 = base64.b64encode(img_file.read_bytes()).decode("ascii")
+        return f'src="data:{mime};base64,{b64}"'
+
+    html = re.sub(r'src="(img/[^"]+)"', _replace_img, html)
     out_path.write_text(html, encoding="utf-8")
 
 
