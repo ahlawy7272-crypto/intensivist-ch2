@@ -28,14 +28,14 @@
       <span>1. أدوية الثلاجة (Refrigerator Drugs)</span>
       <span class="pgtag">p. 36–52</span>
     </div>
-    <a class="idxcard" href="topics/blood-thinners/index.html">
+    <a class="idxcard" href="topics/blood-thinners/index.html" data-ls="intensivist_ch2_01_">
       <div class="rowh">
         <h2>أدوية السيولة (Anticoagulants &amp; Thrombolytics)</h2>
         <span class="badge ok">متاح الآن</span>
       </div>
       <p>مضادات التجلط (الهيبارين ومشتقاته) ومذيبات الجلطات (Streptokinase &amp; Alteplase) · ص 36–37</p>
     </a>
-    <a class="idxcard" href="topics/insulin/index.html">
+    <a class="idxcard" href="topics/insulin/index.html" data-ls="intensivist_ch2_02_insulin_">
       <div class="rowh">
         <h2>الإنسولين (Insulin)</h2>
         <span class="badge ok">متاح الآن</span>
@@ -111,6 +111,17 @@
 
 <script>
 const AUDIO={},LS="intensivist_ch2_idx_",FC=[],QZ=[];
+document.querySelectorAll('.idxcard[data-ls]').forEach(c=>{
+  try{
+    const k=c.dataset.ls;
+    const sec=JSON.parse(localStorage.getItem(k+'sec')||'[]').length;
+    const qz=Object.keys(JSON.parse(localStorage.getItem(k+'qz')||'{}')).length;
+    if(sec>0||qz>0){
+      const b=c.querySelector('.badge');
+      if(b)b.textContent='✓ تمت المذاكرة ('+qz+' سؤال)';
+    }
+  }catch(e){}
+});
 </script>
 <script src="assets/app.js"></script>
 </body>
