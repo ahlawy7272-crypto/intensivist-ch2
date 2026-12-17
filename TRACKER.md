@@ -19,7 +19,7 @@
 
 | # | القسم في الكتاب | صفحات الكتاب | الموضوعات / الملفات الجديدة | الحالة |
 |---|---|---|---|---|
-| 1 | Refrigerator Drugs | ص 36–52 | **الموضوع 1:** `topics/blood-thinners/index.html` (ص 36–37)<br>**الموضوع 2:** `topics/insulin/index.html` (ص 38) | للمراجعة (الموضوع 1 و 2) |
+| 1 | Refrigerator Drugs | ص 36–52 | **الموضوع 1:** `topics/blood-thinners/index.html` (ص 36–37)<br>**الموضوع 2:** `topics/insulin/index.html` (ص 38)<br>**الموضوع 3:** `topics/anemia/index.html` (ص 39–40) | للمراجعة (1، 2، 3) |
 | 2 | Antibiotics in ICU | ص 53–62 | — | قادم |
 | 3 | Emergency Drugs | ص 63–71 | — | قادم |
 | 4 | Narcotics | ص 72 | — | قادم |
