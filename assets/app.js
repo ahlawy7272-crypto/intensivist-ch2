@@ -138,7 +138,7 @@ window.addEventListener('popstate',()=>goHome());
 document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>openPage(+b.dataset.i));
 document.querySelectorAll('.back').forEach(b=>b.onclick=()=>{if(history.state&&history.state.p!=null)history.back();else goHome()});
 const _paint=paint;paint=function(){_paint();document.querySelectorAll('.tile').forEach(t=>t.classList.toggle('dn',!!done[+t.dataset.i]))};
-const _si=srch.oninput;if(srch)srch.oninput=()=>{document.body.classList.toggle('sq',!!srch.value.trim());_si();};
+const _si=srch?srch.oninput:null;if(srch)srch.oninput=()=>{document.body.classList.toggle('sq',!!srch.value.trim());_si();};
 const _ps=playSeg;playSeg=function(n,btn){const c=document.querySelector('.play[data-seg="'+n+'"]');if(c){const i=cards.indexOf(c.closest('.card'));if(i>=0&&i!==curI)goSec(i,true);}_ps(n,btn)};
 document.querySelectorAll('.play').forEach(b=>b.onclick=()=>playSeg(parseInt(b.dataset.seg),b));
 if($('playAll'))$('playAll').onclick=()=>{if(playAll||cur){stopA();return}const mine=curI>=0?cards[curI].querySelector('.play'):null;const first=mine?parseInt(mine.dataset.seg):segs[0];playAll=true;$('playAll').textContent='⏸';playSeg(first,document.querySelector('.play[data-seg="'+first+'"]'));};
@@ -150,7 +150,7 @@ const gsc=$('gsc');const _T=Object.fromEntries([...document.querySelectorAll('.t
 TABS.forEach(([t,l])=>{const b=document.createElement('button');b.className='gi tb';b.dataset.t=t;b.textContent=l;b.onclick=()=>{showTab(t);if(t==='exp')goSec(-1);window.scrollTo({top:0,behavior:'smooth'})};gsc.appendChild(b)});
 [['search','بحث']].forEach(([k,l])=>{const b=document.createElement('button');b.className='gi ac';b.textContent=l;
 b.onclick=()=>{if(k==='search'){showTab('exp');window.scrollTo({top:0,behavior:'smooth'});document.querySelector('.srch').classList.add('on');srch.focus();}else{showTab('exp');goSec(N-1,true);const e=$('cR');if(e)e.closest('.calc').scrollIntoView({behavior:'smooth',block:'center'});}};gsc.appendChild(b)});
-function gPaint(){const act=document.querySelector('.mo.on').id;gsc.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===act));
+function gPaint(){const _mo=document.querySelector('.mo.on');if(!_mo)return;const act=_mo.id;gsc.querySelectorAll('.tb').forEach(b=>b.classList.toggle('on',b.dataset.t===act));
 const on=gsc.querySelector('.gi.on');if(on){const l=on.offsetLeft-gsc.clientWidth/2+on.clientWidth/2;gsc.scrollTo({left:l,behavior:'smooth'})}}
 const _st=showTab;showTab=function(t){_st(t);gPaint()};
 const _gs=goSec;goSec=function(i,k){_gs(i,k);gPaint()};
@@ -158,7 +158,7 @@ const _pp=paint;paint=function(){_pp();gPaint()};
 gPaint();
 paint();build('all');
 
-(function(){const t=document.getElementById("tg"),b=document.querySelector(".bknav");if(t&&b)b.appendChild(t)})()
+(function(){const t=document.getElementById("tg"),b=document.querySelector(".bknav");if(t&&b)b.appendChild(t)})();
 (function(){
   const IC={
     syr:'<path d="M3 21l4-4"/><path d="M7 17l-1.5-1.5 9.5-9.5 3 3-9.5 9.5z"/><path d="M13 8l3 3M17 4l3 3M15 6l3 3"/>',
