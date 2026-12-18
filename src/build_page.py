@@ -20,10 +20,21 @@ sys.path.insert(0, "/workspace/build")
 sys.path.insert(0, "/workspace/site/src")
 
 B = "/workspace/build"
+SRC = os.path.dirname(os.path.abspath(__file__))
+
+
+def _eng(name):
+    """Engine parts live in src/ so the repo carries the full source; fall back to build/."""
+    p = os.path.join(SRC, name)
+    if not os.path.exists(p):
+        p = os.path.join(B, name)
+    return open(p, encoding="utf-8").read()
+
+
 CSS = open(B + "/all.css", encoding="utf-8").read()
-PREFIX = open(B + "/engine_prefix.js", encoding="utf-8").read()
-BETWEEN = open(B + "/engine_between.js", encoding="utf-8").read()
-SUFFIX = open(B + "/engine_suffix.js", encoding="utf-8").read()
+PREFIX = _eng("engine_prefix.js")
+BETWEEN = _eng("engine_between.js")
+SUFFIX = _eng("engine_suffix.js")
 S0 = open(B + "/s0.js", encoding="utf-8").read()
 S2 = open(B + "/s2.js", encoding="utf-8").read()
 S3 = open(B + "/s3.js", encoding="utf-8").read()
