@@ -108,6 +108,12 @@ CARDS.append(dict(
         ("10 أ", EN("Infuse TPN for 1st hour at rate 50–80 ml/h then gradually increased over 24 hours.")),
         ("10 ب", EN("One to two hours prior to end of TPN cycle, decrease rate of TPN infusion to half.")),
     ],
+    flag=[
+        "الكتاب بيقول إن الـ cycled TPN بتزيد بالتدريج على مدار 24 ساعة، لكن الـ cycled TPN في الأصل دورة أقصر: من 12 لـ 16 ساعة (وكتير منها بالليل).",
+        "الـ 24 ساعة دي وصف التدرّج في التغذية المستمرة (continuous PN) اللي بتشتغل 24 ساعة، مش طول دورة الـ cycled TPN.",
+        "وفي الـ cycled TPN بيكون فيه تدرّج في البداية والنهاية (زي تنصيف السرعة قبل النهاية بساعة أو ساعتين اللي في خطوة 10 ب).",
+    ],
+    flag_src="المصدر: ASPEN Parenteral Nutrition Safety Consensus Recommendations (2014) + WA Country Health Service — Adult Central Parenteral Nutrition Procedure (cyclic PN: 12–16 ساعة، غالباً بالليل)",
     rfl=["أول ساعة: 50–80 مل/ساعة.",
          "بعدها زيادة تدريجية.",
          "قبل النهاية بساعة أو ساعتين: السرعة تبقى النص."],
@@ -132,6 +138,7 @@ CARDS.append(dict(
         "في آخر التغذية اقفل المضخة، واقفل الأنبوب الوريدي (" + EN("IV tube") + ").",
         "بعدها اعمل " + EN("heparin") + " للقسطرة وكل الـ " + EN("multi lumens") + " كل " + EN("24") + " ساعة.",
         "شيل الجوانتي واغسل إيديك، ووثّق: التاريخ والوقت ونوع المحلول ومعدل التسريب في الساعة.",
+        "ملاحظة صغيرة: الكتاب مكتوب فيه " + EN("evey 24 hours") + " — ده خطأ مطبعي في الأصل، والصواب " + EN("every") + ".",
     ],
     rows=[
         ("11", EN("At the end of TPN infusion turn off infusion pump, clamp IV tube.")),
