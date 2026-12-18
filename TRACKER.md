@@ -423,4 +423,7 @@
 | `lab107.html` | Crash Cart — ص 298 | التقسيم: Three parts + Two sides. الجزء العلوي (Large Equipment، AMBU bag، Face Mask، Oxygen Tubing)، و5 أدراج: أدوية الطوارئ، مستلزمات الـ IV، أدوات الـ Airway، Instruments Trays، القساطر والأنابيب. 6 كروت، 11 فلاش كارد، 12 سؤال. |
 | `lab108.html` | Crash Cart — Sides — ص 299 | الجزء السفلي (محاليل + Sphygmomanometer Cuffs)، والجانبين (شمال: CPR Board، يمين: Portable Oxygen Cylinder ومكان فارغ الأدوية)، وفحص العربة كل شيفت. 3 كروت مع صورة العربة، 8 فلاش كارد، 10 أسئلة. |
 | `lab109.html` | Pressure Injury — ص 300 | المصطلح (NPUAP → Pressure Injury)، التعريف والميكانيزم، وعوامل الخطر الخمسة في جدول الكتاب. 6 كروت، 12 فلاش كارد، 11 سؤال. |
+| `lab110.html` | Top Sites for Pressure Injuries — ص 301 | 8 مواقع (Occipital، Behind the Ears، Shoulders، Elbows، Sacral area، Hips، Inside of the knees، Heels and Ankles) + مواقع وضعية الجانب والاستلقاء من الرسم. 3 كروت مع صورتين، 8 فلاش كارد، 10 أسئلة. |
+| `lab111.html` | Stages of Pressure Injury — ص 302 | Stage 1 (احمرار، skin intact)، 2 (Partial loss of dermis + blisters)، 3 (FULL loss، العظم NOT visible)، 4 (عظم وعضل وأوتار وأربطة ظاهرة) + جدول مقارنة. 5 كروت بأربع صور، 11 فلاش كارد، 11 سؤال. |
+| `lab112.html` | Stages — Diagram — ص 303 | رسم طبقات الجلد (Epidermis، Dermis، Subcutaneous fat، Soft tissue، Bone) والدرجات الأربع عليه، وبوكس "ملاحظات بخط اليد في الكتاب" لنوتة البيتادين 10%. 3 كروت، 8 فلاش كارد، 8 أسئلة. |
 | — | غلاف الفصل الثامن (Chapter 8 — Miscellaneous) — ص 290/غلاف | صفحة غلاف بدون محتوى؛ اتعمل لها ch8.html كفهرس للفصل، زي باقي الفصول. |
