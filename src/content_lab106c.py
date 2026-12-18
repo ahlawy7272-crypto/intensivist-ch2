@@ -1,0 +1,197 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="1", ico="syr",
+    title="خطوط الوريد (IV lines)",
+    tile_label="IV lines",
+    key="lab106_iv",
+    dc_head="IV lines",
+    paras=[
+        EN("Peripheral") + ": التغيير كل " + EN("72 hour") + " هو الموصى بيه، بس لو مفيش دليل على التهاب وريد موضعي (" + EN("localized phlebitis") + ") — ألم واحمرار وتورم حوالين مكان الإدخال — ينفع تسبها مكانها.",
+        EN("Central line") + ": كل " + EN("15 days") + " موصى بيها، والدراسات الجديدة بتقول إن التغيير الروتيني مش بيقلل فرصة العدوى المرتبطة بالقسطرة، وكمان لو لقيت احمرار حوالين مكان الإدخال (الاحمرار لوحده مش دليل عدوى).",
+        EN("Arterial line") + ": تتغير لو فيه علامات ضعف ترشيح (" + EN("inadequate perfusion") + ") أو علامات عدوى.",
+    ],
+    rows=[
+        (EN("Peripheral"), "كل " + EN("72 hour") + "، أو تسبها لو مفيش علامات التهاب وريد."),
+        (EN("Central line"), "كل " + EN("15 days") + "، والتغيير الروتيني مش بيقلل العدوى."),
+        (EN("Arterial line"), "لو فيه علامات ضعف ترشيح أو عدوى."),
+    ],
+    rfl=["Peripheral: كل 72 ساعة أو حسب الحاجة.",
+         "Central: كل 15 يوم.",
+         "Arterial: عند علامات ضعف الترشيح أو العدوى."],
+    prec=["اتأكد من علامات الالتهاب الموضعي.",
+          "اتأكد من تاريخ التغيير.",
+          "اتأكد من علامات العدوى."],
+    nurse=[("كل وردية", ["مكان الإدخال.",
+                     "احمرار أو تورم.",
+                     "تاريخ التغيير."]),
+           ("بلّغ", ["أي علامة التهاب وريد.",
+                    "أي علامة عدوى."])],
+    tips=["Peripheral كل 72 ساعة (أو تسبها لو مفيش التهاب وريد)، والـ Central كل 15 يوم، والـ Arterial عند علامات ضعف الترشيح أو العدوى."],
+))
+
+CARDS.append(dict(
+    tile="2", ico="drop",
+    title="قساطر البول (Urinary Catheters)",
+    tile_label="قساطر البول",
+    key="lab106_urine",
+    dc_head="Urinary Catheters",
+    paras=[
+        EN("Condom") + ": " + EN("12 hours."),
+        EN("Foley") + ": كل " + EN("7 days."),
+        EN("Silicon") + ": " + EN("4 weeks."),
+    ],
+    rows=[
+        (EN("Condom"), EN("12 hours.")),
+        (EN("Foley"), EN("7 days.")),
+        (EN("Silicon"), EN("4 weeks.")),
+    ],
+    rfl=["Condom كل 12 ساعة.",
+         "Foley كل 7 أيام.",
+         "Silicon كل 4 أسابيع."],
+    prec=["اتأكد من نوع القسطرة.",
+          "اتأكد من تاريخ التركيب.",
+          "اتأكد من علامات العدوى."],
+    nurse=[("كل وردية", ["نوع القسطرة.",
+                     "تاريخ التغيير.",
+                     "علامات العدوى."]),
+           ("بلّغ", ["أي علامة التهاب."])],
+    tips=["مدة القساطر: Condom 12 ساعة، Foley 7 أيام، Silicon 4 أسابيع."],
+))
+
+CARDS.append(dict(
+    tile="3", ico="vial",
+    title="الشفط (Suction)",
+    tile_label="Suction",
+    key="lab106_suction",
+    dc_head="Suction",
+    paras=[
+        EN("Nelaton cath") + ": " + EN("12 hours."),
+        "ولو بتستخدم نظام الشفط المغلق (" + EN("closed suction system") + "): كل " + EN("3 days."),
+    ],
+    rows=[
+        (EN("Nelaton cath"), EN("12 hours.")),
+        (EN("closed suction system"), EN("3 days.")),
+    ],
+    rfl=["Nelaton كل 12 ساعة.",
+         "نظام الشفط المغلق كل 3 أيام.",
+         "اتأكد من تغيير القسطرة."],
+    prec=["اتأكد من نوع نظام الشفط.",
+          "اتأكد من تاريخ التغيير.",
+          "اتأكد من نظافة المعدات."],
+    nurse=[("كل وردية", ["نوع النظام.",
+                     "تاريخ التغيير.",
+                     "النظافة."]),
+           ("بلّغ", ["أي علامة عدوى."])],
+    tips=["الشفط: Nelaton cath كل 12 ساعة، ونظام الشفط المغلق كل 3 أيام."],
+))
+
+CARDS.append(dict(
+    tile="4", ico="bed",
+    title="أكسجين (Oxygen Therapy)",
+    tile_label="الأكسجين",
+    key="lab106_o2",
+    dc_head="Oxygen Therapy",
+    paras=[
+        EN("Nasal cannula") + " والـ " + EN("Simple face mask") + " والـ " + EN("nebulizer") + ": " + EN("1 day."),
+    ],
+    rows=[
+        (EN("Nasal cannula"), EN("1 day.")),
+        (EN("Simple face mask"), EN("1 day.")),
+        (EN("nebulizer"), EN("1 day.")),
+    ],
+    rfl=["الكل بيتغير كل يوم.",
+         "nasal cannula و simple mask و nebulizer.",
+         "اتأكد من تغييرها يوميًا."],
+    prec=["اتأكد من تغيير الوسيلة يوميًا.",
+          "اتأكد من نظافتها.",
+          "اتأكد من تدفق الأكسجين."],
+    nurse=[("كل يوم", ["تغيير الوسيلة.",
+                    "النظافة.",
+                    "التدفق."]),
+           ("بلّغ", ["أي تدهور في التنفس."])],
+    tips=["وسائل الأكسجين (nasal cannula، simple face mask، nebulizer) بتتغير كل يوم (1 day)."],
+))
+
+CARDS.append(dict(
+    tile="5", ico="monitor",
+    title="التنبيه (Intubation)",
+    tile_label="Intubation",
+    key="lab106_intub",
+    dc_head="Intubation",
+    paras=[
+        EN("Endotracheal tube (ETT)") + ": " + EN("1 week") + "، وكمان لما يتسد بالإفرازات.",
+        EN("Tracheostomy (TT)") + ": بتتعمل بعد " + EN("2 weeks") + " للمريض المركب على الـ ventilator، ودورك بعدها مجرد شفط وعناية روتينية.",
+        "دائرة الـ " + EN("Ventilator") + " (" + EN("circuit") + "): " + EN("14 days") + " هي السياسة الروتينية، أو لو فيه دم أو إفرازات.",
+    ],
+    rows=[
+        (EN("ETT"), EN("1 week") + " + لو اتسد بالإفرازات."),
+        (EN("Tracheostomy (TT)"), "بعد " + EN("2 weeks") + " للمريض على الـ ventilator."),
+        (EN("Ventilator circuit"), EN("14 days") + " أو لو فيه دم/إفرازات."),
+    ],
+    rfl=["ETT كل أسبوع أو عند السد.",
+         "TT بعد أسبوعين للمرضى على الـ ventilator.",
+         "دائرة الـ ventilator كل 14 يوم."],
+    prec=["اتأكد من انسداد الأنبوب.",
+          "اتأكد من تاريخ التغيير.",
+          "اتأكد من نظافة الدائرة."],
+    nurse=[("كل وردية", ["انسداد الأنبوب.",
+                     "تاريخ التغيير.",
+                     "الإفرازات."]),
+           ("بلّغ", ["أي انسداد أو دم."])],
+    tips=["ETT كل أسبوع أو عند السد بالإفرازات، والـ Tracheostomy بعد أسبوعين للمريض على الـ ventilator، ودائرة الـ ventilator كل 14 يوم أو لو فيه دم/إفرازات."],
+))
+
+CARDS.append(dict(
+    tile="6", ico="clip",
+    title="التخدير (Anesthesia)",
+    tile_label="Epidurals",
+    key="lab106_epid",
+    dc_head="Anesthesia — Epidurals",
+    paras=[
+        EN("Epidurals") + ": بتتشال لما مفيش ألم (بقرار طبيب التخدير).",
+    ],
+    rows=[
+        (EN("Epidurals"), "لما مفيش ألم (" + EN("By Anesthesiologist") + ")."),
+    ],
+    rfl=["Epidural بتتشال لما الألم يختفي.",
+         "القرار لطبيب التخدير.",
+         "اتأكد من متابعة الألم."],
+    prec=["اتأكد من مستوى الألم.",
+          "اتأكد من قرار طبيب التخدير.",
+          "اتأكد من مكان الإدخال."],
+    nurse=[("كل وردية", ["مستوى الألم.",
+                     "مكان الإدخال.",
+                     "علامات العدوى."]),
+           ("بلّغ", ["أي ألم متكرر."])],
+    tips=["Epidurals بتتشال لما مفيش ألم، والقرار بيرجع لطبيب التخدير."],
+))
+
+CARDS.append(dict(
+    tile="7", ico="check",
+    title="أنابيب التغذية (Feeding Tubes)",
+    tile_label="Feeding Tubes",
+    key="lab106_feed",
+    dc_head="Feeding Tubes",
+    paras=[
+        EN("Ryle") + ": لحد شهر، بس بيتغير روتينيًا لو فيه انسداد.",
+        EN("Gastrostomy") + ": حسب أمر الجراح.",
+    ],
+    rows=[
+        (EN("Ryle"), "لحد شهر، وبيتغير عند الانسداد."),
+        (EN("Gastrostomy"), "حسب أمر الجراح."),
+    ],
+    rfl=["Ryle لحد شهر.",
+         "بيتغير عند الانسداد.",
+         "Gastrostomy حسب الجراح."],
+    prec=["اتأكد من انسداد الأنبوب.",
+          "اتأكد من مكان الأنبوب.",
+          "اتأكد من أمر الجراح."],
+    nurse=[("كل وردية", ["الانسداد.",
+                     "مكان الأنبوب.",
+                     "التحمل."]),
+           ("بلّغ", ["أي انسداد أو تسريب."])],
+    tips=["Ryle لحد شهر وبيتغير عند الانسداد، والـ Gastrostomy حسب أمر الجراح."],
+))
