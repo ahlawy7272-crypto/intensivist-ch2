@@ -444,4 +444,5 @@
 | `lab128.html` | Lab & general abbreviation — ص 319 | تكملة اختصارات التحاليل (17) وأول مجموعة اختصارات عامة (16). بوكس "ملاحظة على الكتاب": BE = Base Excess في الـ ABG. 2 كروت، 12 فلاش كارد، 10 أسئلة. |
 | `lab129.html` | General abbreviation — ص 320 | CKD لحد Fx (17) و GBS لحد I&O chart (17). 2 كروت، 12 فلاش كارد، 10 أسئلة. |
 | `lab130.html` | General abbreviation — ص 321 | IRS لحد MRB (15) و MRI لحد PTSD (15). 2 كروت، 12 فلاش كارد، 10 أسئلة. |
+| `lab131.html` | General abbreviation — ص 322 | أوامر التوقيت والجرعة (qAM، qPM، qd، qhs، qod، q2h، ROM، RX)، و SAH لحد TBSA (9)، و TIA لحد AST (9). آخر صفحة في الكتاب. 3 كروت، 12 فلاش كارد، 10 أسئلة. |
 | — | غلاف الفصل الثامن (Chapter 8 — Miscellaneous) — ص 290/غلاف | صفحة غلاف بدون محتوى؛ اتعمل لها ch8.html كفهرس للفصل، زي باقي الفصول. |
