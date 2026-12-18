@@ -38,6 +38,22 @@ ISO = '<span dir="ltr" style="unicode-bidi:isolate">%s</span>'
 
 
 
+
+# --- extra line icons so every home tile shows a real glyph (engine ships only 5) ---
+EXTRA_ICONS = (
+    "clip:'<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 3h6v3H9z\"/>',"
+    "chart:'<path d=\"M4 20V11M10 20V5M16 20v-6M22 20H2\"/>',"
+    "list:'<path d=\"M8 6h13M8 12h13M8 18h13M3.5 6h.01M3.5 12h.01M3.5 18h.01\"/>',"
+    "eye:'<path d=\"M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>',"
+    "steps:'<path d=\"M3 20h5v-5h5v-5h5V5h3\"/>',"
+    "check:'<path d=\"M4 12.5l5 5L20 6\"/>',"
+    "warn:'<path d=\"M12 3l9 17H3z\"/><path d=\"M12 9v5M12 17h.01\"/>',"
+    "monitor:'<rect x=\"3\" y=\"5\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/>',"
+    "clock:'<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l4 2\"/>',"
+    "bed:'<path d=\"M3 18V8M3 12h12a4 4 0 0 1 4 4v2M3 18h18\"/><circle cx=\"10\" cy=\"10\" r=\"1.6\"/>',"
+    "bag:'<path d=\"M8 8V6a4 4 0 0 1 8 0v2\"/><rect x=\"5\" y=\"8\" width=\"14\" height=\"12\" rx=\"2\"/>',"
+)
+
 def _tlabel(c):
     """Short Arabic label for the home tile / mind-map leaf (the map draws .tn)."""
     lab = c.get("tile_label")
@@ -224,6 +240,7 @@ def page(spec, audio, out_file=None):
 <script>try{{var _b=document.querySelector('[data-m=rand]'),_n=QZ.length;if(_b&&_n<10)_b.textContent=_n+' عشوائي'}}catch(e){{}}</script>
 </body></html>"""
     path = out_file or ("/workspace/site/" + spec["file"])
+    doc = add_icons(doc)
     open(path, "w", encoding="utf-8").write(doc)
     for fp in stubs:
         try:
@@ -242,6 +259,10 @@ def collect_audio_texts(spec):
     items.append((spec["mm_key"], spec["mm_text"]))
     return items
 
+
+def add_icons(h):
+    """Inject the extra icons into the engine's IC map."""
+    return h.replace("const IC={", "const IC={" + EXTRA_ICONS, 1)
 
 def main():
     modname = sys.argv[1]
