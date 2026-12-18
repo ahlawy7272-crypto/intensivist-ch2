@@ -1,9 +1,33 @@
-import asyncio, json, os, re, subprocess, base64, hashlib, time, random
+import asyncio, json, os, re, subprocess, base64, hashlib, time, random, threading
 import edge_tts
 
 VOICE = "ar-EG-ShakirNeural"
+FORCE_GTTS = os.environ.get("TTS_GTTS") == "1"  # edge-tts is flaky/slow right now: force gtts for a consistent voice
 CACHE = "/workspace/build/audio_cache.json"
-_cache = json.load(open(CACHE)) if os.path.exists(CACHE) else {}
+_cache = {}
+if os.path.exists(CACHE):
+    try:
+        _cache = json.load(open(CACHE))
+    except Exception:
+        _cache = {}
+_LOCK = threading.Lock()
+_RATE = threading.Lock()
+_LAST = [0.0]
+
+def _throttle(gap=0.45):
+    with _RATE:
+        now = time.time()
+        wait = _LAST[0] + gap - now
+        if wait > 0:
+            time.sleep(wait)
+        _LAST[0] = time.time()
+
+def _save_cache():
+    with _LOCK:
+        tmp = CACHE + ".tmp"
+        with open(tmp, "w") as f:
+            json.dump(_cache, f)
+        os.replace(tmp, CACHE)
 EDGE_OK = {"v": True}
 
 
@@ -58,8 +82,16 @@ async def _edge(text, path):
 
 def _gtts(text, path):
     from gtts import gTTS
-    gTTS(text, lang="ar").save(path)
-    return os.path.getsize(path)
+    last = None
+    for i in range(6):
+        _throttle()
+        try:
+            gTTS(text, lang="ar").save(path)
+            return os.path.getsize(path)
+        except Exception as e:  # 429 rate limit -> back off and retry
+            last = e
+            time.sleep(2.0 * (i + 1))
+    raise last
 
 
 def synth_sentence(text):
@@ -109,13 +141,14 @@ def _synth_all(sents):
         await asyncio.gather(*[one(s) for s in items])
         return results
 
-    if todo:
+    left = list(todo)
+    if todo and not FORCE_GTTS:
         try:
             res = asyncio.run(run_edge(todo, asyncio.Semaphore(4)))
         except Exception:
             res = {s: False for s in todo}
         left = [s for s in todo if not res.get(s)]
-        if left:
+    if left:
             # keep one voice per card: if any sentence fell back, do the whole card with gtts
             print("gtts for whole card:", len(sents), "sentences", flush=True)
             def g(s):
@@ -161,7 +194,7 @@ def get(text):
         off += d
     b64 = base64.b64encode(open(out, "rb").read()).decode()
     _cache[k] = {"b64": b64, "t": times, "dur": round(off, 2), "head": text[:60], "n": len(sents)}
-    json.dump(_cache, open(CACHE, "w"))
+    _save_cache()
     return b64, times
 
 
