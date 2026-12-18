@@ -441,4 +441,7 @@
 | `lab125.html` | Units and conversions — ص 316 | تحويلات الأوزان والأحجام (grain، ounce، pint، quart، teaspoonful، tablespoonful، teacupful)، والوحدات المترية (gram/mg/mcg/ng)، ومعادلات الحرارة. بوكس "ملاحظة على الكتاب": الأونصة 30 ml مش 30 mg. 2 كروت، 12 فلاش كارد، 11 سؤال. |
 | `lab126.html` | ICU abbreviation — ص 317 | جدول اختصارات الـ ICU العامة (10)، والـ Ventilator (19)، والـ Monitor (6). 3 كروت، 12 فلاش كارد، 10 أسئلة. |
 | `lab127.html` | ECG/ABG/Lab abbreviations — ص 318 | اختصارات الـ ECG (20)، والـ ABG (5)، والتحاليل (8). 3 كروت، 12 فلاش كارد، 11 سؤال. |
+| `lab128.html` | Lab & general abbreviation — ص 319 | تكملة اختصارات التحاليل (17) وأول مجموعة اختصارات عامة (16). بوكس "ملاحظة على الكتاب": BE = Base Excess في الـ ABG. 2 كروت، 12 فلاش كارد، 10 أسئلة. |
+| `lab129.html` | General abbreviation — ص 320 | CKD لحد Fx (17) و GBS لحد I&O chart (17). 2 كروت، 12 فلاش كارد، 10 أسئلة. |
+| `lab130.html` | General abbreviation — ص 321 | IRS لحد MRB (15) و MRI لحد PTSD (15). 2 كروت، 12 فلاش كارد، 10 أسئلة. |
 | — | غلاف الفصل الثامن (Chapter 8 — Miscellaneous) — ص 290/غلاف | صفحة غلاف بدون محتوى؛ اتعمل لها ch8.html كفهرس للفصل، زي باقي الفصول. |
