@@ -40,7 +40,7 @@ CARDS.append(dict(
     title="Numerical Pain Scale",
     tile_label="المقياس الرقمي",
     key="lab102_num",
-    dc_head="1 – Verbal Pain Scales (B)",
+    dc_head="Numerical Pain Scale (0–10)",
     paras=[
         "النوع التاني هو الـ " + EN("Numerical Pain Scale") + ": المريض بيحدد رقم من " + EN("0") + " لـ " + EN("10."),
         "الصفر معناه " + EN("No pain") + "، والـ " + EN("10") + " معناه " + EN("Worst possible pain") + "، والـ " + EN("5") + " تقريباً " + EN("Moderate pain."),
