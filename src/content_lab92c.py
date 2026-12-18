@@ -83,6 +83,11 @@ CARDS.append(dict(
         ("الناتج", "Short chain fatty acids تعمل Acidification of bowel lumen."),
         ("النتيجة", "قتل البكتريا المكوّنة للأمونيا + منع امتصاص الأمونيا من الـ Bowel."),
     ],
+    flag=[
+        "الكتاب بيقول إن الوسط الحامضي بيقتل البكتريا اللي بتكوّن الأمونيا. الميكانيزم الأساسي مختلف شوية: الحامضية بتحوّل الأمونيا (NH3) لأمونيوم (NH4+) اللي مش بيتامتص من القولون وبيتطرد مع البراز، وكمان بتغيّر فلورا القولون لنوع أقل إنتاجاً للأمونيا.",
+        "والـ lactulose بيتحلل ببكتيريا القولون عموماً (colonic bacteria)، مش Lactobacillus acidophilus لوحدها.",
+    ],
+    flag_src="المصدر: StatPearls — Lactulose (NCBI Bookshelf, 2024) + Current Concepts in the Pathophysiology and Management of Hepatic Encephalopathy (Gastroenterol Hepatol N Y, 2011)",
     rfl=["Lactulose هو الـ 1st line of treatment للـ hepatic encephalopathy.",
          "بيتحول ببكتيريا Lactobacillus Acidophilus.",
          "بينتج Short chain fatty acids بتعمل Acidification of bowel lumen.",
