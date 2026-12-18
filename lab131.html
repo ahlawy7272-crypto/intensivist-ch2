@@ -544,8 +544,27 @@ paint();build('all');
 </script>
 <script>
 (function(){
-const A={"lab131_a": "audio/lab131_a.mp3", "lab131_b": "audio/lab131_b.mp3", "lab131_c": "audio/lab131_c.mp3", "mm_lab131": "audio/mm_lab131.mp3"};
-const TM={"lab131_a": "\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0628\u062a\u062a\u0643\u062a\u0628 \u0641\u064a \u0627\u0644\u0623\u0648\u0631\u062f\u0631\u0627\u062a \u0648\u0627\u0644\u0631\u0648\u0634\u062a\u0629:", "lab131_b": "\u0648\u062a\u0643\u0645\u0644\u0629 \u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0627\u0645\u0629:", "lab131_c": "\u0648\u0622\u062e\u0631 \u0645\u062c\u0645\u0648\u0639\u0629 \u0641\u064a \u0627\u0644\u062c\u0632\u0621 \u062f\u0647 \u0645\u0646 \u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a:", "mm_lab131": "\u062e\u0631\u064a\u0637\u0629 \u0635\u0641\u062d\u0629 322: \u0623\u0648\u0627\u0645\u0631 \u0627\u0644\u062a\u0648\u0642\u064a\u062a \u0648\u0627\u0644\u062c\u0631\u0639\u0629 (qAM\u060c qPM\u060c qd\u060c qhs\u060c qod\u060c q2h\u060c ROM\u060c RX)\u060c \u0648\u062a\u0643\u0645\u0644\u0629 \u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0627\u0645\u0629 (SAH\u060c SAN\u060c SICU\u060c SOB\u060c STD\u060c TAB\u060c TB\u060c TBI\u060c TBSA\u060c TIA\u060c UC\u060c UO\u060c US\u060c UTI\u060c VILI\u060c CLD\u060c IHD\u060c AST). \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0623\u064a \u062c\u0632\u0621 \u0641\u064a \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0644\u062a\u0641\u062a\u062d \u0635\u0641\u062d\u062a\u0647."}; if(au.dataset.k!==k){au.dataset.k=k;au.src=A[k];au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);go()});au.load()}else go();
+const A={"lab131_a": "audio/lab131_a.mp3", "lab131_b": "audio/lab131_b.mp3", "lab131_c": "audio/lab131_c.mp3", "mm_lab131": "audio/mm_lab131.mp3"};;
+const TM={"lab131_a": [0.0, 0.74, 1.31, 1.56, 2.37], "lab131_b": [0.0, 0.71, 1.83], "lab131_c": [0.0, 0.43, 1.03, 1.29, 1.81, 2.07, 2.33], "mm_lab131": [0.0, 1.03, 1.89, 2.74, 3.77, 5.14, 6.52, 7.54, 8.4, 9.09, 9.94, 10.8, 11.66, 12.52, 13.37, 14.57, 16.46, 17.66, 18.69, 19.55, 20.58, 21.43, 22.29, 23.15, 23.83, 24.69, 25.72, 26.58, 27.26, 27.95, 28.63, 29.49, 30.52, 31.38, 32.24, 33.26, 33.71, 34.07, 34.34, 34.69, 34.96, 35.68, 36.21]};const au=new Audio();au.preload='auto';
+const S={};let curK=null,raf=0,lastTouch=0;
+['touchstart','wheel','pointerdown'].forEach(e=>addEventListener(e,()=>{lastTouch=Date.now()},{passive:true}));
+function lab(k){const o=S[k];const b=o.btn;
+ const idl=k.startsWith('dc')?'▶':(k.startsWith('sm')?'▶':(/^g\d$/.test(k)?'▶':'▶'));b.textContent=o.st==='play'?(o.rate>1?'⏸ ×1.5':'⏸'):(o.st==='pause'?'▶':idl);
+ b.classList.toggle('on',o.st==='play');o.wrap.classList.toggle('act',o.st!=='idle');
+ if(o.cap)o.cap.classList.toggle('show',o.st!=='idle')}
+function follow(k,i){const o=S[k];const sp=o.spans[i]&&o.spans[i][0];if(!sp||Date.now()-lastTouch<4000)return;
+ const r=sp.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)sp.scrollIntoView({block:'center',behavior:'smooth'})}
+function hl(k,i,fl){const o=S[k];if(o.cur===i)return;if(o.cur!=null&&o.spans[o.cur])o.spans[o.cur].forEach(x=>x.classList.remove('wc'));
+ o.cur=i;if(i!=null&&o.spans[i]){o.spans[i].forEach(x=>x.classList.add('wc'));if(fl)follow(k,i)}}
+function idx(o,t){const a=o.times;let lo=0,hi=a.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(a[m]<=t+0.02){r=m;lo=m+1}else hi=m-1}return r}
+function tick(){raf=0;if(!curK)return;const o=S[curK];if(o.st!=='play')return;o.t=au.currentTime;hl(curK,idx(o,o.t),true);raf=requestAnimationFrame(tick)}
+function pauseCur(){if(!curK)return;const o=S[curK];if(o.st==='play'){o.t=au.currentTime;o.st='pause';au.pause();lab(curK)}}
+function start(k,t,rate){
+ try{stopA()}catch(e){}
+ if(curK&&curK!==k)pauseCur();
+ const o=S[k];curK=k;o.rate=rate;o.t=t;o.st='play';
+ const go=()=>{try{au.currentTime=t}catch(e){};au.playbackRate=rate;const p=au.play();if(p&&p.catch)p.catch(()=>{})};
+ if(au.dataset.k!==k){au.dataset.k=k;au.src=A[k];au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);go()});au.load()}else go();
  hl(k,idx(o,t),true);lab(k);if(!raf)raf=requestAnimationFrame(tick)}
 au.addEventListener('ended',()=>{if(!curK)return;const o=S[curK];o.st='idle';o.t=0;o.sel=null;hl(curK,null);o.spans.forEach(a=>a.forEach(x=>x.classList.remove('ws')));lab(curK);curK=null});
 function setSel(k,i){const o=S[k];o.spans.forEach(a=>a.forEach(x=>x.classList.remove('ws')));o.sel=i;o.spans[i].forEach(x=>x.classList.add('ws'))}

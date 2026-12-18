@@ -544,8 +544,27 @@ paint();build('all');
 </script>
 <script>
 (function(){
-const A={"lab122_def": "audio/lab122_def.mp3", "lab122_time": "audio/lab122_time.mp3", "mm_lab122": "audio/mm_lab122.mp3"};
-const TM={"lab122_def": "Vibration \u0639\u0628\u0627\u0631\u0629 \u0639\u0646 gentle, shaking pressure \u0628\u062a\u0639\u0645\u0644\u0647\u0627 \u0628\u0625\u064a\u062f\u0643 directed inward against the chest. \u0628\u063a\u0631\u0636 \u0625\u0646\u064a \u0623\u0639\u0645\u0644 mobilization of secretions \u0645\u0646 \u0627\u0644\u0645\u0643\u0627\u0646 \u0627\u0644\u0644\u064a \u0645\u062a\u0648\u0627\u062c\u062f\u0629 \u0641\u064a\u0647 \u0625\u0644\u0649 \u0627\u0644\u0640 larger airways \u060c \u0628\u062d\u064a\u062b \u064a\u0633\u0647\u0644 \u0639\u0644\u064a\u0647 \u0627\u0644\u0640 expectoration \u0632\u064a \u0627\u0644\u0640 percussion \u060c \u0648\u0625\u064a\u062f\u0643 \u0628\u062a\u0643\u0648\u0646 flat.", "lab122_time": "\u0648\u0627\u0644\u0640 perform \u0628\u062a\u0627\u0639\u0647\u0627 \u0628\u064a\u0643\u0648\u0646 \u0641\u064a \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0640 expiration.", "mm_lab122": "\u062e\u0631\u064a\u0637\u0629 \u0635\u0641\u062d\u0629 313: \u0627\u0644\u0640 Vibration \u2014 \u0627\u0644\u0639\u0646\u0635\u0631 \u0627\u0644\u062a\u0627\u0646\u064a \u0641\u064a \u0627\u0644\u0640 CPT. \u0639\u0628\u0627\u0631\u0629 \u0639\u0646 gentle, shaking pressure \u0628\u0625\u064a\u062f\u0643 directed inward against the chest\u060c \u0628\u063a\u0631\u0636 mobilization of secretions \u0645\u0646 \u0645\u0643\u0627\u0646\u0647\u0627 \u0644\u0644\u0640 larger airways \u0639\u0634\u0627\u0646 \u064a\u0633\u0647\u0644 \u0627\u0644\u0640 expectoration \u0632\u064a \u0627\u0644\u0640 percussion\u060c \u0648\u0625\u064a\u062f\u0643 \u0628\u062a\u0643\u0648\u0646 flat. \u0648\u0627\u0644\u0640 perform \u0628\u062a\u0627\u0639\u0647\u0627 \u0628\u064a\u0643\u0648\u0646 \u0641\u064a \u0646\u0647\u0627\u064a\u0629 \u0627\u0644\u0640 expiration. \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0623\u064a \u062c\u0632\u0621 \u0641\u064a \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0644\u062a\u0641\u062a\u062d \u0635\u0641\u062d\u062a\u0647."}; if(au.dataset.k!==k){au.dataset.k=k;au.src=A[k];au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);go()});au.load()}else go();
+const A={"lab122_def": "audio/lab122_def.mp3", "lab122_time": "audio/lab122_time.mp3", "mm_lab122": "audio/mm_lab122.mp3"};;
+const TM={"lab122_def": [0.0, 0.7, 1.13, 1.34, 1.9, 2.47, 3.1, 3.66, 4.09, 4.72, 5.21, 5.78, 6.06, 6.55, 6.86, 7.11, 7.42, 8.23, 8.42, 9.1, 9.29, 9.72, 10.03, 10.53, 10.78, 11.03, 11.28, 11.71, 12.21, 12.34, 12.65, 12.96, 13.27, 13.52, 14.39, 14.58, 14.82, 15.51, 15.63, 16.01, 16.38], "lab122_time": [0.0, 0.37, 0.96, 1.48, 1.92, 2.14, 2.59, 2.88], "mm_lab122": [0.0, 0.68, 1.25, 1.81, 2.27, 3.4, 3.63, 4.42, 5.22, 5.56, 6.01, 6.58, 6.94, 7.12, 7.61, 8.09, 8.63, 9.0, 9.54, 9.97, 10.45, 10.69, 11.12, 11.42, 12.21, 12.39, 13.05, 13.24, 13.66, 13.9, 14.32, 14.81, 15.11, 15.41, 15.66, 16.5, 16.69, 16.93, 17.65, 18.02, 18.38, 18.74, 19.11, 19.7, 20.22, 20.66, 20.89, 21.33, 21.63, 22.51, 22.96, 23.32, 23.58, 23.94, 24.21, 24.93, 25.46]};const au=new Audio();au.preload='auto';
+const S={};let curK=null,raf=0,lastTouch=0;
+['touchstart','wheel','pointerdown'].forEach(e=>addEventListener(e,()=>{lastTouch=Date.now()},{passive:true}));
+function lab(k){const o=S[k];const b=o.btn;
+ const idl=k.startsWith('dc')?'▶':(k.startsWith('sm')?'▶':(/^g\d$/.test(k)?'▶':'▶'));b.textContent=o.st==='play'?(o.rate>1?'⏸ ×1.5':'⏸'):(o.st==='pause'?'▶':idl);
+ b.classList.toggle('on',o.st==='play');o.wrap.classList.toggle('act',o.st!=='idle');
+ if(o.cap)o.cap.classList.toggle('show',o.st!=='idle')}
+function follow(k,i){const o=S[k];const sp=o.spans[i]&&o.spans[i][0];if(!sp||Date.now()-lastTouch<4000)return;
+ const r=sp.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)sp.scrollIntoView({block:'center',behavior:'smooth'})}
+function hl(k,i,fl){const o=S[k];if(o.cur===i)return;if(o.cur!=null&&o.spans[o.cur])o.spans[o.cur].forEach(x=>x.classList.remove('wc'));
+ o.cur=i;if(i!=null&&o.spans[i]){o.spans[i].forEach(x=>x.classList.add('wc'));if(fl)follow(k,i)}}
+function idx(o,t){const a=o.times;let lo=0,hi=a.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(a[m]<=t+0.02){r=m;lo=m+1}else hi=m-1}return r}
+function tick(){raf=0;if(!curK)return;const o=S[curK];if(o.st!=='play')return;o.t=au.currentTime;hl(curK,idx(o,o.t),true);raf=requestAnimationFrame(tick)}
+function pauseCur(){if(!curK)return;const o=S[curK];if(o.st==='play'){o.t=au.currentTime;o.st='pause';au.pause();lab(curK)}}
+function start(k,t,rate){
+ try{stopA()}catch(e){}
+ if(curK&&curK!==k)pauseCur();
+ const o=S[k];curK=k;o.rate=rate;o.t=t;o.st='play';
+ const go=()=>{try{au.currentTime=t}catch(e){};au.playbackRate=rate;const p=au.play();if(p&&p.catch)p.catch(()=>{})};
+ if(au.dataset.k!==k){au.dataset.k=k;au.src=A[k];au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);go()});au.load()}else go();
  hl(k,idx(o,t),true);lab(k);if(!raf)raf=requestAnimationFrame(tick)}
 au.addEventListener('ended',()=>{if(!curK)return;const o=S[curK];o.st='idle';o.t=0;o.sel=null;hl(curK,null);o.spans.forEach(a=>a.forEach(x=>x.classList.remove('ws')));lab(curK);curK=null});
 function setSel(k,i){const o=S[k];o.spans.forEach(a=>a.forEach(x=>x.classList.remove('ws')));o.sel=i;o.spans[i].forEach(x=>x.classList.add('ws'))}

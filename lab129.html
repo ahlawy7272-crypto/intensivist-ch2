@@ -544,8 +544,27 @@ paint();build('all');
 </script>
 <script>
 (function(){
-const A={"lab129_a": "audio/lab129_a.mp3", "lab129_b": "audio/lab129_b.mp3", "mm_lab129": "audio/mm_lab129.mp3"};
-const TM={"lab129_a": "\u062a\u0643\u0645\u0644\u0629 \u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0627\u0645\u0629:", "lab129_b": "\u0648\u062a\u0643\u0645\u0644\u0629 \u0643\u0645\u0627\u0646:", "mm_lab129": "\u062e\u0631\u064a\u0637\u0629 \u0635\u0641\u062d\u0629 320: \u062a\u0643\u0645\u0644\u0629 \u0627\u0644\u0627\u062e\u062a\u0635\u0627\u0631\u0627\u062a \u0627\u0644\u0639\u0627\u0645\u0629 \u2014 CKD\u060c COPD\u060c CP\u060c CPM\u060c CT\u060c CVA\u060c CXR\u060c DDX\u060c DKA\u060c DM\u060c DNR\u060c DOA\u060c Dx\u060c ECT\u060c ECMO\u060c FFP\u060c Fx\u060c \u0648 GBS\u060c GCS\u060c GTT\u060c gtt (Drops)\u060c HE\u060c HIT Syndrome\u060c HHNK\u060c HT\u060c IBB\u060c ICCU\u060c ICH\u060c ICP\u060c ICU\u060c IHD\u060c Inj\u060c IO\u060c I&O chart. \u0627\u0636\u063a\u0637 \u0639\u0644\u0649 \u0623\u064a \u062c\u0632\u0621 \u0641\u064a \u0627\u0644\u062e\u0631\u064a\u0637\u0629 \u0644\u062a\u0641\u062a\u062d \u0635\u0641\u062d\u062a\u0647."}; if(au.dataset.k!==k){au.dataset.k=k;au.src=A[k];au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);go()});au.load()}else go();
+const A={"lab129_a": "audio/lab129_a.mp3", "lab129_b": "audio/lab129_b.mp3", "mm_lab129": "audio/mm_lab129.mp3"};;
+const TM={"lab129_a": [0.0, 0.6, 1.7], "lab129_b": [0.0, 1.16], "mm_lab129": [0.0, 1.07, 1.97, 2.86, 3.93, 5.9, 7.15, 7.51, 8.4, 9.48, 10.19, 11.09, 11.8, 12.7, 13.59, 14.48, 15.38, 16.09, 16.99, 17.88, 18.6, 19.49, 20.56, 21.46, 22.17, 22.53, 23.42, 24.32, 25.21, 25.93, 27.54, 28.25, 28.97, 30.76, 31.83, 32.54, 33.44, 34.51, 35.41, 36.3, 37.19, 38.09, 38.98, 39.7, 40.41, 41.66, 42.11, 42.47, 42.74, 43.09, 43.36, 44.08, 44.61]};const au=new Audio();au.preload='auto';
+const S={};let curK=null,raf=0,lastTouch=0;
+['touchstart','wheel','pointerdown'].forEach(e=>addEventListener(e,()=>{lastTouch=Date.now()},{passive:true}));
+function lab(k){const o=S[k];const b=o.btn;
+ const idl=k.startsWith('dc')?'▶':(k.startsWith('sm')?'▶':(/^g\d$/.test(k)?'▶':'▶'));b.textContent=o.st==='play'?(o.rate>1?'⏸ ×1.5':'⏸'):(o.st==='pause'?'▶':idl);
+ b.classList.toggle('on',o.st==='play');o.wrap.classList.toggle('act',o.st!=='idle');
+ if(o.cap)o.cap.classList.toggle('show',o.st!=='idle')}
+function follow(k,i){const o=S[k];const sp=o.spans[i]&&o.spans[i][0];if(!sp||Date.now()-lastTouch<4000)return;
+ const r=sp.getBoundingClientRect();if(r.top<90||r.bottom>innerHeight-130)sp.scrollIntoView({block:'center',behavior:'smooth'})}
+function hl(k,i,fl){const o=S[k];if(o.cur===i)return;if(o.cur!=null&&o.spans[o.cur])o.spans[o.cur].forEach(x=>x.classList.remove('wc'));
+ o.cur=i;if(i!=null&&o.spans[i]){o.spans[i].forEach(x=>x.classList.add('wc'));if(fl)follow(k,i)}}
+function idx(o,t){const a=o.times;let lo=0,hi=a.length-1,r=0;while(lo<=hi){const m=(lo+hi)>>1;if(a[m]<=t+0.02){r=m;lo=m+1}else hi=m-1}return r}
+function tick(){raf=0;if(!curK)return;const o=S[curK];if(o.st!=='play')return;o.t=au.currentTime;hl(curK,idx(o,o.t),true);raf=requestAnimationFrame(tick)}
+function pauseCur(){if(!curK)return;const o=S[curK];if(o.st==='play'){o.t=au.currentTime;o.st='pause';au.pause();lab(curK)}}
+function start(k,t,rate){
+ try{stopA()}catch(e){}
+ if(curK&&curK!==k)pauseCur();
+ const o=S[k];curK=k;o.rate=rate;o.t=t;o.st='play';
+ const go=()=>{try{au.currentTime=t}catch(e){};au.playbackRate=rate;const p=au.play();if(p&&p.catch)p.catch(()=>{})};
+ if(au.dataset.k!==k){au.dataset.k=k;au.src=A[k];au.addEventListener('loadedmetadata',function f(){au.removeEventListener('loadedmetadata',f);go()});au.load()}else go();
  hl(k,idx(o,t),true);lab(k);if(!raf)raf=requestAnimationFrame(tick)}
 au.addEventListener('ended',()=>{if(!curK)return;const o=S[curK];o.st='idle';o.t=0;o.sel=null;hl(curK,null);o.spans.forEach(a=>a.forEach(x=>x.classList.remove('ws')));lab(curK);curK=null});
 function setSel(k,i){const o=S[k];o.spans.forEach(a=>a.forEach(x=>x.classList.remove('ws')));o.sel=i;o.spans[i].forEach(x=>x.classList.add('ws'))}
