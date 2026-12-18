@@ -20,6 +20,11 @@ CARDS.append(dict(
         ("6", EN("Change patient position frequently.")),
         ("7", EN("subglottic suctioning.")),
     ],
+    flag=[
+        "الكتاب بيذكر \"Daily oral care and eye care with chlorhexidine 2%\". التوصية الحالية (SHEA/IDSA/APIC 2022) بعدم استخدام غسول الفم بالكلورهيكسيدين روتينيًا للوقاية من الـ VAP، لأن الفايدة مش واضحة وفيه إشارة لزيادة الوفيات.",
+        "وعناية الفم الميكانيكية بالفرشاة (toothbrushing) من غير كلورهيكسيدين هي اللي بقت ممارسة أساسية.",
+    ],
+    flag_src="المصدر: SHEA/IDSA/APIC Compendium 2022 — Strategies to prevent ventilator-associated pneumonia (Infect Control Hosp Epidemiol 2022)",
     rfl=["رفع السرير 45 درجة.",
          "إيقاف التهدئة اليومي وتقييم جاهزية الفصل.",
          "وقاية قرحة المعدة والجلطات.",
