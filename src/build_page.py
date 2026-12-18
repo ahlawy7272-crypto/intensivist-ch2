@@ -97,10 +97,9 @@ def card_html(i, c, figs_b64):
             out.append(f'<div class="prec"><div class="sh" style="margin-top:0">احتياطات</div><ul>{lis}</ul></div>')
         if c.get("flag"):
             lis = "".join(f"<li>{x}</li>" for x in c["flag"])
-            src = c.get("flag_src")
-            if src:
-                lis += f'<li class="src">{src}</li>'
             out.append(f'<div class="prec"><div class="sh" style="margin-top:0">ملاحظة على الكتاب</div><ul>{lis}</ul></div>')
+            if c.get("flag_src"):
+                out.append(f'<div class="srcnote">{c["flag_src"]}</div>')
         if figs_b64:
             fs = "".join(f'<figure class="pf"><img loading="lazy" src="img/{b}" alt="">'
                          f'<figcaption>{cap}</figcaption></figure>' for b, cap in figs_b64)
