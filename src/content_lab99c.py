@@ -133,7 +133,7 @@ CARDS.append(dict(
         (EN("Sprains and Strains"), "من الاستخدامات."),
     ],
     rfl=["مش بس للحمى.",
-         "التورم: بتعمل vasoconstriction فالبول يتقل.",
+         "التورم: بتعمل vasoconstriction فالتورم يقل.",
          "كمان Epistaxis و Sprains و Strains."],
     prec=["اتأكد من سبب الاستخدام.",
           "اتأكد من وجود عازل.",
@@ -142,7 +142,7 @@ CARDS.append(dict(
                           "العازل.",
                           "المدة."]),
            ("بلّغ", ["أي تنميل أو تغير لون الجلد."])],
-    tips=["الكمادات الباردة كمان للتورم (بتعمل Vasoconstriction فالبول يقل)، وللـ Epistaxis، وللـ Sprains و Strains."],
+    tips=["الكمادات الباردة كمان للتورم (بتعمل Vasoconstriction فالتورم يقل)، وللـ Epistaxis، وللـ Sprains و Strains."],
 ))
 
 CARDS.append(dict(
