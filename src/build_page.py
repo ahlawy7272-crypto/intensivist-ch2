@@ -33,7 +33,7 @@ S6 = open(B + "/s6.js", encoding="utf-8").read()
 S9 = open(B + "/s9.js", encoding="utf-8").read()
 
 
-TAIL = re.compile(r"([A-Za-z][A-Za-z0-9 ,./%+×°\-–]*\.)\s*$")
+TAIL = re.compile(r"([A-Za-z][A-Za-z0-9 ,./%+×°'’()\-–:;]*\.)\s*$")
 ISO = '<span dir="ltr" style="unicode-bidi:isolate">%s</span>'
 
 
