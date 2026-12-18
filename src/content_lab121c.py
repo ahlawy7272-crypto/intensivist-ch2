@@ -1,0 +1,148 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="1", ico="chart",
+    title="قبل ما تبتدي الـ CPT",
+    tile_label="قبل البداية",
+    key="lab121_assess",
+    dc_head="Assessment قبل الـ CPT",
+    paras=[
+        "قبل ما تبتدي الـ " + EN("Chest Physiotherapy") + " لازم تعمل " + EN("Physical Examination") + " كويس للـ " + EN("Chest."),
+        "وتأكد من حالة الـ " + EN("Ribs") + " وإن مفيش " + EN("Fractures") + "، ولو المريض عامل " + EN("Chest x-ray") + " ممكن نتّعيّن عليها الأول.",
+        "وتشوف كمان الـ " + EN("Vital Signs") + " وتركز أكتر على الـ " + EN("Blood Pressure") + " والـ " + EN("Saturation."),
+    ],
+    rows=[
+        ("أول حاجة", EN("Physical Examination") + " للـ " + EN("Chest.")),
+        ("اتأكد من", EN("Ribs") + " ومفيش " + EN("Fractures.")),
+        ("لو فيه", EN("Chest x-ray") + " — نعيّن عليه الأول."),
+        ("تشوف", EN("Vital Signs") + " — أهمها " + EN("BP") + " و " + EN("Saturation.")),
+    ],
+    rfl=["فحص الصدر كويس.",
+         "اتأكد من الضلوع.",
+         "اتأكد من الـ BP والـ Saturation."],
+    prec=["اتأكد من الفحص.",
+          "اتأكد من الـ X-ray.",
+          "اتأكد من الـ Vitals."],
+    nurse=[("قبل الجلسة", ["الفحص.",
+                      "X-ray.",
+                      "Vitals."]),
+           ("بلّغ", ["أي كسر أو نقص أكسجين."])],
+    tips=["قبل CPT: physical examination كويس للـ Chest، وتأكد من الـ Ribs ومفيش fractures، وشوف الـ Chest x-ray، وركّز على الـ Vital Signs وأهمها الـ Blood Pressure والـ Saturation."],
+))
+
+CARDS.append(dict(
+    tile="2", ico="steps",
+    title="3 Techniques",
+    tile_label="التقنيات",
+    key="lab121_tech",
+    dc_head="3 Techniques",
+    paras=[
+        EN("Chest Physiotherapy") + " عبارة عن " + EN("3 Techniques") + "، وأولها الـ " + EN("Percussion / Clapping / Cupping."),
+    ],
+    rows=[
+        (EN("1"), EN("Percussion / Clapping / Cupping.")),
+        (EN("2"), EN("Vibration.")),
+        (EN("3"), EN("Postural Drainage.")),
+    ],
+    rfl=["Percussion / Clapping / Cupping.",
+         "Vibration.",
+         "Postural Drainage."],
+    prec=["اتأكد من التقنية المطلوبة.",
+          "اتأكد من الترتيب.",
+          "اتأكد من التوثيق."],
+    nurse=[("في الجلسة", ["التقنية.",
+                     "الترتيب.",
+                     "التوثيق."]),
+           ("بلّغ", ["أي عدم تحمل."])],
+    tips=["CPT عبارة عن 3 Techniques أولها الـ Percussion / Clapping / Cupping."],
+))
+
+CARDS.append(dict(
+    tile="3", ico="hand",
+    title="Percussion إيه؟",
+    tile_label="Percussion",
+    key="lab121_perc",
+    dc_head="Percussion / Clapping / Cupping",
+    paras=[
+        "ودا عبارة عن إننا بنعمل " + EN("Rhythmically Clapping on The Chest Wall") + " بغرض إننا نعمل " + EN("Mobilization of Secretions") + " من المكان اللي هي بتبقى متواجدة فيه إلى الـ " + EN("Larger Airways") + "، بحيث يسهل عملية الـ " + EN("Expectoration."),
+    ],
+    rows=[
+        ("إيه؟", EN("Rhythmically Clapping on The Chest Wall.")),
+        ("الهدف", EN("Mobilization of Secretions.")),
+        ("من فين لفين؟", "من مكانها إلى الـ " + EN("Larger Airways.")),
+        ("النتيجة", "تسهيل الـ " + EN("Expectoration.")),
+    ],
+    figs=[("/workspace/site/src/img/pc312.jpg", "ص 312 — شكل الإيد في الـ Percussion")],
+    rfl=["طرق منتظم على جدار الصدر.",
+         "الهدف تحريك الإفرازات.",
+         "تطلع للـ Larger Airways وتتكح."],
+    prec=["اتأكد من المكان.",
+          "اتأكد من الصوت.",
+          "اتأكد من الألم."],
+    nurse=[("في الجلسة", ["المكان.",
+                     "الصوت.",
+                     "الألم."]),
+           ("بلّغ", ["أي ألم."])],
+    tips=["Percussion هو Rhythmically Clapping on The Chest Wall لعمل Mobilization of Secretions من مكانها للـ Larger Airways، عشان يسهل الـ Expectoration."],
+))
+
+CARDS.append(dict(
+    tile="4", ico="hand",
+    title="شكل الإيد والإحساس الصح",
+    tile_label="شكل الإيد",
+    key="lab121_hand",
+    dc_head="Cupped hand",
+    paras=[
+        "وبتبقى إيدك " + EN("Cupped") + "، بمعنى إنك هتلاقي إن الـ " + EN("Fingers and Thumb Touch Each Other") + " و " + EN("the hands are cupped."),
+        "وتبتدى تعمل " + EN("vigorous striking the chest wall alternately."),
+        "ولو إنك شغلك صح، هتسمع " + EN("hollow sound") + " والمريض مش هيتحس بألم " + EN("no pain."),
+    ],
+    rows=[
+        ("شكل الإيد", EN("Cupped") + " — الأصابع والإبهام لامسين بعض."),
+        ("الحركة", EN("vigorous striking the chest wall alternately.")),
+        ("الصوت الصح", EN("hollow sound.")),
+        ("الألم", EN("no pain.")),
+    ],
+    rfl=["إيدك cupped.",
+         "ضرب قوي بالتبادل.",
+         "صوت hollow ومفيش ألم."],
+    prec=["اتأكد من شكل الإيد.",
+          "اتأكد من الصوت.",
+          "اتأكد من عدم وجود ألم."],
+    nurse=[("في الجلسة", ["شكل الإيد.",
+                     "الصوت.",
+                     "الألم."]),
+           ("بلّغ", ["أي ألم."])],
+    tips=["إيدك بتبقى Cupped (الأصابع والإبهام لامسين بعض)، وتعمل vigorous striking the chest wall alternately، ولو شغلك صح هتسمع hollow sound والمريض no pain."],
+))
+
+CARDS.append(dict(
+    tile="5", ico="alert",
+    title="ممنوعات الـ Percussion",
+    tile_label="الممنوعات",
+    key="lab121_forbid",
+    dc_head="Don't percuss over",
+    paras=[
+        "ممنوع تعمل " + EN("Percussion") + " فوق الـ " + EN("spine") + " ولا الـ " + EN("sternum") + " ولا الـ " + EN("stomach") + " ولا الـ " + EN("lower back."),
+        "لأن ممكن يحصل " + EN("trauma") + " للـ " + EN("spleen") + " أو الـ " + EN("liver") + " أو الـ " + EN("kidneys."),
+        "وكل منطقة بتتعمل لها " + EN("percussion") + " لمدة " + EN("30 to 60 seconds."),
+    ],
+    rows=[
+        ("ممنوع فوق", EN("spine") + " / " + EN("sternum") + " / " + EN("stomach") + " / " + EN("lower back.")),
+        ("ليه؟", "ممكن يحصل " + EN("trauma") + " للـ " + EN("spleen") + " أو " + EN("liver") + " أو " + EN("kidneys.")),
+        ("المدة لكل منطقة", EN("30 to 60 seconds.")),
+    ],
+    rfl=["ممنوع على العمود الفقري.",
+         "ممنوع على القص والمعدة وأسفل الظهر.",
+         "كل منطقة من 30 لـ 60 ثانية."],
+    prec=["اتأكد من المكان.",
+          "اتأكد من المدة.",
+          "اتأكد من الألم."],
+    nurse=[("في الجلسة", ["المكان.",
+                     "المدة.",
+                     "الألم."]),
+           ("بلّغ", ["أي ألم في منطقة ممنوعة."])],
+    tips=["ممنوع percussion فوق spine أو sternum أو stomach أو lower back لأن ممكن يحصل trauma للـ spleen أو liver أو kidneys، وكل منطقة بتتعمل لها percussion لمدة من 30 لـ 60 ثانية."],
+))
