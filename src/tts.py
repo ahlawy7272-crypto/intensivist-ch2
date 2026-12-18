@@ -2,7 +2,8 @@ import asyncio, json, os, re, subprocess, base64, hashlib, time, random, threadi
 import edge_tts
 
 VOICE = "ar-EG-ShakirNeural"
-FORCE_GTTS = os.environ.get("TTS_GTTS") == "1"  # edge-tts is flaky/slow right now: force gtts for a consistent voice
+FORCE_GTTS = os.environ.get("TTS_GTTS") == "1"
+NO_GTTS = os.environ.get("TTS_NO_GTTS") == "1"  # edge-tts is flaky/slow right now: force gtts for a consistent voice
 CACHE = "/workspace/build/audio_cache.json"
 _cache = {}
 if os.path.exists(CACHE):
@@ -148,6 +149,8 @@ def _synth_all(sents):
         except Exception:
             res = {s: False for s in todo}
         left = [s for s in todo if not res.get(s)]
+    if left and NO_GTTS:
+        raise RuntimeError("edge failed for: " + left[0][:40])
     if left:
             # keep one voice per card: if any sentence fell back, do the whole card with gtts
             print("gtts for whole card:", len(sents), "sentences", flush=True)
