@@ -8,9 +8,9 @@ CARDS.append(dict(
     key="lab84_assess",
     dc_head="Steps 1-3",
     paras=[
-        "1. " + EN("Assess the patient's need for nasogastric tube insertion") + " — قيّم احتياج المريض لتركيب أنبوب المعدة.",
-        "2. " + EN("Wash hands and wear gloves") + " — اغسل إيديك والبس جوانتي.",
-        "3. " + EN("Place the patient in high fowler's position (sitting) with the head tilted forward") + " — اقعد المريض في وضع " + EN("high fowler's position (sitting)") + " ورأسه مايلة لقدام.",
+        EN("1. Assess the patient's need for nasogastric tube insertion") + " — قيّم احتياج المريض لتركيب أنبوب المعدة.",
+        EN("2. Wash hands and wear gloves") + " — اغسل إيديك والبس جوانتي.",
+        EN("3. Place the patient in high fowler's position (sitting) with the head tilted forward") + " — اقعد المريض في وضع " + EN("high fowler's position (sitting)") + " ورأسه مايلة لقدام.",
     ],
     rows=[
         ("1", "Assess the patient's need for nasogastric tube insertion."),
@@ -37,9 +37,9 @@ CARDS.append(dict(
     key="lab84_nostril",
     dc_head="Steps 4-6",
     paras=[
-        "4. " + EN("Stand on the right side of the bed") + " — قف على الناحية اليمين من السرير.",
-        "5. " + EN("Drape a towel around the patient's chest and shoulders") + " — حط فوطة حوالين صدر المريض وكتافه.",
-        "6. " + EN("Check the patency of the nares by check the air motion of the nostril while the other is closed") + " — اتأكد إن فتحة الأنف مفتوحة بإنك تفحص حركة الهوا في فتحة والفنتين التانية مقفولة.",
+        EN("4. Stand on the right side of the bed") + " — قف على الناحية اليمين من السرير.",
+        EN("5. Drape a towel around the patient's chest and shoulders") + " — حط فوطة حوالين صدر المريض وكتافه.",
+        EN("6. Check the patency of the nares by check the air motion of the nostril while the other is closed") + " — اتأكد إن فتحة الأنف مفتوحة بإنك تفحص حركة الهوا في فتحة والفنتين التانية مقفولة.",
     ],
     rows=[
         ("4", "Stand on the right side of the bed."),
@@ -66,8 +66,8 @@ CARDS.append(dict(
     key="lab84_length",
     dc_head="Steps 7-8",
     paras=[
-        "7. " + EN("Estimate the length of tube to be inserted by measuring the distance from the tip of the nose to the earlobe and then to the 3 - 5 cm below xiphoid process and mark this length with tape or ink") + " — قدّر الطول المطلوب بقياس المسافة من طرف الأنف للـ " + EN("earlobe") + " وبعدها لـ " + EN("3 - 5 cm") + " تحت الـ " + EN("xiphoid process") + "، وعلّم الطول ده بشريط أو حبر.",
-        "8. " + EN("Lubricate 6 – 10 cm of distal end of the tube by K Y gel") + " — زلّق " + EN("6 – 10 cm") + " من الطرف البعيد للأنبوب بـ " + EN("K Y gel") + ".",
+        EN("7. Estimate the length of tube to be inserted by measuring the distance from the tip of the nose to the earlobe and then to the 3 - 5 cm below xiphoid process and mark this length with tape or ink") + " — قدّر الطول المطلوب بقياس المسافة من طرف الأنف للـ " + EN("earlobe") + " وبعدها لـ " + EN("3 - 5 cm") + " تحت الـ " + EN("xiphoid process") + "، وعلّم الطول ده بشريط أو حبر.",
+        EN("8. Lubricate 6 – 10 cm of distal end of the tube by K Y gel") + " — زلّق " + EN("6 – 10 cm") + " من الطرف البعيد للأنبوب بـ " + EN("K Y gel") + ".",
     ],
     rows=[
         ("7", "Estimate the length من طرف الأنف للـ earlobe وبعدها 3–5 سم تحت الـ xiphoid process، وعلّم الطول بشريط أو حبر."),
@@ -92,9 +92,9 @@ CARDS.append(dict(
     key="lab84_insert",
     dc_head="Steps 9-11",
     paras=[
-        "9. " + EN("Insert the tube into the selected nostril") + " — دخّل الأنبوب في فتحة الأنف اللي اخترتها.",
-        "10. " + EN("Position curved edge of the tube downward and direct the tube along the base of nostril") + " — خلي الحرف المنحني للأنبوب لتحت ووجّه الأنبوب على قاعدة فتحة الأنف.",
-        "11. " + EN("Instruct the patient to swallow during insertion (if conscious)") + " — اطلب من المريض يبلع وقت الإدخال لو كان واعي.",
+        EN("9. Insert the tube into the selected nostril") + " — دخّل الأنبوب في فتحة الأنف اللي اخترتها.",
+        EN("10. Position curved edge of the tube downward and direct the tube along the base of nostril") + " — خلي الحرف المنحني للأنبوب لتحت ووجّه الأنبوب على قاعدة فتحة الأنف.",
+        EN("11. Instruct the patient to swallow during insertion (if conscious)") + " — اطلب من المريض يبلع وقت الإدخال لو كان واعي.",
     ],
     rows=[
         ("9", "Insert the tube into the selected nostril."),
@@ -121,9 +121,9 @@ CARDS.append(dict(
     key="lab84_confirm",
     dc_head="Steps 12-14",
     paras=[
-        "12. " + EN("Remove the tube immediately if resistance is found or there are signs of distress or cough") + " — شيل الأنبوب فوراً لو لقيت " + EN("resistance") + " أو فيه علامات ضيق في النفس أو كحة.",
-        "13. " + EN("If no resistance, continue to pass the tube until marked position is at the rim of the nostril") + " — لو مفيش مقاومة كمّل لحد ما العلامة توصل لحرف فتحة الأنف.",
-        "14. " + EN("Check the placement of tube through:") + " أ- وصّل " + EN("50 ml syringe") + " بالأنبوب واسحب محتوى المعدة. ب- حقن " + EN("15 – 20 cc") + " هوا في الأنبوب مع السماع بـ " + EN("stethoscope") + " على منطقة المعدة.",
+        EN("12. Remove the tube immediately if resistance is found or there are signs of distress or cough") + " — شيل الأنبوب فوراً لو لقيت " + EN("resistance") + " أو فيه علامات ضيق في النفس أو كحة.",
+        EN("13. If no resistance, continue to pass the tube until marked position is at the rim of the nostril") + " — لو مفيش مقاومة كمّل لحد ما العلامة توصل لحرف فتحة الأنف.",
+        EN("14. Check the placement of tube through:") + " أ- وصّل " + EN("50 ml syringe") + " بالأنبوب واسحب محتوى المعدة. ب- حقن " + EN("15 – 20 cc") + " هوا في الأنبوب مع السماع بـ " + EN("stethoscope") + " على منطقة المعدة.",
     ],
     rows=[
         ("12", "شيل الأنبوب فوراً لو فيه resistance أو علامات ضيق أو كحة."),
@@ -152,9 +152,9 @@ CARDS.append(dict(
     key="lab84_secure",
     dc_head="Steps 15-17",
     paras=[
-        "15. " + EN("Secure the tube") + " — ثبّت الأنبوب.",
-        "16. " + EN("Remove gloves and wash hands") + " — اقلع الجوانتي واغسل إيديك.",
-        "17. " + EN("Documentation (date, time, size of inserted tube and patient's response)") + " — التوثيق: التاريخ، الوقت، مقاس الأنبوب اللي دخلته، ورد فعل المريض.",
+        EN("15. Secure the tube") + " — ثبّت الأنبوب.",
+        EN("16. Remove gloves and wash hands") + " — اقلع الجوانتي واغسل إيديك.",
+        EN("17. Documentation (date, time, size of inserted tube and patient's response)") + " — التوثيق: التاريخ، الوقت، مقاس الأنبوب اللي دخلته، ورد فعل المريض.",
     ],
     rows=[
         ("15", "Secure the tube."),
