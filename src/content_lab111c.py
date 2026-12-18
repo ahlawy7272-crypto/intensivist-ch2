@@ -1,0 +1,146 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="1", ico="eye",
+    title="الدرجة الأولى (Stage 1)",
+    tile_label="Stage 1",
+    key="lab111_s1",
+    dc_head="Stage 1",
+    paras=[
+        EN("Stage 1") + " عبارة عن إحمرار فقط بسطح الجلد، ومفيش أي تهتك للأنسجة: " + EN("skin is intact."),
+    ],
+    rows=[
+        ("الشكل", "إحمرار بسطح الجلد."),
+        ("الأنسجة", "مفيش تهتك — " + EN("skin is intact.")),
+    ],
+    figs=[("/workspace/site/src/img/st302_1.jpg", "ص 302 — Stage 1")],
+    rfl=["احمرار فقط.",
+         "الجلد سليم (intact).",
+         "مفيش تهتك."],
+    prec=["اتأكد من الاحمرار.",
+          "اتأكد إن الجلد سليم.",
+          "اتأكد من تخفيف الضغط."],
+    nurse=[("كل وردية", ["مكان الاحمرار.",
+                     "سلامة الجلد.",
+                     "تخفيف الضغط."]),
+           ("بلّغ", ["أي احمرار مستمر."])],
+    tips=["Stage 1: إحمرار بسطح الجلد بس، ومفيش تهتك، والـ skin is intact."],
+))
+
+CARDS.append(dict(
+    tile="2", ico="chart",
+    title="الدرجة التانية (Stage 2)",
+    tile_label="Stage 2",
+    key="lab111_s2",
+    dc_head="Stage 2",
+    paras=[
+        EN("Stage 2") + " بيبقى فيه تهتك بأنسجة الجلد: " + EN("Partial loss of the dermis."),
+        "بس مش هتشوف الـ " + EN("subcutaneous tissue (SC)") + "، وهتلاقي فيه " + EN("blisters."),
+    ],
+    rows=[
+        ("التهتك", EN("Partial loss of the dermis.")),
+        ("SC", "مش ظاهر."),
+        ("علامة مميزة", EN("blisters.")),
+    ],
+    figs=[("/workspace/site/src/img/st302_2.jpg", "ص 302 — Stage 2")],
+    rfl=["Partial loss of the dermis.",
+         "SC مش ظاهر.",
+         "فيه blisters."],
+    prec=["اتأكد من الفقاعات.",
+          "اتأكد إن الـ SC مش ظاهر.",
+          "اتأكد من العناية بالجرح."],
+    nurse=[("كل وردية", ["الفقاعات.",
+                     "SC.",
+                     "العناية."]),
+           ("بلّغ", ["أي اتساع في الجرح."])],
+    tips=["Stage 2: Partial loss of the dermis، والـ SC مش ظاهر، وفيه blisters."],
+))
+
+CARDS.append(dict(
+    tile="3", ico="drop",
+    title="الدرجة التالتة (Stage 3)",
+    tile_label="Stage 3",
+    key="lab111_s3",
+    dc_head="Stage 3",
+    paras=[
+        EN("Stage 3") + ": تهتك بأنسجة الجلد " + EN("With FULL loss of the skin tissue."),
+        "وممكن تشوف الـ " + EN("SC tissue (fatty tissue)") + "، والـ " + EN("Wound edges may be \"rolled\"."),
+        "بس الـ " + EN("Bone, tendon and muscle NOT visible."),
+    ],
+    rows=[
+        ("التهتك", EN("FULL loss of the skin tissue.")),
+        ("SC", "ممكن يظهر: " + EN("SC tissue (fatty tissue)") + "."),
+        ("حواف الجرح", "ممكن تكون " + EN("\"rolled\"") + "."),
+        ("العظم والأوتار والعضل", EN("NOT visible.")),
+    ],
+    figs=[("/workspace/site/src/img/st302_3.jpg", "ص 302 — Stage 3")],
+    rfl=["Full loss of the skin tissue.",
+         "SC ممكن يظهر.",
+         "العظم والعضل مش ظاهرين."],
+    prec=["اتأكد إن العظم مش ظاهر.",
+          "اتأكد من حواف الجرح.",
+          "اتأكد من الـ SC."],
+    nurse=[("كل وردية", ["عمق الجرح.",
+                     "الحواف.",
+                     "العظم."]),
+           ("بلّغ", ["أي تعمق."])],
+    tips=["Stage 3: Full loss of the skin tissue، والـ SC ممكن يظهر، والحواف ممكن تكون rolled، بس العظم والعضل مش ظاهرين."],
+))
+
+CARDS.append(dict(
+    tile="4", ico="vial",
+    title="الدرجة الرابعة (Stage 4)",
+    tile_label="Stage 4",
+    key="lab111_s4",
+    dc_head="Stage 4",
+    paras=[
+        EN("Stage 4") + ": " + EN("FULL loss of the skin tissue that will expose bone, muscle, tendon, and ligaments."),
+    ],
+    rows=[
+        ("التهتك", EN("FULL loss of the skin tissue.")),
+        ("الظاهر", "العظم والعضل والأوتار والأربطة."),
+    ],
+    figs=[("/workspace/site/src/img/st302_4.jpg", "ص 302 — Stage 4")],
+    rfl=["Full loss كامل.",
+         "العظم والعضل ظاهرين.",
+         "الأوتار والأربطة ظاهرة."],
+    prec=["اتأكد من العظم الظاهر.",
+          "اتأكد من الأوتار.",
+          "اتأكد من خطة العلاج."],
+    nurse=[("كل وردية", ["العمق.",
+                     "الأنسجة الظاهرة.",
+                     "العدوى."]),
+           ("بلّغ", ["أي عظم أو وتر ظاهر."])],
+    tips=["Stage 4: Full loss of the skin tissue with exposure of bone, muscle, tendon, and ligaments."],
+))
+
+CARDS.append(dict(
+    tile="5", ico="check",
+    title="مقارنة الدرجات الأربع",
+    tile_label="المقارنة",
+    key="lab111_cmp",
+    dc_head="Stages 1–4",
+    paras=[
+        "الفرق بين الدرجات الأربع في كلمة واحدة: الجلد سليم (1)، جزء من الـ dermis (2)، فقد كامل بس العظم مش ظاهر (3)، وفقد كامل بالعظم والعضل ظاهرين (4).",
+    ],
+    rows=[
+        (EN("Stage 1"), "احمرار بس، " + EN("skin intact.")),
+        (EN("Stage 2"), "فقد جزئي للـ dermis + " + EN("blisters.")),
+        (EN("Stage 3"), "فقد كامل، العظم والعضل " + EN("NOT visible.")),
+        (EN("Stage 4"), "فقد كامل + العظم والعضل والأوتار والأربطة ظاهرة."),
+    ],
+    rfl=["1: احمرار بس.",
+         "2: فقد جزئي للـ dermis.",
+         "3: فقد كامل بدون عظم ظاهر.",
+         "4: عظم وعضل وأوتار ظاهرة."],
+    prec=["اتأكد من الدرجة صح.",
+          "اتأكد من التوثيق.",
+          "اتأكد من الخطة."],
+    nurse=[("كل وردية", ["الدرجة.",
+                     "التوثيق.",
+                     "الخطة."]),
+           ("بلّغ", ["أي تدهور في الدرجة."])],
+    tips=["Stage 1 احمرار بس والـ skin intact، Stage 2 فقد جزئي للـ dermis مع blisters، Stage 3 فقد كامل بس العظم مش ظاهر، Stage 4 فقد كامل بالعظم والعضل والأوتار والأربطة."],
+))
