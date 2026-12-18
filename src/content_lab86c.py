@@ -5,6 +5,7 @@ CARDS = []
 CARDS.append(dict(
     tile="الأولى", ico="clip",
     title="التأكد من مكان الرايل",
+    tile_label="مكان الرايل",
     key="lab86_place",
     dc_head="Point 1",
     paras=[
@@ -44,6 +45,7 @@ CARDS.append(dict(
 CARDS.append(dict(
     tile="الثانية", ico="monitor",
     title="حجم السائل المتبقي في المعدة",
+    tile_label="السائل المتبقي",
     key="lab86_grv",
     dc_head="Point 2",
     paras=[

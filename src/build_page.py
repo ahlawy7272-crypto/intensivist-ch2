@@ -37,6 +37,21 @@ TAIL = re.compile(r"([A-Za-z][A-Za-z0-9 ,./%+×°'’()\-–:;]*\.)\s*$")
 ISO = '<span dir="ltr" style="unicode-bidi:isolate">%s</span>'
 
 
+
+def _tlabel(c):
+    """Short Arabic label for the home tile / mind-map leaf (the map draws .tn)."""
+    lab = c.get("tile_label")
+    if not lab:
+        lab = c.get("title", "")
+        for sep in (" — ", " – ", ":", "،"):
+            if sep in lab:
+                lab = lab.split(sep)[0]
+                break
+        lab = lab.strip()
+        if len(lab) > 26:
+            lab = lab[:25].rstrip() + "…"
+    return lab
+
 def bidi(h):
     """Add dir=ltr to English spans, and isolate a trailing Latin sentence at the end of
     an Arabic text node (otherwise its full stop jumps to the wrong side in RTL)."""
@@ -128,7 +143,7 @@ def page(spec, audio, out_file=None):
         cards.append(bidi(card_html(i, c, figs)))
     tiles = "".join(
         f'<button class="tile" data-i="{i}" data-ico="{c.get("ico","vial")}">'
-        f'<span class="tn">{c["tile"]}</span><span class="ts"></span></button>'
+        f'<span class="tn">{_tlabel(c)}</span><span class="ts">{c["tile"]}</span></button>'
         for i, c in enumerate(spec["cards"]))
     home = (f'<div id="home"><div class="idxwrap"><a class="idxlink" href="{chapter_idx(spec)}">فهرس الفصل</a></div>'
             f'<div class="hg"><h2 class="hgt">{spec["home_title"]}</h2><div class="tiles">{tiles}</div></div></div>')

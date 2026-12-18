@@ -5,6 +5,7 @@ CARDS = []
 CARDS.append(dict(
     tile="1", ico="steps",
     title="قياس المسافة: من الأنف للـ ear lobe",
+    tile_label="قياس المسافة",
     key="lab85_measure1",
     dc_head="Step 1",
     paras=[
@@ -31,6 +32,7 @@ CARDS.append(dict(
 CARDS.append(dict(
     tile="2", ico="steps",
     title="تكملة القياس لتحت الـ xiphisternum",
+    tile_label="تكملة القياس",
     key="lab85_measure2",
     dc_head="Step 2",
     paras=[
@@ -84,6 +86,7 @@ CARDS.append(dict(
 CARDS.append(dict(
     tile="4", ico="syr",
     title="إدخال الأنبوب للطول المطلوب",
+    tile_label="إدخال الأنبوب",
     key="lab85_advance",
     dc_head="Step 4",
     paras=[
