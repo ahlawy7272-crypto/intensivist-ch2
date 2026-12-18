@@ -142,6 +142,11 @@ CARDS.append(dict(
         ("ممنوع", EN("Nipples") + " و " + EN("Mandible.")),
         ("خد بالك", "المريض ممكن يكون نايم."),
     ],
+    flag=[
+        "الكتاب نفسه بيقول حاجتين مختلفين: في (A) فتح العين بيقول \"بلاش الـ Nipples والـ Mandible\" كأماكن للألم، وفي (C) الاستجابة الحركية بيستخدم Painful Stimulation في الـ Mandible عشان يقيس Localizes pain.",
+        "الأماكن المعتمدة للتحفيز المؤلم المركزي هي supraorbital pressure أو trapezius squeeze، وبيتجنّب sternal rub والـ nipple.",
+    ],
+    flag_src="المصدر: StatPearls — Glasgow Coma Scale (NCBI Bookshelf, 2024) + Resuscitation Council UK — ALS manual (sites of painful stimulus)",
     rfl=["الألم يكون طرفي.",
          "أماكن: أظافر، جبهة/حجاج، شحمة ودن.",
          "ممنوع الحلمات والفك."],
