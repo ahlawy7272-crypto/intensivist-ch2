@@ -426,4 +426,7 @@
 | `lab110.html` | Top Sites for Pressure Injuries — ص 301 | 8 مواقع (Occipital، Behind the Ears، Shoulders، Elbows، Sacral area، Hips، Inside of the knees، Heels and Ankles) + مواقع وضعية الجانب والاستلقاء من الرسم. 3 كروت مع صورتين، 8 فلاش كارد، 10 أسئلة. |
 | `lab111.html` | Stages of Pressure Injury — ص 302 | Stage 1 (احمرار، skin intact)، 2 (Partial loss of dermis + blisters)، 3 (FULL loss، العظم NOT visible)، 4 (عظم وعضل وأوتار وأربطة ظاهرة) + جدول مقارنة. 5 كروت بأربع صور، 11 فلاش كارد، 11 سؤال. |
 | `lab112.html` | Stages — Diagram — ص 303 | رسم طبقات الجلد (Epidermis، Dermis، Subcutaneous fat، Soft tissue، Bone) والدرجات الأربع عليه، وبوكس "ملاحظات بخط اليد في الكتاب" لنوتة البيتادين 10%. 3 كروت، 8 فلاش كارد، 8 أسئلة. |
+| `lab113.html` | Prevention of Pressure Injury — ص 304 | الجلد جاف ونظيف، ملاية وجاون نضيفين، تغذية وسوائل، تقليب كل ساعتين (السمين كل ساعة)، تقييم الجلد تحت الأجهزة، والمرتبة الهوائية لكل مرضى الـ ICU. 5 كروت، 8 فلاش كارد، 9 أسئلة. |
+| `lab114.html` | Treatment of Pressure Injury — ص 305 | العلاج حسب الدرجة: Stage 1، Stage 2، Stage 3 و 4، وBepanthen Plus بعد الالتئام + بوكس "ملاحظة على الكتاب" عن المضاد الحيوي. 5 كروت، 15 فلاش كارد، 14 سؤال. |
+| `lab115.html` | Patients Position — Supine — ص 306 | 24-Hour schedule for positioning، وضعية Supine (أفضل وضع لجراحة البطن)، وممنوعاتها (OSA، ICP، Pulmonary Edema، بعد جراحة القلب). 4 كروت مع صورة الوضعية، 9 فلاش كارد، 11 سؤال. |
 | — | غلاف الفصل الثامن (Chapter 8 — Miscellaneous) — ص 290/غلاف | صفحة غلاف بدون محتوى؛ اتعمل لها ch8.html كفهرس للفصل، زي باقي الفصول. |
