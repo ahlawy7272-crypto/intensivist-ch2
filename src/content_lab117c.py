@@ -1,0 +1,147 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="1", ico="bed",
+    title="وضعية فاولر (3) Fowler's",
+    tile_label="Fowler's",
+    key="lab117_def",
+    dc_head="(3) Fowler's Position",
+    paras=[
+        EN("Fowler's Position") + " هي الوضعية القياسية للمريض في الـ " + EN("ICU") + ": " + EN("This is the standard patients position in the ICU."),
+        "و" + EN("The patients is seated or semi seated with knee either bent or straight") + " — المريض جالس أو شبه جالس والركبة إما أن تكون منثنية أو ممددة.",
+    ],
+    rows=[
+        ("المكانة", "الوضع القياسي في الـ " + EN("ICU.")),
+        ("شكل المريض", "جالس أو شبه جالس."),
+        ("الركبة", "منثنية أو ممددة."),
+    ],
+    figs=[("/workspace/site/src/img/fw308.jpg", "ص 308 — أشكال وضعية Fowler's بالدرجات")],
+    rfl=["الوضع القياسي في الـ ICU.",
+         "المريض جالس أو شبه جالس.",
+         "الركبة منثنية أو ممددة."],
+    prec=["اتأكد من درجة الجلوس.",
+          "اتأكد من وضع الركبة.",
+          "اتأكد من راحة المريض."],
+    nurse=[("كل وردية", ["درجة الجلوس.",
+                     "الركبة.",
+                     "الراحة."]),
+           ("بلّغ", ["أي عدم راحة."])],
+    tips=["Fowler's هي الوضعية القياسية في الـ ICU: المريض جالس أو شبه جالس، والركبة منثنية أو ممددة."],
+))
+
+CARDS.append(dict(
+    tile="2", ico="vial",
+    title="مع التغذية (Enteral Feeding)",
+    tile_label="التغذية",
+    key="lab117_feeding",
+    dc_head="Fowler's & Enteral Feeding",
+    paras=[
+        "طبعًا هو أفضل وضع على الإطلاق في حالة إن المريض بتاعك ماشي على " + EN("Enteral Feeding."),
+        "لأنه بيسهل الـ " + EN("Swallowing") + "، وكمان بيقلل أي " + EN("Risk of Aspiration."),
+        "بالإضافة إنه بيساعد على إنه يحافظ على مكان الـ " + EN("NGT."),
+    ],
+    rows=[
+        ("أفضل وضع لـ", EN("Enteral Feeding.")),
+        ("بيسهل", EN("Swallowing.")),
+        ("بيقلل", EN("Risk of Aspiration.")),
+        ("بيحافظ على", "مكان الـ " + EN("NGT.")),
+    ],
+    rfl=["أفضل وضع للتغذية.",
+         "بيسهل البلع.",
+         "بيقلل الشفط ويحافظ على الـ NGT."],
+    prec=["اتأكد من رفع الرأس.",
+          "اتأكد من الـ NGT.",
+          "اتأكد من علامات الشفط."],
+    nurse=[("وقت التغذية", ["رفع الرأس.",
+                       "مكان الـ NGT.",
+                       "علامات الشفط."]),
+           ("بلّغ", ["أي كحة أو شفط."])],
+    tips=["Fowler's أفضل وضع مع الـ Enteral Feeding: بيسهل الـ Swallowing، وبيقلل الـ Risk of Aspiration، وبيحافظ على مكان الـ NGT."],
+))
+
+CARDS.append(dict(
+    tile="3", ico="monitor",
+    title="التنفس والـ Chest Expansion",
+    tile_label="التنفس",
+    key="lab117_breath",
+    dc_head="Chest expansion & oxygenation",
+    paras=[
+        EN("Fowler's Position") + " بيعطينا فرصة أفضل للـ " + EN("Chest Expansion") + "، وبذلك بيحسن الـ " + EN("Oxygenation."),
+        "ويفضل في حالات الـ " + EN("ARDS") + "، وهو الوضع الأمثل في حالة إن عندك " + EN("Dyspnea") + " أو " + EN("Pneumonia."),
+    ],
+    rows=[
+        ("بيحسن", EN("Chest Expansion") + " و " + EN("Oxygenation.")),
+        ("يفضل في", EN("ARDS.")),
+        ("الوضع الأمثل في", EN("Dyspnea") + " أو " + EN("Pneumonia.")),
+    ],
+    rfl=["بيحسن تمدد الصدر.",
+         "وبيحسن الأكسجين.",
+         "الأمثل في ضيق النفس والالتهاب الرئوي."],
+    prec=["اتأكد من درجة الرفع.",
+          "اتأكد من الأكسجين.",
+          "اتأكد من التنفس."],
+    nurse=[("كل وردية", ["درجة الرفع.",
+                     "الأكسجين.",
+                     "التنفس."]),
+           ("بلّغ", ["أي ضيق نفس."])],
+    tips=["Fowler's بيحسن الـ Chest Expansion والـ Oxygenation، ويفضل في ARDS، وهو الأمثل في Dyspnea وPneumonia."],
+))
+
+CARDS.append(dict(
+    tile="4", ico="clip",
+    title="البطن وبعد الولادة",
+    tile_label="البطن والولادة",
+    key="lab117_abdomen",
+    dc_head="Abdomen & postpartum",
+    paras=[
+        "كمان الـ " + EN("Fowler's Position") + " بيقلل الـ " + EN("Tension on Abdominal Muscles") + "، وبالتالي لو مريض عامل " + EN("Abdominal Surgery") + " هو بيريحه، وكمان بيحسن الـ " + EN("Drainage."),
+        "وفي الـ " + EN("Postpartum Woman") + " هو بيحسن الـ " + EN("Uterine Drainage."),
+    ],
+    rows=[
+        ("بيقلل", EN("Tension on Abdominal Muscles.")),
+        ("مفيد في", EN("Abdominal Surgery") + " — بيريحه وبيحسن الـ " + EN("Drainage.")),
+        ("بعد الولادة", "بيحسن الـ " + EN("Uterine Drainage.")),
+    ],
+    rfl=["بيقلل شد عضلات البطن.",
+         "بيريح مريض جراحة البطن.",
+         "بيحسن تصريف الرحم بعد الولادة."],
+    prec=["اتأكد من الجرح.",
+          "اتأكد من التصريف.",
+          "اتأكد من الراحة."],
+    nurse=[("كل وردية", ["الجرح.",
+                     "التصريف.",
+                     "الراحة."]),
+           ("بلّغ", ["أي ألم شديد."])],
+    tips=["Fowler's بيقلل الـ Tension on Abdominal Muscles فبيريح مريض جراحة البطن وبيحسن الـ Drainage، وبيحسن الـ Uterine Drainage بعد الولادة."],
+))
+
+CARDS.append(dict(
+    tile="5", ico="steps",
+    title="أنواع Fowler's الأربعة",
+    tile_label="الأنواع",
+    key="lab117_types",
+    dc_head="4 أوضاع",
+    paras=[
+        EN("Fowler's Position") + " بتتقسم لـ " + EN("4") + " أوضاع حسب درجة رفع الرأس:",
+    ],
+    rows=[
+        (EN("Low Fowler's Position"), EN("15 – 30 degree.")),
+        (EN("Semi Fowler's Position"), EN("30 – 45 degree.")),
+        (EN("Standard Fowler's Position"), EN("45 – 60 degree.")),
+        (EN("High Fowler's Position"), EN("60 – 90 degree.")),
+    ],
+    rfl=["Low: 15–30 درجة.",
+         "Semi: 30–45 درجة.",
+         "Standard: 45–60 درجة.",
+         "High: 60–90 درجة."],
+    prec=["اتأكد من الدرجة.",
+          "اتأكد من راحة المريض.",
+          "اتأكد من التوثيق."],
+    nurse=[("كل وردية", ["الدرجة.",
+                     "الراحة.",
+                     "التوثيق."]),
+           ("بلّغ", ["أي عدم راحة."])],
+    tips=["أنواع Fowler's: Low 15–30، Semi 30–45، Standard 45–60، High 60–90 درجة."],
+))
