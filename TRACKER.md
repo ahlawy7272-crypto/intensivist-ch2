@@ -416,4 +416,7 @@
 | `lab100.html` | Glasgow Coma Scale (GCS) — ص 291 | الـ GCS: استخدامه (LOC وTBI)، 3 عناصر (Eye 1–4، Motor 1–6، Verbal 1–5 أو Grimace 1–5)، الفرق بين المركّب ETT وغير المركّب، أقصى 15 وأقل 3، التفسير، قاعدة الـ 8 (ETT+Ventilator)، حالة الـ 3 أيام والـ DNR، والـ Sedation والقاعدة الذهبية. 7 كروت، 20 فلاش كارد، 14 سؤال. |
 | `lab101.html` | GCS Table — ص 292 | جدول الـ GCS كامل: Eye Opening (4–1)، Verbal Response (5–1)، Grimace (5–1)، Motor Response (6–1) بالشرح العربي لكل درجة، وقواعد الفحص والألم (أظافر/جبهة/شحمة الودن، وممنوع الحلمات والفك). 5 كروت، 20 فلاش كارد، 12 سؤال. |
 | `lab102.html` | Pain Scales — ص 293 | مقاييس الألم الكلامية: Simple Descriptive (6 مستويات) وNumerical 0–10، وصورتين مقصوصين من الصفحة، ومين بنستخدمها معاه (Conscious Patient). 3 كروت، 10 فلاش كارد، 8 أسئلة. |
+| `lab103.html` | Non-Verbal Pain Scale — ص 294 | Face Scale من 0 لـ 10 (NO HURT → HURTS WORST) + Behavioral Pain Scale (BPS) 3–12 ببنودها التلاتة (تعبيرات الوش، الأطراف العلوية، التعامل مع الـ ventilation)، للمريض غير الواعي. 6 كروت مع صورتين مقصوصين، 18 فلاش كارد، 12 سؤال. |
+| `lab104.html` | Revised Trauma Scale — ص 295 | 3 فئات (GCS x، SBP y، RR z) بنقاط من 0 لـ 4، والمجموع: 12 Delayed، 11 Urgent، 10 أو أقل Immediate. 5 كروت مع صورة الجدول، 20 فلاش كارد، 12 سؤال. |
+| `lab105.html` | Bundles — ص 296 | VAP bundles (7)، CLABSI Bundle (6)، CAUTI Bundles (7)، والاختصارات. 4 كروت، 15 فلاش كارد، 12 سؤال. |
 | — | غلاف الفصل الثامن (Chapter 8 — Miscellaneous) — ص 290/غلاف | صفحة غلاف بدون محتوى؛ اتعمل لها ch8.html كفهرس للفصل، زي باقي الفصول. |
