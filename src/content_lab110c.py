@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="1", ico="list",
+    title="أشهر مواقع قرح الضغط",
+    tile_label="المواقع",
+    key="lab110_sites",
+    dc_head="Top Sites for Pressure Injuries",
+    paras=[
+        "أشهر " + EN("8") + " مواقع للـ " + EN("Pressure Injuries") + " حسب الكتاب:",
+    ],
+    rows=[
+        ("1", EN("Occipital (back of head).")),
+        ("2", EN("Behind the Ears.")),
+        ("3", EN("Shoulders.")),
+        ("4", EN("Elbows.")),
+        ("5", EN("Sacral area.")),
+        ("6", EN("Hips.")),
+        ("7", EN("Inside of the knees.")),
+        ("8", EN("Heels and Ankles.")),
+    ],
+    figs=[("/workspace/site/src/img/ps301_sites.jpg", "ص 301 — أشهر مواقع قرح الضغط على الجسم")],
+    rfl=["8 مواقع أساسية.",
+         "القفا والأذنين والكتفين والكوع.",
+         "العجز والورك وداخل الرُكب والكعب والكاحل."],
+    prec=["اتأكد من فحص المواقع الثمانية.",
+          "اتأكد من العظم البارز.",
+          "اتأكد من الأجهزة الضاغطة."],
+    nurse=[("كل وردية", ["القفا والأذنين.",
+                     "الكتفين والكوع.",
+                     "العجز والورك والكعب."]),
+           ("بلّغ", ["أي احمرار في أي موقع."])],
+    tips=["أشهر 8 مواقع: Occipital (back of head)، Behind the Ears، Shoulders، Elbows، Sacral area، Hips، Inside of the knees، Heels and Ankles."],
+))
+
+CARDS.append(dict(
+    tile="2", ico="bed",
+    title="وضعية النوم على الجانب",
+    tile_label="على الجانب",
+    key="lab110_side",
+    dc_head="Side-lying position",
+    paras=[
+        "في وضعية النوم على الجانب (" + EN("Side-lying") + ") المواقع اللي بتتعرض للضغط هي:",
+    ],
+    rows=[
+        ("الرأس", EN("Ear.")),
+        ("الكتف", EN("Shoulder.")),
+        ("الكوع", EN("Elbow.")),
+        ("الورك", EN("Hip.")),
+        ("الفخذ", EN("Thigh.")),
+        ("الساق", EN("Leg.")),
+        ("الكعب", EN("Heel.")),
+    ],
+    figs=[("/workspace/site/src/img/ps301_lying.jpg", "ص 301 — مواقع الضغط في وضعية الجانب والاستلقاء")],
+    rfl=["الأذن والكتف والكوع.",
+         "الورك والفخذ والساق.",
+         "الكعب."],
+    prec=["اتأكد من وضع الوسادات.",
+          "اتأكد من الأذن والكتف.",
+          "اتأكد من الكعب."],
+    nurse=[("كل وردية", ["الوسادات.",
+                     "الأذن والكتف.",
+                     "الكعب."]),
+           ("بلّغ", ["أي احمرار في الأذن أو الكتف."])],
+    tips=["في وضعية الجانب: Ear، Shoulder، Elbow، Hip، Thigh، Leg، Heel."],
+))
+
+CARDS.append(dict(
+    tile="3", ico="steps",
+    title="وضعية الاستلقاء على الظهر",
+    tile_label="على الظهر",
+    key="lab110_supine",
+    dc_head="Supine position",
+    paras=[
+        "في وضعية الاستلقاء على الظهر المواقع اللي بتتعرض للضغط هي:",
+    ],
+    rows=[
+        ("الكوع", EN("Elbow.")),
+        ("القفص الصدري", EN("Rib cage.")),
+        ("الفخذ", EN("Thigh.")),
+        ("الرُكب", EN("Knees.")),
+        ("الصوابع", EN("Toes.")),
+    ],
+    rfl=["الكوع والقفص الصدري.",
+         "الفخذ والرُكب.",
+         "الصوابع."],
+    prec=["اتأكد من الكعب والرُكب.",
+          "اتأكد من الصوابع.",
+          "اتأكد من تغيير الوضع."],
+    nurse=[("كل وردية", ["الكعب والرُكب.",
+                     "الصوابع.",
+                     "تغيير الوضع."]),
+           ("بلّغ", ["أي احمرار."])],
+    tips=["في وضعية الاستلقاء: Elbow، Rib cage، Thigh، Knees، Toes."],
+))
