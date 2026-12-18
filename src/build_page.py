@@ -68,6 +68,8 @@ def _tlabel(c):
             lab = lab[:25].rstrip() + "…"
     return lab
 
+RANGE = re.compile(r'(?<![\d.,])(\d+(?:\.\d+)?\s*[\u2013\u2014-]\s*\d+(?:\.\d+)?)(?![\d.])')
+
 def bidi(h):
     """Add dir=ltr to English spans, and isolate a trailing Latin sentence at the end of
     an Arabic text node (otherwise its full stop jumps to the wrong side in RTL)."""
@@ -84,7 +86,8 @@ def bidi(h):
         elif depth_en:
             out.append(p)
         else:
-            out.append(TAIL.sub(lambda m: ISO % m.group(1), p))
+            q = RANGE.sub(lambda m: '<span class="nr">%s</span>' % m.group(1), p)
+            out.append(TAIL.sub(lambda m: ISO % m.group(1), q))
     return "".join(out)
 
 
