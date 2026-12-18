@@ -1,4 +1,4 @@
-آخر صفحة خلصت: p285 (lab94) — Urinary Catheter Insertion Procedure
-وقف: part 7 من 8 خلص (آخر صفحة فيه printed 285 = PDF page 44).
-الصفحة الجاية p286 محتاجة part 8 PDF — مش موجود في /downloads.
-لما يوصل: p286 = أول صفحة في part 8 (تقريباً PDF page 1 = printed 286).
+آخر صفحة خلصت: p286 (lab95) — Urinary Catheter Insertion Performance Checklist
+الصفحة الجاية: p287 = PDF page 2 في part 8 (printed = PDF page في part 8 + 285)
+مسار الـ PDF: /downloads/THE INTENSIVIST - part 8 of 8 (pages 309-346).pdf (38 صفحة)
+قاعدة الفوتر في part 8: printed = PDF page + 285
