@@ -1,0 +1,96 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="يعني إيه Mixed", ico="drop",
+    title="يعني إيه Mixed",
+    key="abg_mixdef",
+    dc_head="Mixed / Combined",
+    paras=[
+        "يعني إيه " + EN("mixed") + "؟ يعني انت عندك الـ " + EN("two systems") + " فيهم نفس المشكلة.",
+        "يعني الرئة والكلية الاتنين ماشيين في نفس الاتجاه، مش واحد بيصلّح التاني.",
+        "وهنعرفها إزاي؟ هتلاقي الـ " + EN("3 variables") + " بتوعنا يا إما التلاتة " + EN("acidosis") + " يا إما التلاتة " + EN("alkalosis") + ".",
+        "وعملياً: الـ " + EN("pH") + " والـ " + EN("PCO2") + " والـ " + EN("HCO3") + " كلهم " + EN("abnormal") + " وكلهم في نفس الاتجاه.",
+    ],
+    rows=[
+        ("المعنى", "النظامين فيهم نفس المشكلة."),
+        ("علامتها", "التلات متغيرات في نفس الاتجاه."),
+        ("مثال acidosis", "التلاتة acidosis."),
+        ("مثال alkalosis", "التلاتة alkalosis."),
+    ],
+    rfl=["التلاتة في نفس الاتجاه = mixed.",
+         "الحالة دي معناها مشكلتين مع بعض، فالمتابعة أهم.",
+         "أي تدهور سريع = طارئ."],
+    prec=["اقرا التلات متغيرات.",
+          "شوف اتجاه كل واحد.",
+          "لو الاتجاه واحد، اكتب mixed."],
+    nurse=[("قبل التسجيل", ["سجّل التلاتة.",
+                          "شوف الاتجاه.",
+                          "سجّل mixed."]),
+           ("بلّغ", ["حالة mixed.",
+                    "تدهور."])],
+    tips=["Mixed = التلات متغيرات في نفس الاتجاه."],
+))
+
+CARDS.append(dict(
+    tile="مثال 1", ico="vial",
+    title="مثال 1: pH 7.33",
+    key="abg_mixex1",
+    dc_head="Example 1",
+    paras=[
+        "المثال الأول: " + EN("pH: 7.33") + "، و " + EN("PCO2: 47") + "، و " + EN("HCO3: 19") + ".",
+        "هنا الـ " + EN("3 variables") + " بتوعنا كلهم " + EN("abnormal") + " وكلهم " + EN("acidosis") + "، يبقى دي حالة " + EN("mixed") + ".",
+        "والـ " + EN("pH") + " " + EN("abnormal") + " ناحية " + EN("acidosis") + "، والـ " + EN("PCO2") + " " + EN("abnormal") + " وبيقول " + EN("respiratory acidosis") + "، والـ " + EN("HCO3") + " " + EN("abnormal") + " وبيقول " + EN("metabolic acidosis") + ".",
+        "فالاتنين في نفس الاتجاه، وتبقى دي حالة " + EN("mixed / combined respiratory and metabolic acidosis") + ".",
+    ],
+    rows=[
+        ("pH", EN("7.33 (abnormal, acidosis).")),
+        ("PCO2", EN("47 (abnormal, respiratory acidosis).")),
+        ("HCO3", EN("19 (abnormal, metabolic acidosis).")),
+        ("الخلاصة", EN("Mixed respiratory and metabolic acidosis.")),
+    ],
+    rfl=["pH 7.33 مع PCO2 عالي و HCO3 واطي = بلّغ.",
+         "التلاتة acidosis، يعني المشكلة في النظامين مع بعض.",
+         "أي تدهور = طارئ."],
+    prec=["اقرا التلاتة.",
+          "شوف الاتجاه.",
+          "سجّل الاسم الكامل."],
+    nurse=[("قبل التسجيل", ["سجّل التلاتة.",
+                          "شوف الاتجاه.",
+                          "سجّل mixed."]),
+           ("بلّغ", ["pH 7.33.",
+                    "تعب تنفسي."])],
+    tips=["pH 7.33 + PCO2 47 + HCO3 19 = mixed respiratory and metabolic acidosis."],
+))
+
+CARDS.append(dict(
+    tile="مثال 2", ico="pen",
+    title="مثال 2: pH 7.47",
+    key="abg_mixex2",
+    dc_head="Example 2",
+    paras=[
+        "المثال التاني: " + EN("pH: 7.47") + "، و " + EN("PCO2: 31") + "، و " + EN("HCO3: 29") + ".",
+        "هنا الـ " + EN("3 variables") + " بتوعنا كلهم " + EN("abnormal") + " وكلهم " + EN("alkalosis") + "، يبقى دي حالة " + EN("mixed") + ".",
+        "والـ " + EN("pH") + " " + EN("abnormal") + " ناحية " + EN("alkalosis") + "، والـ " + EN("PCO2") + " " + EN("abnormal") + " وبيقول " + EN("respiratory alkalosis") + "، والـ " + EN("HCO3") + " " + EN("abnormal") + " وبيقول " + EN("metabolic alkalosis") + ".",
+        "فالاتنين في نفس الاتجاه، وتبقى دي حالة " + EN("mixed / combined respiratory and metabolic alkalosis") + ".",
+    ],
+    rows=[
+        ("pH", EN("7.47 (abnormal, alkalosis).")),
+        ("PCO2", EN("31 (abnormal, respiratory alkalosis).")),
+        ("HCO3", EN("29 (abnormal, metabolic alkalosis).")),
+        ("الخلاصة", EN("Mixed respiratory and metabolic alkalosis.")),
+    ],
+    rfl=["pH 7.47 مع PCO2 واطي و HCO3 عالي = بلّغ.",
+         "التلاتة alkalosis، يعني المشكلة في النظامين مع بعض.",
+         "أي تدهور = طارئ."],
+    prec=["اقرا التلاتة.",
+          "شوف الاتجاه.",
+          "سجّل الاسم الكامل."],
+    nurse=[("قبل التسجيل", ["سجّل التلاتة.",
+                          "شوف الاتجاه.",
+                          "سجّل mixed."]),
+           ("بلّغ", ["pH 7.47.",
+                    "تدهور."])],
+    tips=["pH 7.47 + PCO2 31 + HCO3 29 = mixed respiratory and metabolic alkalosis."],
+))

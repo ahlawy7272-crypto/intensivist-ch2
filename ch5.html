@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>الفصل الخامس: التهوية الميكانيكية | THE INTENSIVIST</title>
+<style>
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:400;font-display:swap;src:url(fonts/plex-ar-400-fb3f71af7b.ttf) format('truetype')}
+@font-face{font-family:'IBM Plex Sans Arabic';font-weight:600;font-display:swap;src:url(fonts/plex-ar-600-d5df9c8633.ttf) format('truetype')}
+:root{--bg:#003333;--bg2:#002626;--card:#0a4444;--card2:#063636;--line:#1d5b5b;--gold:#dfa84e;--txt:#f4f1e6;--mut:#b9c9c0;--ok:#3fbf7f;--bad:#e5484d;--teal:#0e8a8a}
+*{box-sizing:border-box;margin:0}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:linear-gradient(160deg,var(--bg2),#003d3d);color:var(--txt);min-height:100vh;padding:56px 12px 48px;transition:background .3s,color .3s}
+body.light{background:linear-gradient(160deg,#f6f2e4,#e6efe7);--card:#fffdf6;--card2:#eef3ec;--line:#cfdcd2;--gold:#b8791a;--txt:#16352f;--mut:#5b6f66;--teal:#0e8a7d}
+.w{max-width:760px;margin:auto}
+h1{color:var(--gold);font-weight:600;font-size:24px;text-align:center;line-height:1.5}
+.sub{text-align:center;color:var(--mut);margin:6px 0 18px;font-size:14px}
+.tg{position:fixed;top:10px;left:10px;z-index:9;display:flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;color:var(--txt);background:var(--card);border:1.5px solid var(--gold);border-radius:999px;padding:6px 12px;cursor:pointer}
+.tabs{display:flex;gap:8px;justify-content:center;margin:0 0 16px;flex-wrap:wrap}
+.tabs button{font-family:inherit;font-size:15px;color:var(--txt);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 18px;cursor:pointer}
+.tabs button.on{border-color:var(--gold);color:var(--gold);font-weight:600}
+.mo{display:none}.mo.on{display:block}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2{color:var(--gold);font-size:18px;font-weight:600;margin-bottom:8px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card p,.card li{font-size:15px;line-height:1.9}
+.card ul{padding-right:20px}
+.en{direction:ltr;unicode-bidi:isolate}
+.play{font-family:inherit;font-size:13px;color:var(--gold);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:4px 14px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.play:disabled{opacity:.4;cursor:default}
+.toolbar{display:flex;gap:8px;justify-content:center;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.toolbar button{font-family:inherit;font-size:13px;color:var(--txt);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.toolbar button.on{border-color:var(--gold);color:var(--gold)}
+.note{background:var(--card2);border:1.5px dashed var(--gold);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.note h2{color:var(--gold);font-size:16px;font-weight:600;margin-bottom:8px}
+.note p,.note li{font-size:14px;line-height:1.9;color:var(--mut)}
+.note .src{font-size:12px;color:var(--mut);margin-top:8px}
+.hl{color:var(--gold);font-weight:600}
+.formula{direction:ltr;text-align:center;background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0;font-size:14px;line-height:2}
+/* flashcards */
+.fc{background:var(--card);border:1.5px solid var(--line);border-radius:14px;min-height:190px;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;cursor:pointer;font-size:17px;line-height:2;user-select:none}
+.fc .side{font-size:13px;color:var(--mut);display:block;margin-bottom:8px}
+.fctl{display:flex;gap:8px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.fctl button{font-family:inherit;font-size:14px;color:var(--txt);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:7px 18px;cursor:pointer}
+.fctl button.know{border-color:var(--ok);color:var(--ok)}
+.fctl button.rev{border-color:var(--gold);color:var(--gold)}
+.pg{text-align:center;font-size:13px;color:var(--mut);margin-top:12px}
+.pg .bar{height:8px;border-radius:4px;background:rgba(127,127,127,.25);margin-top:6px;overflow:hidden}
+.pg .bar i{display:block;height:100%;background:var(--gold);border-radius:4px;width:0}
+/* quiz */
+.q{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:16px}
+.q h3{font-size:16px;font-weight:600;line-height:2;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:right;font-family:inherit;font-size:15px;line-height:1.8;color:var(--txt);background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;cursor:pointer}
+.opt:hover{border-color:var(--gold)}
+.opt.correct{border-color:var(--ok);background:rgba(63,191,127,.15)}
+.opt.wrong{border-color:var(--bad);background:rgba(229,72,77,.15)}
+.opt:disabled{cursor:default}
+.why{display:none;font-size:14px;line-height:1.9;color:var(--mut);border-top:1px dashed var(--line);padding-top:10px;margin-top:4px}
+.why.show{display:block}
+.qnav{display:flex;justify-content:center;margin-top:12px}
+.qnav button{font-family:inherit;font-size:14px;color:var(--txt);background:var(--card);border:1.5px solid var(--gold);border-radius:999px;padding:7px 22px;cursor:pointer}
+.result{text-align:center;padding:24px}
+.result .score{font-size:40px;color:var(--gold);font-weight:600}
+/* mistakes */
+.mi{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:10px;font-size:14px;line-height:1.9}
+.mi .qq{font-weight:600;margin-bottom:4px}
+.mi .ya{color:var(--bad)}.mi .ca{color:var(--ok)}
+.empty{text-align:center;color:var(--mut);padding:30px 0;font-size:15px}
+.clr{font-family:inherit;font-size:13px;color:var(--bad);background:none;border:1.5px solid var(--bad);border-radius:999px;padding:5px 16px;cursor:pointer;display:block;margin:10px auto 0}
+.bimg{display:block;margin:12px auto;max-width:min(280px,80%);border-radius:12px;border:1.5px solid var(--line)}
+.bimg.wide{max-width:min(440px,95%)}
+.cap{text-align:center;font-size:11px;color:var(--mut);margin-top:4px;direction:ltr}
+@media(max-width:480px){h1{font-size:20px}.card h2{font-size:16px}}
+
+
+body:not(.sq) #exp .card:not(.cur){display:none!important}
+body:not(.sq) #exp .note{display:none}
+body:not(.sq).lastsec #exp .note{display:block}
+body.sq .snav{display:none}
+.snav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 12px}
+.snav button{font-family:inherit;font-size:14px;color:var(--txt);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;cursor:pointer;min-height:44px}
+.snav button.pri{border-color:var(--gold);color:var(--gold);font-weight:600}
+.snav button:disabled{opacity:.35;cursor:default}
+.snav .mid{flex:1;font-weight:600}
+.snav.bot{margin:14px 0 0}
+.secbar{height:5px;border-radius:99px;background:var(--line);margin:0 0 12px;overflow:hidden}.secbar i{display:block;height:100%;background:var(--gold);width:0;transition:width .3s}
+.menu{position:fixed;inset:0;z-index:200;background:rgba(0,0,0,.55);display:none;align-items:flex-end;justify-content:center}
+.menu.on{display:flex}
+.menu .sheet{background:var(--card);border:1.5px solid var(--gold);border-radius:18px 18px 0 0;width:100%;max-width:640px;max-height:82vh;overflow:auto;padding:14px 12px 22px}
+.menu h3{margin:0 0 10px;color:var(--gold);font-size:16px;display:flex;justify-content:space-between;align-items:center}
+.menu h3 button{font-family:inherit;background:none;border:1.5px solid var(--line);color:var(--txt);border-radius:999px;padding:3px 12px;cursor:pointer}
+.menu .it{display:flex;gap:10px;align-items:center;width:100%;text-align:start;font-family:inherit;font-size:14.5px;color:var(--txt);background:var(--card2);border:1.5px solid var(--line);border-radius:10px;padding:9px 10px;margin:0 0 6px;cursor:pointer}
+.menu .it.cur{border-color:var(--gold)}
+.menu .it .n{direction:ltr;color:var(--gold);min-width:24px;text-align:center;font-weight:600}
+.menu .it .ck{margin-inline-start:auto;color:var(--ok)}
+
+.tabs{display:none!important}
+body{padding-bottom:120px!important}
+.gbar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));width:min(calc(100% - 22px),620px);z-index:150;border-radius:32px;padding:6px;
+background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(0,80,80,.30) 45%,rgba(0,51,51,.42) 100%);
+-webkit-backdrop-filter:blur(26px) saturate(190%) brightness(1.08);backdrop-filter:blur(26px) saturate(190%) brightness(1.08);
+border:1px solid rgba(255,255,255,.26);
+box-shadow:0 14px 40px rgba(0,0,0,.42),0 2px 8px rgba(0,0,0,.25),inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.12),inset 0 0 22px rgba(255,255,255,.06);overflow:hidden}
+.gbar::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 90% at 20% -20%,rgba(255,255,255,.35),transparent 55%)}
+body.light .gbar{background:linear-gradient(160deg,rgba(255,255,255,.75) 0%,rgba(230,242,236,.5) 60%,rgba(214,232,224,.55) 100%);border-color:rgba(255,255,255,.95);box-shadow:0 12px 32px rgba(20,70,60,.25),inset 0 1.5px 0 #fff}
+.gscroll{display:flex;gap:6px;overflow-x:auto;scroll-behavior:smooth;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;padding:1px 4px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 16px,#000 calc(100% - 16px),transparent 100%)}
+.gscroll::-webkit-scrollbar{display:none}
+.gi{position:relative;flex:0 0 auto;scroll-snap-align:center;font-family:inherit;font-size:13.5px;color:var(--txt);background:transparent;border:0;border-radius:22px;padding:10px 15px;min-height:42px;cursor:pointer;white-space:nowrap;transition:background .25s,color .25s,transform .2s}
+.gi:active{transform:scale(.94)}
+.gi.on{color:#ffd978;background:linear-gradient(180deg,rgba(255,217,120,.30),rgba(228,176,60,.16));font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 1px rgba(255,217,120,.55),0 3px 12px rgba(0,0,0,.25)}
+body.light .gi.on{color:#7a4f00;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(240,200,110,.55))}
+.gi.sec{min-width:40px;padding:10px 12px;direction:ltr;text-align:center}
+.gi.dn:not(.on){color:var(--ok)}
+.gsep{flex:0 0 1px;background:rgba(255,255,255,.25);margin:8px 2px}
+.menu{bottom:0}
+
+</style>
+<style>
+.fig{width:100%;max-width:480px;display:block;margin:10px auto;direction:ltr;color:var(--txt)}
+@keyframes swell{from{transform:scale(1)}to{transform:scale(1.22)}}
+@keyframes shrink{from{transform:scale(1)}to{transform:scale(.78)}}
+@keyframes wd{0%{transform:translateX(0);opacity:0}30%{opacity:1}100%{transform:translateX(10px);opacity:0}}
+@keyframes grow{from{width:20px}to{width:160px}}
+@keyframes dropfall{0%{transform:translateY(0);opacity:1}80%{opacity:1}100%{transform:translateY(40px);opacity:0}}
+.swell{animation:swell 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.shrink{animation:shrink 3s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+.wdrop,.wdrop2{animation:wd 2s linear infinite}
+.grow{animation:grow 5s ease-in-out infinite alternate}
+.d1{animation:dropfall 1.4s linear infinite}.d2{animation:dropfall 1.4s linear .7s infinite}
+@media (prefers-reduced-motion:reduce){.swell,.shrink,.wdrop,.wdrop2,.grow,.d1,.d2{animation:none!important}}
+.warnbox{background:rgba(229,72,77,.12);border:1.5px solid var(--bad);border-radius:12px;padding:10px 14px;margin:10px 0;font-size:14.5px;line-height:1.9}
+.sh{color:var(--gold);font-size:15px;font-weight:600;margin:14px 0 6px}
+.ex{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;font-size:14.5px;line-height:2}
+.calc{background:var(--card2);border:1.5px solid var(--gold);border-radius:12px;padding:12px;margin:12px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}
+.calc .sh{width:100%;margin:0}
+.calc label{font-size:13px;color:var(--mut);display:flex;flex-direction:column;gap:4px;flex:1;min-width:120px}
+.calc input,.calc select{font-family:inherit;font-size:15px;padding:7px;border-radius:8px;border:1.5px solid var(--line);background:var(--card);color:var(--txt);direction:ltr}
+.cres{width:100%;text-align:center;font-size:20px;color:var(--gold);font-weight:600;direction:ltr}
+.sum{background:rgba(223,168,78,.12);border-right:4px solid var(--gold);border-radius:8px;padding:8px 12px;margin:0 0 10px;font-size:14px;line-height:1.9}
+.sum b{color:var(--gold)}
+.donebtn{font-family:inherit;font-size:12.5px;color:var(--mut);background:none;border:1.5px solid var(--line);border-radius:999px;padding:3px 12px;cursor:pointer;margin-inline-start:auto}
+.donebtn.on{color:var(--ok);border-color:var(--ok)}
+.card.isdone{border-color:var(--ok)}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:10px 0;line-height:1.7}
+.tbl th{background:var(--card2);color:var(--gold);padding:7px 8px;border:1px solid var(--line);font-weight:600}
+.tbl td{padding:6px 8px;border:1px solid var(--line);vertical-align:top}
+.tblw{overflow-x:auto}.tbl td,.tbl th{font-size:13px;padding:6px 5px}
+.srch{display:flex;gap:8px;align-items:center;margin:0 0 12px}
+.srch input{flex:1;font-family:inherit;font-size:15px;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--txt)}
+.srch input:focus{outline:none;border-color:var(--gold)}
+.srch span{font-size:12.5px;color:var(--mut);white-space:nowrap}
+mark{background:rgba(223,168,78,.45);color:inherit;border-radius:3px;padding:0 2px}
+.prog{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:0 0 14px;font-size:13px;color:var(--mut)}
+.prog .row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.prog .bar{height:8px;border-radius:4px;background:rgba(127,127,127,.25);margin-top:6px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.kn{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:8px 0}
+.kn div{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:13px;line-height:1.7;text-align:center}
+.kn b{display:block;color:var(--gold);font-size:17px;direction:ltr}
+.casebox{background:var(--card2);border-right:4px solid var(--gold);border-radius:8px;padding:9px 12px;margin-bottom:10px;font-size:14.5px;line-height:1.9}
+.casebox b{color:var(--gold)}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.modes button{font-family:inherit;font-size:13px;color:var(--txt);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:5px 14px;cursor:pointer}
+.modes button.on{border-color:var(--gold);color:var(--gold)}
+.badge{display:inline-block;font-size:11.5px;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:0 8px;margin-inline-start:6px}
+.tabs button{padding:7px 14px;font-size:14px}
+.hn{direction:ltr;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;min-width:28px;text-align:center;font-size:13px;padding:0 6px}
+.tt{unicode-bidi:isolate;direction:rtl}
+.bk{border:0!important;padding:0!important;margin:0!important}.hg{margin:0 0 16px}.hgt{color:var(--gold);font-size:16px;margin:0 0 8px}.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.tile{font-family:inherit;color:var(--txt);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:12px 10px;min-height:64px;cursor:pointer;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:center;text-align:center}.tile.intro{border-color:var(--gold);color:var(--gold)}.tile.dn{border-color:var(--ok)}.tile .tn{font-weight:600;font-size:14px;direction:ltr;unicode-bidi:isolate}.tile.intro .tn{direction:rtl}.tile .ts{font-size:11.5px;opacity:.7}.back{font-family:inherit;font-size:12.5px;color:var(--gold);background:none;border:1.5px solid var(--gold);border-radius:999px;padding:3px 10px;cursor:pointer;white-space:nowrap}.botback{margin:14px 0 0;text-align:center}body:not(.ishome) #home{display:none}body.sq #home{display:none}body.ishome #exp .card{display:none!important}.srch{display:none}.srch.on{display:flex}.sub{display:none}.w h1{font-size:19px!important;line-height:1.5;margin:4px 0 8px!important}.prog{margin:0 0 8px!important;padding:6px 12px!important}.toolbar{margin:0 0 8px!important;gap:6px!important;flex-wrap:nowrap!important;overflow-x:auto}.toolbar button{padding:5px 10px!important;font-size:12.5px!important;white-space:nowrap}</style><style>.alt{padding:8px 10px;border-top:1px dashed var(--line)}.altt{color:var(--gold);font-size:13px;margin-bottom:6px}.alts{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}.ac{background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px;text-align:center;font-size:11.5px;line-height:1.4}.ac img{width:100%;height:84px;object-fit:contain;background:#fff;border-radius:6px;margin-bottom:3px}.ac b{display:block;direction:ltr;font-size:12.5px}.ac i{display:block;opacity:.8;direction:ltr;font-style:normal}.ac s{display:block;text-decoration:none;opacity:.6;font-size:10px}.ac.np{opacity:.85}.pfs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:10px}.pf{margin:0;flex:1 1 150px;max-width:230px;text-align:center}.pf img{width:100%;max-height:230px;object-fit:contain;background:#fff;border-radius:8px}.pf figcaption{font-size:11px;opacity:.75;line-height:1.5;margin-top:4px}.en{unicode-bidi:isolate!important;direction:ltr}.dc{background:var(--card2);border:1.5px solid var(--gold);border-radius:12px;margin:12px 0;overflow:hidden}.dch{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 12px;background:rgba(223,168,78,.16);color:var(--gold);font-weight:700;font-size:15px}.dch .en{direction:ltr}.tag{font-size:11px;font-weight:600;border:1px solid var(--gold);border-radius:999px;padding:1px 8px;white-space:nowrap}.dct{width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.85}.dct th{width:27%;text-align:start;vertical-align:top;color:var(--gold);padding:7px 10px;border-top:1px solid var(--line);font-weight:600}.dct td{padding:7px 10px;border-top:1px solid var(--line)}.dc .cap{padding:6px 10px 8px;border-top:1px solid var(--line)}.bk{border-right:4px solid var(--ok);padding:2px 10px 2px 0;margin:6px 0}.bkt{display:inline-block;font-size:11.5px;border:1px solid var(--ok);color:var(--ok);border-radius:999px;padding:0 9px;margin-bottom:4px}.nx{color:var(--mut);font-size:13.5px}.warn{background:var(--card2);border-right:4px solid var(--bad);border-radius:8px;padding:9px 12px;margin:10px 0;line-height:1.9;font-size:14.5px}.srcnote{background:var(--card2);border:1.5px dashed var(--gold);border-radius:10px;padding:10px 12px;line-height:1.9;font-size:14.5px}</style>
+<style>
+.board{display:grid;gap:14px;margin:12px 0}
+.bsec{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px}
+.bh{color:var(--gold);font-weight:700;font-size:14px;direction:ltr;text-align:left;margin-bottom:8px}
+.bg{direction:ltr;display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.bf{margin:0;text-align:center}.bf img{width:100%;height:130px;object-fit:contain;background:#fff;border-radius:8px}
+.bf figcaption{font-size:11px;line-height:1.5;margin-top:4px;opacity:.85;direction:ltr}.bf figcaption b{font-size:12.5px;opacity:1}
+.bf.no .nb{height:130px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--line);border-radius:8px;font-weight:700;direction:ltr;padding:4px}
+details.orig{margin:6px 0 12px}details.orig summary{cursor:pointer;color:var(--gold);font-size:13px}details.orig img{width:100%;margin-top:8px;border-radius:8px}
+</style><style>
+.prog,.srch,.sub,.srch.on,#audioBar{display:none!important}
+.gbar .gi.ac{display:none!important}
+.w h1{text-align:center;margin:6px 0 14px!important;line-height:1.4}
+.w h1 span{display:block;white-space:nowrap}
+.w h1 .t1{font-size:21px;letter-spacing:.5px}.w h1 .t2{font-size:19px}.w h1 .t3{font-size:14px;opacity:.85;direction:ltr}
+#home .hg{display:none}
+body.gv #home .hg.gon{display:block}
+#grps{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}#grps .gtile:last-child:nth-child(odd){grid-column:1/-1}
+body.gv #grps{display:none}
+.gtile{font-family:inherit;color:var(--txt);background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:18px 14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center}
+.gtile .gn{color:var(--gold);font-weight:700;font-size:17px}.gtile .gs{font-size:12px;opacity:.7}
+.gback{margin:0 0 10px}
+.play.fast::after{content:"1.5x";font-size:10px;opacity:.75;margin-inline-start:4px;direction:ltr}
+.play{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+
+.art{padding:4px 16px 12px}
+.art h3{color:var(--gold);font-size:15.5px;margin:16px 0 4px;font-weight:700}
+.art .ab{font-size:15px;line-height:2;margin:0}
+.dc .dch{display:none}
+
+.gtile .gi2{color:var(--gold);display:flex;width:68px;height:68px;border-radius:50%;background:rgba(223,168,78,.12);align-items:center;justify-content:center}
+.gtile .gn{font-size:15px;line-height:1.5}
+.tile .ti{color:var(--gold);display:flex;width:52px;height:52px;border-radius:14px;background:rgba(223,168,78,.12);align-items:center;justify-content:center}
+.tile{min-height:116px!important;gap:8px!important;justify-content:flex-start!important;padding-top:14px!important}.tiles{grid-auto-rows:1fr}.tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
+.gintro{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+.gih{display:flex;justify-content:space-between;align-items:center;color:var(--gold);font-weight:700;font-size:16px;margin-bottom:8px}
+</style><style>
+.bgs{margin:6px 0 16px;background:var(--card);border:1.5px solid var(--gold);border-radius:14px;padding:10px 16px 14px}
+.bgs .bgh{color:var(--gold);font-weight:700;font-size:16px;margin:2px 0 6px}
+.bgs h3{color:var(--gold);font-size:15.5px;margin:18px 0 4px;font-weight:700}
+.bgs p.ab{font-size:15px;line-height:2;margin:4px 0}
+</style><style>
+.donebtn{display:none!important}
+.bgt{width:100%;font-family:inherit;font-size:16px;font-weight:700;color:#1a1400;background:linear-gradient(180deg,#ffd978,#e4b03c);border:0;border-radius:14px;padding:14px;margin:14px 0 6px;cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+.mmt>span:first-child{flex:1;text-align:start}.bgs h3{display:flex;align-items:center;justify-content:space-between;gap:10px}.bgt small{font-weight:400;font-size:12px;opacity:.8}
+.bgw .bgs{display:none}.bgw.open .bgs{display:block}
+.bgw.open .bgt .ar{transform:rotate(180deg)}
+.bgt .ar{transition:transform .2s}
+.hmbtn{color:var(--gold)}
+body.light{--gold:#8a5a08}
+body.light .bgt,body.light .tobg{color:#fff8e6;background:linear-gradient(180deg,#a8700f,#8a5a08)}
+body.light .bgp.on{color:#fff8e6}
+.dch2{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 4px;align-items:center}
+.dch2 b{font-size:12px;color:var(--mut);font-weight:400}
+.dl{font-family:inherit;font-size:12.5px;color:var(--gold);background:rgba(228,176,60,.12);border:1px solid var(--gold);border-radius:999px;padding:4px 11px;cursor:pointer;direction:ltr}
+.tobg{font-family:inherit;font-size:13px;color:#1a1400;background:linear-gradient(180deg,#ffd978,#e4b03c);border:0;border-radius:999px;padding:7px 14px;margin:6px 0 10px;cursor:pointer}
+.mmw .mm{display:none;margin:8px 0}.mmw.open .mm{display:block}
+.mmt{gap:8px;align-items:center;width:100%;font-family:inherit;font-size:15px;font-weight:700;color:var(--gold);background:transparent;border:1.5px solid var(--gold);border-radius:14px;padding:12px;margin:10px 0 0;cursor:pointer;display:flex;justify-content:space-between}
+.mm svg{width:100%;height:auto;background:var(--card);border:1.5px solid var(--line);border-radius:14px}
+.mm text{font-family:inherit;fill:var(--txt)}
+.mm .nb{fill:var(--card2);stroke:var(--gold);stroke-width:1.5}.mm .nr{fill:rgba(228,176,60,.18);stroke:var(--gold);stroke-width:2}
+.mm .nl{cursor:pointer}.mm .nl rect{fill:rgba(228,176,60,.14);stroke:var(--gold);stroke-width:1.5}.mm .nl text{fill:var(--gold);font-weight:700}
+.mm .ln{stroke:var(--gold);stroke-width:1.4;fill:none;opacity:.7}.mm .sb{fill:var(--mut);font-size:10px}
+.mm .rk rect{fill:rgba(220,80,80,.15);stroke:#d55}.mm .cap{fill:var(--mut);font-size:10.5px}
+</style><style>
+.tg{position:static!important;display:flex;width:fit-content;margin:10px auto 0 10px}
+.bgc{display:inline-flex;gap:6px;align-items:center;flex:none}
+.bgp{font-family:inherit;font-size:12px;color:var(--gold);background:transparent;border:1.5px solid var(--gold);border-radius:999px;padding:3px 12px;cursor:pointer;margin-inline-start:10px;vertical-align:middle;user-select:none;-webkit-user-select:none;white-space:nowrap}
+.bgc .bgp{margin:0}
+.bgp.on{background:var(--gold);color:#1a1400}
+body.light .bgp.on{color:#fff}
+.bgp.rs{display:none}.bgc.act .bgp.rs{display:inline-block}
+.mmt .bgp{margin:0;flex:none}.bgs h3 .bgp{margin:0;flex:none}
+.wd{border-radius:4px;transition:background .08s}
+.wd.wc{background:var(--gold);color:#1a1400!important;box-shadow:0 0 0 2px var(--gold)}
+body.light .wd.wc{color:#fff!important}
+.wd.ws{outline:2px solid var(--gold);outline-offset:1px}
+.mcap{display:none;margin:8px 0 0;padding:10px 14px;border:1.5px solid var(--gold);border-radius:14px;background:var(--card2);font-size:15px;line-height:2}
+.mcap{color:var(--txt)}
+.mcap.show{display:block}
+.bgs h3 .wd,.bgs p .wd{cursor:pointer}
+.bgs h3{flex-wrap:wrap}.bgs h3 .ht{flex:1 1 55%;min-width:0}
+</style><style>
+.nurse{margin:16px 0 8px;border:1.5px solid var(--gold);border-radius:14px;background:var(--card2);padding:2px 14px 10px}
+.nurse>summary{cursor:pointer;color:var(--gold);font-weight:700;font-size:16px;padding:10px 0;list-style:none}
+.nurse>summary::-webkit-details-marker{display:none}
+.nurse>summary::before{content:"▾ ";}
+.nurse:not([open])>summary::before{content:"◂ "}
+.nurse h4{color:var(--gold);font-size:14.5px;margin:12px 0 4px;font-weight:700}
+.nurse.warn h4.w{color:var(--bad)}
+.nurse ul{margin:0;padding-inline-start:20px}.nurse li{font-size:14.5px;line-height:1.9;margin:2px 0}
+</style><style>
+.bgs .gintro{margin:22px 0 0;padding:14px 0 0;border-top:1.5px solid var(--gold)}
+.bgs .gintro .gih{margin:0 0 8px}
+</style><style>.mhl{fill:var(--gold)!important;stroke:var(--gold)!important;filter:drop-shadow(0 0 6px var(--gold));transition:fill .25s}.nl.mhl{filter:none!important}.nl.mhl rect{fill:var(--gold)!important;filter:drop-shadow(0 0 6px var(--gold))}.nl.mhl text,text.mhlt{fill:#003333!important;stroke:none!important}body.light .nl.mhl text,body.light text.mhlt{fill:#fffdf6!important}body.light rect.mhl,body.light .nl.mhl rect{fill:#7a4a08!important;stroke:#7a4a08!important}
+.tg{position:static!important;display:flex;width:fit-content;margin:10px auto 0 10px}
+.bgc{display:inline-flex;gap:6px;align-items:center;flex:none}
+.bgp{font-family:inherit;font-size:12px;color:var(--gold);background:transparent;border:1.5px solid var(--gold);border-radius:999px;padding:3px 12px;cursor:pointer;margin-inline-start:10px;vertical-align:middle;user-select:none;-webkit-user-select:none;white-space:nowrap;font-weight:400}
+.bgc .bgp{margin:0}
+.bgp.on{background:var(--gold);color:#1a1400}
+body.light .bgp.on{color:#fff}
+.bgp.rs{display:none}.bgc.act .bgp.rs{display:inline-block}
+.mmt .bgp{margin:0;flex:none}.bgs h3 .bgp{margin:0;flex:none}
+.wd{border-radius:4px;transition:background .08s}
+.wd.wc{background:var(--gold);color:#1a1400!important;box-shadow:0 0 0 2px var(--gold)}
+body.light .wd.wc{color:#fff!important}
+.wd.ws{outline:2px solid var(--gold);outline-offset:1px}
+.mcap{display:none;margin:8px 0 0;padding:10px 14px;border:1.5px solid var(--gold);border-radius:14px;background:var(--card2);font-size:15px;line-height:2;color:var(--txt)}
+.mcap.show{display:block}
+.bgs h3 .wd,.bgs p .wd,.nurse .wd,.dc .wd,.bk .wd,.sum .wd{cursor:pointer}
+.bgs h3{flex-wrap:wrap}.bgs h3 .ht{flex:1 1 55%;min-width:0}
+.nurse>summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.nurse.tips{border-style:dashed}
+.dch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.gih .bgc{margin-inline-start:auto}
+.dc{overflow:visible!important}
+#audioBar{display:none!important}
+.gctl .bgp:not(.rs){font-size:14px;font-weight:700;padding:6px 14px;background:var(--gold);color:#1a1400}
+body.light .gctl .bgp:not(.rs){color:#fff}
+.gctl{display:flex;justify-content:flex-start;margin:10px 0 4px}
+
+.dc .dch{display:flex!important;position:sticky;top:6px;z-index:8;border-radius:10px;background:var(--card2);box-shadow:0 0 0 1.5px var(--gold),0 6px 14px rgba(0,0,0,.35);margin:0 0 6px}
+.dc .dch>span:first-child{font-size:13px}
+.dc .dch .bgp{font-size:14px;font-weight:700;padding:6px 14px}
+.dc .dch .bgp:not(.rs){background:var(--gold);color:#1a1400}
+body.light .dc .dch .bgp:not(.rs){color:#fff}
+.dc .dch .bgp.rs{background:transparent;color:var(--gold)}
+.idxwrap{text-align:center;margin:2px 0 12px}
+.idxlink{display:inline-block;font-size:14px;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:6px 18px;text-decoration:none}
+</style><style>
+.idxmain{display:flex;flex-direction:column;gap:12px;margin:18px 0}
+.idxcard{display:block;background:var(--card2);border:1.5px solid var(--gold);border-radius:14px;padding:16px;color:var(--txt);text-decoration:none}
+.idxcard h2{margin:0 0 4px;color:var(--gold);font-size:17px}
+.idxcard p{margin:0;font-size:13.5px;color:var(--mut)}
+</style>
+<style>
+body{padding-top:0!important}
+.bknav{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:8px;justify-content:space-between;padding:8px 2px;margin:0 0 4px;background:linear-gradient(var(--bg2),rgba(0,0,0,0));backdrop-filter:blur(6px)}
+.bknav .lk{font-family:inherit;font-size:13px;color:var(--gold);border:1.5px solid var(--gold);border-radius:999px;padding:5px 12px;text-decoration:none;white-space:nowrap;background:var(--card)}
+.bknav .lks{display:flex;gap:6px;flex-wrap:wrap}
+.bknav .tg{margin:0!important}
+h1{margin:2px 0 6px!important}
+.bgp{min-width:44px;height:44px;border-radius:50%;padding:0 10px!important;font-size:20px!important;display:inline-flex!important;align-items:center;justify-content:center;line-height:1}
+.bgp.rs{font-size:18px!important}
+.bgc{display:inline-flex;gap:8px;align-items:center}
+.mmcap{margin:6px 0 10px;padding:8px 10px;border-top:1px dashed var(--line)}
+.mmcap .bgrow{margin-bottom:6px}
+</style><style>body.light .bknav{background:linear-gradient(#f3efe0,rgba(243,239,224,0))}html{background:#0b2a24}html:has(body.light){background:#f3efe0}#flPg,#qPg,.score{direction:ltr;unicode-bidi:isolate}</style></head>
+<body><div class="bknav"><div class="lks"><a class="lk" href="index.html">📖 فهرس الكتاب</a></div></div><button class="tg" id="tg"></button><div class="w"><h1><span class="t1">THE INTENSIVIST</span><span class="t2">الفصل الخامس: التهوية الميكانيكية</span><span class="t3 en">(Mechanical Ventilation)</span></h1><div class="sub">اختر الموضوع</div><div class="idxmain"><a class="idxcard" href="mv1.html"><h2>أساسيات الفنتليتور</h2><p>Mechanical Ventilator Basic Concepts: الـ RR (12–20 وتحت وفوق المدى)، والـ Tidal Volume (5–8 مل/كجم و6–10 على الفنتليتور) و Vti/Vte، والـ Minute Ventilation (V̇ = Vt × RR)، والـ FiO2 من 21% لـ 100% مع الـ target، وتحذير الـ 100% أكسجين (ص 163)</p></a><a class="idxcard" href="mv2.html"><h2>باقي إعدادات الفنتليتور</h2><p>Mechanical Ventilator Basic Concepts 2: الـ I:E Ratio (1:2 أو 1:1.5)، والـ Vital Capacity (3–5 لتر)، والـ FRC (35 مل/كجم)، والـ Flow rate (40–100 لتر/دقيقة)، والـ sensitivity/trigger (ص 164)</p></a><a class="idxcard" href="mv3.html"><h2>الـ sigh والـ pressure limit والمخاطر</h2><p>Mechanical Ventilator Basic Concepts 3: الـ Sigh (1.5–2 ضعف الـ tidal volume، 4–5 مرات/ساعة)، والـ Pressure limit (sensor، مثال 35 cm H2O، يقف الضخ ويدّي alarm)، والـ Volutrauma (زيادة الحجم → infiltration و pulmonary edema)، والـ Barotrauma (زيادة الضغط → rupture و air leak، في COPD و ARDS) (ص 165)</p></a></a><a class="idxcard" href="mv4.html"><h2>استطبابات التهوية</h2><p>Indications of Mechanical Ventilation: 13 استطباب — Bradypnea/apnea مع respiratory arrest، والـ Tachypnea (RR أكتر من 30/دقيقة)، والـ Minute ventilation (أكتر من 10 لتر/دقيقة)، والـ Vital capacity (أقل من 10–15 مل/كجم)، والـ ALI و ARDS، والـ PaO2 (أقل من 55 مع أوكسجين)، والـ PaCO2 (أكتر من 50 مع pH أقل من 7.25)، والـ exhaustion والـ neuromuscular disease، والـ coma و shock، والـ raised ICP، والـ severe LVF، والـ flail chest و cardiopulmonary arrest + Note: therapeutic في respiratory failure و supportive في غيره (ص 166)</p></a><a class="idxcard" href="mv5.html"><h2>أنواع التهوية</h2><p>Types of Mechanical Ventilation: نوعين فنتليتور — الـ Negative Pressure Ventilator (vacuum على الصدر، مش بيحتاج invasive airway، اسمه iron lung، وأكبر مشكلته lack of care، ومش مستخدم دلوقتي) والـ Positive Pressure Ventilator (بيدفع الغاز للرئة، بيحتاج ETT أو tracheostomy، وأنواعه volume/pressure/time cycled) (ص 167)</p></a><a class="idxcard" href="mv6.html"><h2>أنواع الضغط الموجب</h2><p>Types of Positive Pressure Ventilation: 3 أنواع — الـ Volume cycled (بيقطع بعد حجم محدد، ميزته الـ minute volume مضمون، عيبه الضغط العالي لو الـ resistance/compliance اتغيروا)، والـ Pressure cycled (بيقطع بعد ضغط محدد، barotrauma أقل، عيبه الحجم والتهوية بيقلوا)، والـ Time cycled (بيقطع بعد وقت محدد، مش مستخدم في adult ICU لكن في pediatric ICU) (ص 168)</p></a><a class="idxcard" href="mv7.html"><h2>نظام الترطيب</h2><p>Humidification System: ليه كل ventilator فيه warming and humidification system (المسار الطبيعي nose و oropharynx، والـ artificial airway بيتخطاه)، و6 مخاطر للـ dry air (cilia و mucous glands و cellular cytoplasm و pulmonary mucosa و surfactant و hypothermia)، وتمريض: تشغيل النظام وحرارة 37 وcheck ماء مقطر كل نص ساعة (ص 169)</p></a><a class="idxcard" href="mv8.html"><h2>أنماط التهوية: الحجم الثابت</h2><p>Modes of Mechanical Ventilation: الـ Volume cycled MV — بتحدد specific tidal volume، والـ inflation بـ constant flow rate، والـ tidal volume ثابت والـ PIP هو اللي بيتغير، والميزة constant tidal volume حتى لو الـ resistance زادت أو الـ compliance قلت، والعيب risk of VILI عن طريق الـ P Plateau، والأنواع اللي بتندرج منه ACV و SIMV (ص 170)</p></a><a class="idxcard" href="mv9.html"><h2>الـ Assisted-Control Ventilation</h2><p>ACV: نمطين — الـ Assist mode (المريض بيبدأ النفس والجهاز بيكمّله بـ preselected tidal volume، واسمها patient triggered breath) والـ Control mode (الجهاز بيعطي النفس لو المريض مبدأش، واسمها time triggered breath)، والفرق على الـ wave بالـ negative deflection، والميزة راحة العضلات المتعبة، والعيب hyperventilation و respiratory alkalosis وعلاجها sedation أو التحويل لـ SIMV (ص 171)</p></a><a class="idxcard" href="mv10.html"><h2>الـ SIMV</h2><p>Synchronized Intermittent Mandatory Ventilation: نوعين (spontaneous breath و ventilator breath بـ preselected tidal volume and rate)، والميزة الـ synchronization، والاستطباب rapid breathing with incomplete exhalation على الـ ACV (عن طريق فرصة الـ alveolar emptying و تقليل air trapping)، وتحذير: بيزوّد شغل التنفس وممكن يضعّف cardiac output في left ventricular dysfunction (ص 172)</p></a><a class="idxcard" href="mv11.html"><h2>الـ Pressure Cycled</h2><p>Pressure Cycled Mechanical Ventilation: ميزات وعيوب الـ SIMV، والـ pressure cycled (specific pressure، PIP ثابت، tidal volume متغير)، والـ PCV (decelerating flow، inspiratory time أطول من expiratory = inverse ratio، زيادة mean airway pressure وتحسين oxygenation)، وميزاته (التحكم في P plateau و VILI أقل + patient comfort) وعيبه (decreased alveolar volume) (ص 173)</p></a><a class="idxcard" href="mv12.html"><h2>الـ PSV</h2><p>Pressure Support Ventilation: pressure augmented spontaneous breath (المريض بيبدأ والجهاز بيغطي pressure support ويوقفه لما المريض ينهي الشهيق)، والفرق عن الـ PCV (المريض بينهي الشهيق ويتحكم في tidal volume و inspiratory time، وهو primary weaning mode)، وميزاته (augment tidal volume، تقليل شغل الشهيق وراحة) وعيوبه (require spontaneous breathing، الحجم بيتأثر بـ lung compliance) (ص 174)</p></a><a class="idxcard" href="mv13.html"><h2>الـ CPAP</h2><p>Continuous Positive Airway Pressure: من اسمه positive pressure مستمر في الشهيق والزفير والمريض بيتنفس بنفسه، وأهم تأثيره زيادة الـ FRC (حجم الهوا المتبقي بعد الزفير) وتحسين الـ oxygenation، والقيمة المعتادة 5–10 سم ماء مع الرسم التوضيحي، واقتباس 1555 لـ Andreas Vasalius عن النفخ في القصبة الهوائية (ص 175)</p></a><a class="idxcard" href="mv14.html"><h2>الـ APRV</h2><p>Airway Pressure Release Ventilation: المريض بياخد spontaneous breath في وجود high end expiratory pressure، والضغط ينزل للصفر مرة واحدة (pressure release)، والفايدة: الضغط العالي بيحسن الـ oxygenation ويفتح الـ collapsed alveoli والنزلة بتسهل الـ CO2 removal، مع الرسم (P high 30 سم ماء والنزلة للصفر)، وميزاته (تقليل فتح وقفل الألفيولي وتحسين الأكسجين في الـ ARDS) وعيوبه (ممنوع في severe asthma و COPD) (ص 176)</p></a><a class="idxcard" href="mv15.html"><h2>الـ HFOV</h2><p>High Frequency Oscillation Ventilation: نفخات صغيرة جداً وسريعة جداً (tidal volume 1–2 مل و60–100 نفس/دقيقة)، والفايدة: oscillations بتعمل high mean airway pressure يفتح الـ collapsed alveoli ويحسن الـ gas exchange، والحجم الصغير بيقلل risk of alveolar over distension and volutrauma، والرسم بيقارن HFOV و CMV، وعيوبه barotrauma وهبوط الضغط والـ sedation والجهاز المخصوص (ص 177)</p></a><a class="idxcard" href="mv16.html"><h2>الـ BIPAP</h2><p>Bi-level / Biphasic Positive Airway Pressure: مستويين ضغط زي الـ APRV بس بالعكس (معظم الوقت على low pressure والزيادة بتحصل متقطع)، والـ high اسمه IPAP والـ low اسمه EPAP، وفايدته higher mean airway pressure than CPAP فيزود الـ oxygenation والـ tidal volume بشكل غير مباشر، والرسم والقيم: EPAP 5–8 و IPAP 8–20 سم ماء (ص 178)</p></a><a class="idxcard" href="mv17.html"><h2>الـ PEEP</h2><p>Positive End Expiration Pressure: في نهاية الزفير بيحصل narrowing للـ distal airspaces والـ closing pressure حوالي 3 سم ماء، ولو اتكرر بيعمل alveolar collapse؛ وفي COPD و ARDS الـ closing pressure عالي فيعمل extensive collapse، والـ PEEP بيحافظ على ضغط في نهاية الزفير يمنع الضغط إنه يقل عن الـ closing pressure فيمنع الـ atelectasis، والقيمة المعتادة 5–10 وأحياناً 15 سم ماء مع رسم No PEEP مقابل PEEP = 10 (ص 179)</p></a><a class="idxcard" href="mv18.html"><h2>ملاحظات على الـ PEEP</h2><p>Notes on PEEP: كلام Paul Marino — الـ low PEEP (5–10) بيمنع الـ alveolar collapse والـ high PEEP (20–30) بيفتح الـ collapsed distal airspaces (alveolar recruitment)، والصورة بتوضح الفرق بين PEEP = 0 و PEEP = 19، وخطر الـ high PEEP إنه يعمل alveolar over distension و VILI، والقرار على حسب حجم الـ collapsed area (ص 180)</p></a><a class="idxcard" href="mv19.html"><h2>رعاية المريض على الفنتليتور — الـ ETT</h2><p>Care of Ventilator Dependent Patient: الـ positive pressure ventilation عن طريق plastic tubes، والـ endotracheal tube طولها 25–35 سم ومقاسها بالـ internal diameter من 5 لـ 10 مم (أنبوبة 7 = قطر 7 مم)، وأقل مقاس في الـ adult 7 والأفضل 8 لأن الأصغر بتعوق شفط الإفرازات وتزود المقاومة وقت الـ weaning، والتأكد من المكان بالسماعة على الناحيتين وبعدها X-ray، والوضع الصح midline وفوق الـ carina 3–5 سم مع خطر الـ migration للـ right bronchus (ص 181)</p></a><a class="idxcard" href="mv20.html"><h2>منع الـ migration والـ Tracheostomy</h2><p>ETT Migration &amp; Tracheostomy: الـ migration بيعمل selective ventilation of one lung و atelectasis في الرئة التانية، والمنع بـ tip متعديش 21 سم للـ females و23 للـ males وبضغط cuff لا يعدى 25 مم زئبق (وإلا tracheal necrosis) مع X-ray وسماع الصدر، والـ tracheostomy لو هيفضل أكتر من أسبوعين (أرحم وأسهل وصول وبتمنع الـ tracheo esophageal fistula بدل مشاكل الـ ETT زي fibrosis و sub glottal stenosis) وأنواعها 3 (ص 182)</p></a><div class="idxcard"><a href="mv21.html"><h3>الـ Suctioning والـ Ventilator circuit (ص 183)</h3><p>الـ suction بقى no longer recommended كروتين لأنه بيدخل pathogenic organisms من جدار الأنبوبة لداخل الـ lung ويعمل VAP؛ اعمله بس لما تسمع respiratory secretions، وقبله ارفع الـ FiO2 لـ 100% لمدة دقيقة كاملة لحد ما الـ SpO2 يبقى أكبر من 95%. وحقن الـ saline ممنوع لأنه مش بيدوب الـ secretions وبيعمل مستعمرات بكتيرية (5 مل = 300,000 organism)، والبديل N-acetylcysteine أو sodium bicarbonate. والـ ventilator circuit = الـ tubing + heaters و humidifiers و filters و closed suction catheters و nebulizers (ص 183)</p></a></div><div class="idxcard"><a href="mv22.html"><h3>أنواع الـ Ventilator circuit (ص 184)</h3><p>فيه نوعين: الـ single limb circuit (أنبوبة واحدة للشهيق والزفير مع بعض، والكتاب بيقول مفيش حد بيستخدمه) والـ dual limb circuit وهو الشائع (أنبوبتين، واحدة للشهيق وواحدة للزفير، وكل واحدة لها valve: أثناء الشهيق الـ expiration valve قافل والعكس). والرسمة بتوضح الترتيب: ventilator ← humidifier ← inspiratory limb ← Y-piece ← ETT، والرجوع في expiratory limb، والـ filters على خط الزفير، وأماكن القياس عند الـ ventilator وبعد الـ humidifier وقبل الـ Y-piece و30 سم قبله وبعده (ص 184)</p></a></div><div class="idxcard"><a href="mv23.html"><h3>تغيير الـ circuit والـ humidification (ص 185)</h3><p>الـ ventilator circuits مش بتتغير كروتين لمنع العدوى، وأقصى مدة آمنة مش معروفة، والروتين 3–5 أيام ولحد أسبوع مع الـ closed suctioning. والدليل ناقص في heated vs unheated circuits ونوع الـ humidifier وتعبئته وشيل الـ condensate. والـ passive humidification معدل الـ VAP معاها أقل بس فيها resistance و dead space و occlusion، ومش بتتغير يومياً (48 ساعة على الأقل ولحد أسبوع). والـ closed suction جزء من منع الـ VAP ومش بيتغير يومياً. وعوامل خطر الـ VAP: nebulizer therapy و manual ventilation و patient transport (ص 185)</p></a></div><div class="idxcard"><a href="mv24.html"><h3>الـ Ventilator Alarms (ص 186)</h3><p>أنواع كتير من الإنذارات: (1) Ventilator Inoperative — الفنتليتور مش شغال، السبب ventilator failure، والإجراء تهوية يدوية بالـ AMBU فوراً وتنبيه الـ technician والنيّب. (2) Apnea — no spontaneous breath، شجعه ياخد نفس أو اعطيه one breath بالـ AMBU وبلّغ. (3) Oxygen — الأكسجين مش كفاية أو الوصلة غلط، تهوية يدوية بمصدر متنقل وراقب الـ SpO2. (4) High respiratory rate — anxiety و pain و hypoxia و fever، طمّن و analgesic وراقب الـ SpO2 و antipyretic زي perfelgan (ص 186)</p></a></div><div class="idxcard"><a href="mv25.html"><h3>الـ High pressure والـ Low pressure (ص 187)</h3><p>(5) High pressure سببه change in resistance to gas flow وبيتكرر على مدار الشفت: إفرازات ← suction، انثناء في الأنبوبة ← un kink، المريض بيعض ← oral airway، مية في الأنابيب ← فضيها، bronchospasm (أشهر سبب) ← bronchodilator، ETT دخل الـ right bronchus ← بلّغ. و(6) Low pressure سببه expired tidal volume أقل من inspired: وصلة مفصولة ← secure، cuff leak ← deflate/reinflate، خرم ← غيّر الأنبوبة، humidifier ← ربط (ص 187)</p></a></div><div class="idxcard"><a href="mv26.html"><h3>الـ Failure to tolerate the ventilator (ص 188)</h3><p>المريض اللي بيبقى agitated أو fight the ventilator يعني failure to tolerate. لو كان heavily sedated or paralyzed فالسبب ممكن hypoxemia أو hypercapnea أو cardiovascular instability. ولو poor initial intolerance: بلّغ الـ physician، ارفع الـ FiO2 لـ 100% وابدأ تهوية يدوية، وبعدها فحص وضع الأنبوبة والرئتين والـ circuit patency وعمل الجهاز والـ parameters (FiO2, PEEP, I:E, VT, RR) والـ pressure limit. ولو بعد تحمل كويس: يا حالة المريض بتتدهور (bronchospasm، sputum plug، pain، tension pneumothorax، pulmonary edema) وتعالج السبب، يا مشكلة في الـ circuit أو الـ artificial airway (ص 188)</p></a></div><div class="idxcard"><a href="mv27.html"><h3>الـ Weaning criteria (ص 189)</h3><p>أربع مجموعات: Clinical criteria (المرض خفت، كحة كفاية، مفيش إفرازات زيادة، HR من 140 أو أقل، SBP من 90 لـ 180، TEMP أكبر من 36 وأقل من 38، HB 70 أو أكثر بدون نزيف)، Ventilator criteria (SBT من 20 لـ 30 دقيقة، PaCO2 أقل من 50، VC أكبر من 10 مل/كجم، Vt أكبر من 5 مل/كجم، minute ventilation أقل من 10 لتر مع ABG كويسة، pH 7.30 أو أكثر)، Oxygenation criteria (PaO2 أكبر من 60 بدون PEEP وأكبر من 100 مع PEEP أقل من 8 عند FiO2 لحد 40%، SaO2 أكبر من 90%، PaO2/FiO2 250 أو أكثر، PEEP من 5 لـ 8، FiO2 من 40 لـ 50%)، و Pulmonary reserve (VC أكبر من 10 مل/كجم و MIP أكبر من 30 سم ماء) (ص 189)</p></a></div><div class="idxcard"><a href="mv28.html"><h3>الـ Weaning Process (ص 190)</h3><p>خطوات الفطام: الـ SBT بـ t-tube (t-piece) أو CPAP مع ترك المريض يتنفس spontaneously لحد 30 دقيقة وlow level pressure support لحد 8 سم ماء، وبعدها لو well tolerated مع ABG وvital signs كويسة يبقى consider extubation ولو not tolerated يرجع على الفنتليتور، وSBT واحد بس في 24 ساعة. وبعدين الـ PSV: بنبدأ من 5–10 سم ماء وممكن نوصل لحد 40، وبنقلل 3–6 سم ماء كل مرة لحد مستوى قريب من 5 سم ماء ثم نفكر في الـ extubation، والـ weaning بيتم في النهار بس (ص 190)</p></a></div><div class="idxcard"><a href="mv29.html"><h3>علامات عدم تحمل الـ Weaning (ص 191)</h3><p>علامات عدم تحمل الـ weaning: عرق غزير (diaphoresis)، ضيق نفس ونمط تنفس فيه مجهود، قلق زيادة وعدم راحة ونقص مستوى الوعي، اضطراب نظم القلب، زيادة أو نقص واضح في معدل القلب أو ضغط الدم، ومعدل تنفس أكتر من 30 نفس في الدقيقة باستمرار، والـ tidal volume 5 مل/كجم أو أقل، وSaO2 أقل من 90% وPaO2 أقل من 60 مم زئبق وpH أقل من 7.35، وزيادة الـ PaCO2 عن 50 مم زئبق (ص 191)</p></a></div></div></div><script>
+const tg=document.getElementById('tg');
+const SUN='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2M4.2 19.8l1.4-1.4M18.4 5.6l1.4-1.4"/></svg>';
+const MOON='<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+function setT(l){document.body.classList.toggle('light',l);tg.innerHTML=(l?MOON+' ليلي':SUN+' نهاري');localStorage.setItem('intensivist_theme',l?'l':'d')}
+tg.onclick=()=>setT(!document.body.classList.contains('light'));
+setT(localStorage.getItem('intensivist_theme')==='l');
+</script><script>(function(){const t=document.getElementById("tg"),b=document.querySelector(".bknav");if(t&&b)b.appendChild(t)})()</script></body></html>

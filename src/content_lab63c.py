@@ -1,0 +1,123 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="الجهاز", ico="monitor",
+    title="الـ Capnograph وأسماؤه",
+    key="lab63_def",
+    dc_head="What it is",
+    paras=[
+        "جهاز الـ " + EN("Capnograph") + " بيستخدم لقياس كمية الـ " + EN("Carbon Dioxide") + " الموجودة في نفس المريض (" + EN("Patient's Breath") + ").",
+        "وله أكتر من مسمى، منها " + EN("Capnometry") + " أو " + EN("End-Tidal Carbon Dioxide (ETCO2) Monitoring") + ".",
+    ],
+    rows=[
+        ("الجهاز", "Capnograph."),
+        ("بيقيس إيه", "كمية الـ Carbon Dioxide في نفس المريض."),
+        ("أسماء تانية", "Capnometry، وEnd-Tidal Carbon Dioxide (ETCO2) Monitoring."),
+    ],
+    rfl=["الجهاز بيقيس الـ CO2 في النفس.",
+         "ليه أكتر من اسم.",
+         "الـ ETCO2 هو نفس الفكرة."],
+    prec=["اعرف أسماء الجهاز.",
+          "اتأكد من القراية.",
+          "تابع التغيرات."],
+    nurse=[("قبل التسجيل", ["القراية.",
+                          "الوقت.",
+                          "حالة المريض."]),
+           ("بلّغ", ["أي تغير في القراية.",
+                    "أي إنذار."])],
+    tips=["الـ Capnograph بيقيس كمية الـ CO2 في نفس المريض، وأسماؤه التانية Capnometry وEnd-Tidal Carbon Dioxide (ETCO2) Monitoring."],
+))
+
+CARDS.append(dict(
+    tile="فكرة الجهاز", ico="cog",
+    title="فكرة الـ Capnograph",
+    key="lab63_how",
+    dc_head="How it works",
+    paras=[
+        "هو عبارة عن " + EN("Sensor") + " ومتوصل على " + EN("Processor") + ".",
+        "والـ " + EN("Sensor") + " بيتكون من " + EN("Infrared Source") + "، وقصاده بالضبط " + EN("Infrared Detector") + ".",
+        "الأشعة تحت الحمراء بتخرج من الـ " + EN("Infrared Source") + " وبتعدي على الـ " + EN("CO2") + "، وبيحصلها " + EN("Absorption") + "، والمتبقي منها بيستقبله الـ " + EN("Detector") + ".",
+        "وبالتالي الـ " + EN("Processor") + " بيحسب قيمتها.",
+    ],
+    rows=[
+        ("المكونات", "Sensor + Processor."),
+        ("Sensor", "Infrared Source + Infrared Detector."),
+        ("اللي بيحصل", "الأشعة بتخرج وبتعدي على الـ CO2 وبيحصلها Absorption."),
+        ("المتبقي", "الـ Detector بيستقبله."),
+        ("الحساب", "الـ Processor بيحسب القيمة."),
+    ],
+    rfl=["الـ source والـ detector قُصاد بعض.",
+         "الأشعة بتعدي على الـ CO2.",
+         "الحساب جوه الـ processor."],
+    prec=["اتأكد من الـ sensor.",
+          "راجع القراية.",
+          "تابع الاتجاه."],
+    nurse=[("قبل التسجيل", ["وضع الـ sensor.",
+                          "القراية.",
+                          "الإنذارات."]),
+           ("بلّغ", ["أي قراية مش منطقية.",
+                    "أي مشكلة في الـ sensor."])],
+    tips=["الفكرة: sensor فيه infrared source وinfrared detector قصاد بعض، والأشعة بتعدي على الـ CO2 وبيحصلها absorption، والمتبقي بيستقبله الـ detector والـ processor بيحسب القيمة."],
+))
+
+CARDS.append(dict(
+    tile="الامتصاص والقراية", ico="wave",
+    title="لو الامتصاص زاد يبقى الـ CO2 عالي",
+    key="lab63_abs",
+    dc_head="Absorption vs CO2",
+    paras=[
+        "وبالتالي لو زاد الامتصاص، هتقل كمية الـ " + EN("Infrared") + " اللي بيستقبلها الـ " + EN("Detector") + "، يبقى دا معناه إن الـ " + EN("CO2") + " عالي.",
+        "والعكس صحيح.",
+    ],
+    rows=[
+        ("امتصاص أكتر", "ضوء أقل بيوصل للـ detector = CO2 عالي."),
+        ("امتصاص أقل", "ضوء أكتر بيوصل للـ detector = CO2 أقل."),
+        ("القاعدة", "العلاقة عكسية بين الضوء المستقل والـ CO2."),
+    ],
+    rfl=["امتصاص عالي = CO2 عالي.",
+         "ضوء قليل عند الـ detector = CO2 عالي.",
+         "العلاقة عكسية."],
+    prec=["افهم العلاقة العكسية.",
+          "راجع القراية.",
+          "اتصرف حسب الرقم."],
+    nurse=[("قبل التسجيل", ["القراية.",
+                          "الاتجاه.",
+                          "حالة المريض."]),
+           ("بلّغ", ["أي ارتفاع في الـ CO2.",
+                    "أي انخفاض مفاجئ."])],
+    tips=["العلاقة عكسية: امتصاص أكتر يعني ضوء أقل عند الـ detector وCO2 عالي، والعكس صحيح."],
+))
+
+CARDS.append(dict(
+    tile="الرسم", ico="eye",
+    title="أجزاء الجهاز من الرسم",
+    key="lab63_fig",
+    dc_head="The setup",
+    paras=[
+        "والرسم بيوضح الأجزاء:",
+        "وجه الـ " + EN("Sensor") + " فيه " + EN("Infrared source") + " و " + EN("Infrared detector") + ".",
+        "والغاز بييجي من الـ " + EN("Endotracheal tube to patient") + " وبيعدي في الـ " + EN("Circuit") + ".",
+        "والـ " + EN("Sensor") + " متوصل بالـ " + EN("Display") + " بكابل كهربائي (" + EN("Electrical cord") + ").",
+    ],
+    rows=[
+        ("Sensor", "فيه Infrared source وInfrared detector."),
+        ("Endotracheal tube to patient", "مصدر الغاز من المريض."),
+        ("Circuit", "مسار الغاز."),
+        ("Electrical cord", "بيوصل الـ sensor بالـ display."),
+        ("Display", "الشاشة اللي بتعرض القراية."),
+    ],
+    rfl=["الـ sensor على مسار الغاز.",
+         "الكابل بيوصل بالـ display.",
+         "الـ circuit جزء من الدورة."],
+    prec=["اتأكد من توصيل الـ sensor.",
+          "راجع الكابل.",
+          "بص على الـ display."],
+    nurse=[("قبل التسجيل", ["توصيل الـ sensor.",
+                          "الكابل.",
+                          "القراية."]),
+           ("بلّغ", ["أي فصل في التوصيل.",
+                    "أي قراية غريبة."])],
+    tips=["من الرسم: الـ sensor (infrared source وdetector) على مسار الغاز من الـ endotracheal tube والـ circuit، ومتوصل بالـ display بكابل كهربائي."],
+))

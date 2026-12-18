@@ -1,0 +1,98 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="Convex Upward", ico="vial",
+    title="Convex Upward — مثال Transmural injury",
+    key="ecg_conv",
+    dc_head="Convex Upward (1)",
+    paras=[
+        "زي الصورة دي، دي حالة " + EN("ST elevation convex upward") + "، ودي كانت حالة " + EN("Transmural injury") + ".",
+        "وشكلها في الـ " + EN("V3") + ": الـ " + EN("ST") + " بيطلع فوق الـ " + EN("baseline") + " وبتبقى محدبة لأعلى، زي قمة جبل.",
+        "وعملياً: لو لقيت الشكل ده في ليدين متجاورين مع ألم صدر، ده طارئ، بلّغ فوراً.",
+    ],
+    rows=[
+        ("الشكل", "Convex Upward."),
+        ("بتشوفها في", "Transmural injury."),
+        ("في الصورة", "ليد V3."),
+        ("شكلها", "محدبة لأعلى زي قمة جبل."),
+    ],
+    rfl=["Convex ST elevation مع ألم صدر = طارئ.",
+         "Convex ST elevation جديدة = بلّغ.",
+         "الشكل ده مش طبيعي في أي ليد."],
+    prec=["اتأكد إن الشكل convex مش concave.",
+          "قارن الليدات اللي بتشوف نفس الحيطة.",
+          "سجّل الوقت اللي اتعمل فيه الـ ECG."],
+    nurse=[("قبل التسجيل", ["بص على شكل الـ ST.",
+                          "سجّل convex ولا concave.",
+                          "سجّل الوقت."]),
+           ("بلّغ", ["Convex ST elevation جديدة.",
+                    "ألم صدر مستمر."])],
+    tips=["Convex = محدبة لأعلى زي قمة جبل.",
+          "Convex = Transmural injury."],
+))
+
+CARDS.append(dict(
+    tile="Concave Upward", ico="syr",
+    title="Concave Upward",
+    key="ecg_conca",
+    dc_head="Concave Upward (2)",
+    paras=[
+        "الشكل التاني هو (2) " + EN("Concave Upward") + ".",
+        "وده بيكون " + EN("ST Elevated") + " وشكلها " + EN("Concave Upward") + "، يعني مقعرة لأعلى، وبتشبه طبق.",
+        "ودي بنشوفها في حالات الـ " + EN("pericarditis") + ".",
+        "وعملياً: بص على انحناء الـ " + EN("ST") + " فوق الـ " + EN("baseline") + "، لو كان مقعر لأعلى يبقى " + EN("concave") + ".",
+    ],
+    rows=[
+        ("(2) Concave Upward", "مقعرة لأعلى."),
+        ("بتشوفها في", "Pericarditis."),
+        ("الشكل", "ST Elevated مقعر زي طبق."),
+        ("J point", "آخر نقطة في الـ S wave."),
+    ],
+    rfl=["Concave ST elevation مع ألم صدر = بلّغ برضه.",
+         "متقولش pericarditis من غير ما تشوف بقية الليدات.",
+         "التغير الجديد أهم من القديم — قارن بـ ECG قديم."],
+    prec=["بص على الانحناء مش على الارتفاع بس.",
+          "شوف الليدات كلها، الـ pericarditis تغييراتها منتشرة.",
+          "قارن مع ECG قديم لو موجود."],
+    nurse=[("قبل التسجيل", ["بص على انحناء الـ ST.",
+                          "سجّل concave ولا convex.",
+                          "سجّل الوقت."]),
+           ("بلّغ", ["ST elevation جديدة.",
+                    "ألم صدر مع التغيرات دي."])],
+    tips=["Concave = مقعرة لأعلى زي طبق.",
+          "Concave = pericarditis."],
+))
+
+CARDS.append(dict(
+    tile="إزاي تفرق", ico="pen",
+    title="إزاي تفرق بين الشكلين",
+    key="ecg_stshape",
+    dc_head="Convex vs Concave",
+    paras=[
+        "الفرق بين الشكلين في اتجاه الانحناء: الـ " + EN("Convex") + " محدبة لأعلى زي قمة جبل، والـ " + EN("Concave") + " مقعرة لأعلى زي طبق.",
+        "والـ " + EN("Convex") + " بتشوفها في الـ " + EN("Transmural injury") + "، والـ " + EN("Concave") + " بتشوفها في الـ " + EN("pericarditis") + ".",
+        "والـ " + EN("J point") + " بتتحدد في الشكلين بنفس الطريقة، من آخر نقطة في الـ " + EN("S wave") + ".",
+        "وعملياً: ارسم خط الـ " + EN("baseline") + "، حدد الـ " + EN("J point") + "، وبص على الانحناء، وبعدها اكتب الشكل.",
+    ],
+    rows=[
+        ("Convex", "محدبة لأعلى، وبتشوفها في transmural injury."),
+        ("Concave", "مقعرة لأعلى، وبتشوفها في pericarditis."),
+        ("J point", "آخر نقطة في الـ S wave، في الشكلين."),
+        ("القرار", "من الانحناء، مش من الارتفاع بس."),
+    ],
+    rfl=["أي ST elevation جديدة = بلّغ.",
+         "ST elevation مع ألم صدر = طارئ.",
+         "متقولش pericarditis قبل ما تشوف الليدات كلها."],
+    prec=["حدد الـ baseline الأول.",
+          "بص على الانحناء بعد الـ J point.",
+          "قارن مع ECG قديم لو موجود."],
+    nurse=[("قبل التسجيل", ["ارسم الـ baseline.",
+                          "حدد الـ J point.",
+                          "سجّل الشكل والليد."]),
+           ("بلّغ", ["أي ST elevation جديدة.",
+                    "ألم صدر مع التغيرات دي."])],
+    tips=["Convex = قمة جبل = transmural injury.",
+          "Concave = طبق = pericarditis."],
+))

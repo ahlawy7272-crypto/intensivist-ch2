@@ -1,0 +1,121 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="نوعين نفس", ico="drop",
+    title="الـ SIMV بيتكوّن من نوعين",
+    key="mv10_two",
+    dc_head="SIMV: Two Types",
+    paras=[
+        "الـ " + EN("Synchronized intermittent mandatory ventilation (SIMV)") + " بيتكوّن من نوعين للتهوية.",
+        "الأول الـ " + EN("Spontaneous breath") + ": المريض بياخدها من نفسه بشكل تلقائي، وفي الحالة دي الـ " + EN("ventilator") + " مش بيتدخل نهائي.",
+        "والتاني الـ " + EN("Ventilator breath") + ": دي نفس من الـ " + EN("ventilator") + " بييعطيها في حالة إن المريض ممعملش " + EN("spontaneous breath") + ".",
+        "والنفس دي برضه ليها " + EN("preselected tidal volume and rate") + ".",
+    ],
+    rows=[
+        ("Spontaneous breath", "المريض بياخدها من نفسه، والجهاز مش بيتدخل."),
+        ("Ventilator breath", "الجهاز بيعطيها لو المريض ممعملش نفس."),
+        ("الـ ventilator breath ليها إيه", EN("preselected tidal volume and rate") + "."),
+    ],
+    rfl=["في الـ spontaneous breath الجهاز مش بيتدخل نهائي.",
+         "في الـ ventilator breath الجهاز بيعطي نفس بحجم ومعدل محددين.",
+         "الـ SIMV فيه النوعين مع بعض."],
+    prec=["راجع الـ tidal volume والـ rate المضبوطين.",
+          "راقب عدد الأنفاس التلقائية.",
+          "سجّل المود."],
+    nurse=[("قبل التسجيل", ["الـ tidal volume.",
+                          "الـ rate.",
+                          "عدد الأنفاس التلقائية."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي تغير في نمط التنفس."])],
+    tips=["SIMV = spontaneous breaths + ventilator breaths بحجم ومعدل محددين."],
+))
+
+CARDS.append(dict(
+    tile="الـ synchronization", ico="vial",
+    title="أجمل ميزة: الـ Synchronization",
+    key="mv10_sync",
+    dc_head="Synchronization",
+    paras=[
+        "أجمل ميزة في الـ " + EN("SIMV") + " هي الـ " + EN("synchronization") + ".",
+        "معناها إن المريض لو أخد " + EN("breath") + "، الـ " + EN("ventilator") + " مش هيتدخل نهائي.",
+        "ولو المريض ماخدش " + EN("breath") + "، الـ " + EN("ventilator") + " هو اللي هيعطي الـ " + EN("breath") + " بشكل كامل.",
+        "وعملياً الجهاز بيمشي مع نفس المريض، مش ضده.",
+    ],
+    rows=[
+        ("الميزة", EN("synchronization")),
+        ("لو المريض أخد نفس", "الجهاز مش بيتدخل."),
+        ("لو المريض ماخدش نفس", "الجهاز بيعطي النفس كاملة."),
+    ],
+    rfl=["الـ synchronization معناها الجهاز بيمشي مع نفس المريض.",
+         "لو المريض أخد نفس، الجهاز بيسيب له المجال.",
+         "لو ماخدش، الجهاز بيعطي النفس."],
+    prec=["راقب تزامن نفس المريض مع الجهاز.",
+          "سجّل أي تعارض.",
+          "بلّغ لو المريض بيتعارك مع الجهاز."],
+    nurse=[("قبل التسجيل", ["تزامن النفس مع الجهاز.",
+                          "معدل النفس.",
+                          "الـ SpO2."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي تعارض بين المريض والجهاز."])],
+    tips=["Synchronization = الجهاز بيتدخل بس لما المريض ماياخدش نفس."],
+))
+
+CARDS.append(dict(
+    tile="الاستطباب", ico="steps",
+    title="الـ Note: استطباب الـ SIMV",
+    key="mv10_note",
+    dc_head="Note",
+    paras=[
+        "الـ " + EN("major indication") + " للـ " + EN("SIMV") + " هو الـ " + EN("rapid breathing with incomplete exhalation during assist-control ventilation") + ".",
+        "والسبب في دا إن الـ " + EN("spontaneous breathing period during SIMV") + " هتعطيك فرصة للـ " + EN("alveolar emptying") + ".",
+        "وبالتالي هتقلل الـ " + EN("risk of air trapping") + ".",
+        "وعملياً ده اللي بيخلي الـ SIMV أنسب من الـ ACV في الحالة دي.",
+    ],
+    rows=[
+        ("الاستطباب", EN("rapid breathing with incomplete exhalation during ACV")),
+        ("السبب", "الـ spontaneous breathing period بتدي فرصة للـ " + EN("alveolar emptying") + "."),
+        ("النتيجة", "أقل " + EN("risk of air trapping") + "."),
+    ],
+    rfl=["استطباب SIMV هو سرعة النفس مع زفير ناقص على الـ ACV.",
+         "السبب إن الفرصة بتتفتح للـ alveolar emptying.",
+         "النتيجة أقل air trapping."],
+    prec=["راقب الزفير ومدته.",
+          "راقب علامات الـ air trapping.",
+          "راجع المود مع الطبيب."],
+    nurse=[("قبل التسجيل", ["سرعة النفس.",
+                          "مدة الزفير.",
+                          "الـ SpO2."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي علامة احتباس هوا."])],
+    tips=["SIMV بيتحول له في الـ rapid breathing with incomplete exhalation على الـ ACV."],
+))
+
+CARDS.append(dict(
+    tile="تحذيره", ico="pen",
+    title="تحذير: شغل التنفس والقلب",
+    key="mv10_warn",
+    dc_head="Warning",
+    paras=[
+        "الـ " + EN("SIMV") + " ممكن يزوّد " + EN("the work of breathing") + ".",
+        "وممكن كمان يضعّف " + EN("cardiac output") + " في المريض اللي عنده " + EN("left ventricular dysfunction") + ".",
+        "وعملياً دي حاجة تراقبها قبل ما تسيب المريض يعتمد على نفسه.",
+    ],
+    rows=[
+        ("بيأثر على إيه", "زيادة شغل التنفس."),
+        ("وبيعمل إيه كمان", "ضعف " + EN("cardiac output") + " في مريض " + EN("left ventricular dysfunction") + "."),
+    ],
+    rfl=["الـ SIMV ممكن يزوّد شغل التنفس.",
+         "وممكن يضعّف cardiac output.",
+         "خد بالك في مريض left ventricular dysfunction."],
+    prec=["راقب علامات زيادة شغل التنفس.",
+          "راقب العلامات الحيوية.",
+          "بلّغ الطبيب لو المريض تعب."],
+    nurse=[("قبل التسجيل", ["معدل النفس.",
+                          "العلامات الحيوية.",
+                          "الـ SpO2."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي علامة إجهاد أو هبوط في الضغط."])],
+    tips=["SIMV مش مجاني: ممكن يزوّد شغل التنفس ويضعّف الـ cardiac output."],
+))

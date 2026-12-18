@@ -1,0 +1,126 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="منع الـ Occlusion", ico="drop",
+    title="النقطة التالتة: منع الـ occlusion",
+    key="lab54_occ",
+    dc_head="Preventing occlusion",
+    paras=[
+        "عشان نتجنب اللي اتكلمنا عليه في النقطة التانية ونمنع حدوث الـ " + EN("occlusion") + "، المفروض إن الـ " + EN("CVP") + " بتاعك يبقى متوصل بالـ " + EN("hep saline") + ".",
+        "عشان تعمل " + EN("flush") + " بعد كل مرة بتعطي فيها " + EN("medication") + " أو بتقيس الـ " + EN("CVP") + ".",
+        "ولو المريض بتاعك عنده مشاكل في السويلة، يبقى على الأقل خالص " + EN("N.Saline") + " عادي تعمل بيه " + EN("Flush") + " بعد كل دواء.",
+    ],
+    rows=[
+        ("الأساسي", "hep saline متوصل بالـ CVP."),
+        ("flush", "بعد كل medication أو قياس CVP."),
+        ("لو فيه مشاكل في السويلة", "N.Saline عادي على الأقل."),
+    ],
+    rfl=["من غير flush بعد الدواء ممكن يحصل occlusion.",
+         "السويلة الضعيفة بتخلي الـ flush صعب.",
+         "الـ N.Saline هو الحد الأدنى."],
+    prec=["اتأكد إن الـ line متوصل بـ hep saline.",
+          "اعمل flush بعد كل دواء.",
+          "لو السويلة مش كويسة استخدم N.Saline."],
+    nurse=[("قبل التسجيل", ["نوع السائل.",
+                          "الـ flush بعد الدواء.",
+                          "حالة السويلة."]),
+           ("بلّغ", ["أي انسداد.",
+                    "أي مشكلة في السويلة."])],
+    tips=["منع الـ occlusion: الـ CVP متوصل بـ hep saline والـ flush بعد كل دواء أو قياس، ولو فيه مشاكل في السويلة يبقى N.Saline عادي على الأقل."],
+))
+
+CARDS.append(dict(
+    tile="معنى Flat", ico="bed",
+    title="النقطة الرابعة: معنى Flat في الخطوة 7",
+    key="lab54_flat",
+    dc_head="What flat means",
+    paras=[
+        "الخطوة رقم 7 في الـ " + EN("Checklist") + ": لما نقول إن المريض بتاعنا بيبقى " + EN("Flat") + "، ده مش معناه إنه يبقى " + EN("Zero Position") + ".",
+        "ولكن يبقى " + EN("Supine") + " بزاوية 15–30.",
+        "وممكن تقيسه والمريض " + EN("Lateral") + "، وممكن تقيسه برضه لو المريض نايم على الـ " + EN("abdomen") + "، عادي جداً.",
+    ],
+    rows=[
+        ("Flat", "مش Zero Position."),
+        ("الوضعية", "Supine بزاوية 15–30."),
+        ("Lateral", "ممكن تقيس فيه."),
+        ("Abdomen", "ممكن تقيس فيه برضه."),
+    ],
+    rfl=["Flat مش معناها zero position.",
+         "الزاوية بين 15 و30.",
+         "وضعيات تانية مسموحة للقياس."],
+    prec=["اتأكد من الزاوية.",
+          "سجّل الوضعية.",
+          "ثبّت المريض في نفس الوضع."],
+    nurse=[("قبل التسجيل", ["الوضعية.",
+                          "الزاوية.",
+                          "القراية."]),
+           ("بلّغ", ["أي تغير في الوضعية.",
+                    "أي مشكلة في القياس."])],
+    tips=["Flat = supine بزاوية 15–30 مش zero position، وممكن تقيس والمريض lateral أو على الـ abdomen عادي."],
+))
+
+CARDS.append(dict(
+    tile="وضعية الجلوس", ico="chart",
+    title="حالات لازم فيها الجلوس أو Semi Fowler",
+    key="lab54_sit",
+    dc_head="When sitting",
+    flag=[
+        "الصفحة نفسها فيها الاتنين: الرسم بيحط الـ " + EN("4th intercostal space") + " على الـ " + EN("phlebostatic axis") + "، والنص بيقول إن المريض الجالس بيتظبط عنده الـ " + EN("Zero Line") + " عند الـ " + EN("Second Intercostal") + ".",
+    ],
+    flag_src="الكتاب ص 245 — النقطة الرابعة والرسم",
+    paras=[
+        "وفي بعض الحالات زي حالات الـ " + EN("Open Heart") + "، وحالات الـ " + EN("Pulmonary Edema") + "، وبعض الـ " + EN("Cardiac Patients") + "، الـ " + EN("CVP") + " لازم تقيسه والمريض " + EN("Sitting") + " أو " + EN("Semi Fowler") + ".",
+        "لأن المريض ده مينفعش أصلاً إنه يبقى " + EN("Supine") + ".",
+        "وفي الحالة دي بتظبط الـ " + EN("Zero Line") + " بتاعك عند الـ " + EN("Second Intercostal") + ".",
+    ],
+    rows=[
+        ("Open Heart", "قياس والمريض Sitting أو Semi Fowler."),
+        ("Pulmonary Edema", "قياس والمريض Sitting أو Semi Fowler."),
+        ("بعض الـ Cardiac Patients", "قياس والمريض Sitting أو Semi Fowler."),
+        ("Zero Line", "عند الـ Second Intercostal في الحالة دي."),
+    ],
+    rfl=["المريض اللي مينفعش يبقى supine.",
+         "حالات القلب المفتوح.",
+         "الوذمة الرئوية."],
+    prec=["اتأكد من الوضعية المناسبة.",
+          "ظبّط الـ zero line.",
+          "سجّل الوضعية في التوثيق."],
+    nurse=[("قبل التسجيل", ["الوضعية.",
+                          "الـ zero line.",
+                          "القراية."]),
+           ("بلّغ", ["أي ضيق نفس.",
+                    "أي تغير في الحالة."])],
+    tips=["في Open Heart وPulmonary Edema وبعض cardiac patients: القياس والمريض Sitting أو Semi Fowler، والـ zero line عند الـ second intercostal."],
+))
+
+CARDS.append(dict(
+    tile="الرسم", ico="eye",
+    title="الرسم: الـ phlebostatic axis والـ transducer",
+    key="lab54_fig",
+    dc_head="The figure",
+    paras=[
+        "الرسم (A) بيوضح المريض نايم على ضهره والـ " + EN("Phlebostatic axis") + " بيعدي على مستوى الـ " + EN("4th intercostal space") + ".",
+        "وعلى جنبه بيوضح " + EN("Outermost anterior chest") + " و " + EN("Midchest") + " و " + EN("Outermost posterior chest") + ".",
+        "والرسم (B) بيوضح الـ " + EN("Transducer") + " والـ " + EN("Air-fluid interface (zeroing stopcock)") + " والـ " + EN("Carpenter level") + " اللي بيوصلك للـ " + EN("Phlebostatic axis") + ".",
+    ],
+    rows=[
+        ("A", "Phlebostatic axis على مستوى الـ 4th intercostal space."),
+        ("A", "Outermost anterior chest، Midchest، Outermost posterior chest."),
+        ("B", "Transducer وAir-fluid interface (zeroing stopcock)."),
+        ("B", "Carpenter level لحد الـ Phlebostatic axis."),
+    ],
+    rfl=["الـ transducer لازم يكون على مستوى الـ phlebostatic axis.",
+         "الـ zeroing stopcock هو نقطة الـ air-fluid interface.",
+         "الـ carpenter level بيوصلك للمستوى الصح."],
+    prec=["ظبّط الـ transducer على المستوى.",
+          "راجع الـ zeroing.",
+          "اتأكد من الـ carpenter level."],
+    nurse=[("قبل التسجيل", ["مستوى الـ transducer.",
+                          "الـ zeroing.",
+                          "القراية."]),
+           ("بلّغ", ["أي اختلاف في المستوى.",
+                    "أي قراية غريبة."])],
+    tips=["الرسم: phlebostatic axis عند 4th intercostal space، والـ transducer بيتظبط بـ carpenter level على نفس المستوى، والـ zeroing stopcock عند الـ air-fluid interface."],
+))

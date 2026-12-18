@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="مثال 2", ico="vial",
+    title="مثال 2: pH 7.32",
+    key="abg_pcex2",
+    dc_head="Example 2",
+    paras=[
+        "المثال التاني: " + EN("pH: 7.32") + "، و " + EN("PCO2: 48") + "، و " + EN("HCO3: 29") + ".",
+        "عينك على الـ " + EN("pH") + "، لقيته " + EN("abnormal") + "، والـ " + EN("two systems") + " لقيتهم " + EN("abnormal") + ".",
+        "وهما الاتنين لقيتهم " + EN("above normal range") + " مع بعض، يبقى دي حالة " + EN("partially compensated") + ".",
+        "والـ " + EN("pH") + " " + EN("abnormal") + " ناحية " + EN("acidosis") + "، واللي ماشي معاها الـ " + EN("respiratory") + "، يبقى هو ده سبب المشكلة، وتبقى دي حالة " + EN("partially compensated respiratory acidosis") + ".",
+    ],
+    rows=[
+        ("pH", EN("7.32 (abnormal, acidosis).")),
+        ("PCO2", EN("48 (abnormal, respiratory acidosis).")),
+        ("HCO3", EN("29 (abnormal, metabolic alkalosis).")),
+        ("الخلاصة", EN("Partially compensated respiratory acidosis.")),
+    ],
+    rfl=["pH 7.32 مع PCO2 عالي = بلّغ.",
+         "HCO3 طلع فوق الطبيعي، وده التعويض الكلوي.",
+         "أي تدهور في الوعي أو التنفس = طارئ."],
+    prec=["اقرا الـ pH الأول.",
+          "شوف النظامين.",
+          "حدد اللي ماشي مع الـ pH."],
+    nurse=[("قبل التسجيل", ["سجّل التلاتة.",
+                          "حدد السبب.",
+                          "سجّل الاسم."]),
+           ("بلّغ", ["pH 7.32.",
+                    "تعب تنفسي."])],
+    tips=["pH 7.32 + PCO2 48 + HCO3 29 = partially compensated respiratory acidosis."],
+))
+
+CARDS.append(dict(
+    tile="مثال 3", ico="pen",
+    title="مثال 3: pH 7.48",
+    key="abg_pcex3",
+    dc_head="Example 3",
+    paras=[
+        "المثال التالت: " + EN("pH: 7.48") + "، و " + EN("PCO2: 49") + "، و " + EN("HCO3: 30") + ".",
+        "عينك على الـ " + EN("pH") + "، لقيته " + EN("abnormal") + "، والـ " + EN("two systems") + " لقيتهم " + EN("abnormal") + ".",
+        "وهما الاتنين لقيتهم " + EN("above normal range") + " مع بعض، يبقى دي حالة " + EN("partially compensated") + ".",
+        "والـ " + EN("pH") + " " + EN("abnormal") + " ناحية " + EN("alkalosis") + "، واللي ماشي معاها الـ " + EN("metabolic") + "، يبقى هو ده سبب المشكلة، وتبقى دي حالة " + EN("partially compensated metabolic alkalosis") + ".",
+    ],
+    rows=[
+        ("pH", EN("7.48 (abnormal, alkalosis).")),
+        ("PCO2", EN("49 (abnormal, respiratory acidosis).")),
+        ("HCO3", EN("30 (abnormal, metabolic alkalosis).")),
+        ("الخلاصة", EN("Partially compensated metabolic alkalosis.")),
+    ],
+    rfl=["pH 7.48 مع HCO3 عالي = بلّغ.",
+         "PCO2 طلع فوق الطبيعي، وده التعويض التنفسي.",
+         "أي تدهور في الوعي أو التنفس = طارئ."],
+    prec=["اقرا الـ pH الأول.",
+          "شوف النظامين.",
+          "حدد اللي ماشي مع الـ pH."],
+    nurse=[("قبل التسجيل", ["سجّل التلاتة.",
+                          "حدد السبب.",
+                          "سجّل الاسم."]),
+           ("بلّغ", ["pH 7.48.",
+                    "تدهور."])],
+    tips=["pH 7.48 + PCO2 49 + HCO3 30 = partially compensated metabolic alkalosis."],
+))
+
+CARDS.append(dict(
+    tile="الفرق بينهم", ico="steps",
+    title="إزاي تفرق بين الحالتين",
+    key="abg_pcdiff",
+    dc_head="The Difference",
+    paras=[
+        "المثالين شكلهم متشابه: الـ " + EN("pH") + " " + EN("abnormal") + "، والـ " + EN("two systems") + " الاتنين " + EN("abnormal") + " وفوق الطبيعي.",
+        "فلو وقفت عند الشكل ده هتغلط، لأن اللي بيحدد النوع هو اتجاه الـ " + EN("pH") + ".",
+        "لو الـ " + EN("pH") + " ناحية " + EN("acidosis") + "، فالنظام اللي ماشي معاه هو " + EN("respiratory") + "، يبقى " + EN("respiratory acidosis") + ".",
+        "ولو الـ " + EN("pH") + " ناحية " + EN("alkalosis") + "، فالنظام اللي ماشي معاه هو " + EN("metabolic") + "، يبقى " + EN("metabolic alkalosis") + ".",
+        "وعملياً: التسمية بتتحدد باتجاه الـ " + EN("pH") + "، مش بارتفاع القيمتين.",
+    ],
+    rows=[
+        ("الشكل المشترك", "pH abnormal + النظامين فوق الطبيعي."),
+        ("اللي يحدد النوع", "اتجاه الـ pH."),
+        ("مثال 2", EN("respiratory acidosis.")),
+        ("مثال 3", EN("metabolic alkalosis.")),
+    ],
+    rfl=["ارتفاع القيمتين لوحده مش بيحدد النوع.",
+         "اتجاه الـ pH هو اللي يحدد النظام المسؤول.",
+         "لو مش متأكد، ارجع لخطوات الحل."],
+    prec=["حدد اتجاه الـ pH.",
+          "شوف مين ماشي معاه.",
+          "اكتب الاسم الكامل."],
+    nurse=[("قبل التسجيل", ["سجّل الأرقام.",
+                          "حدد اتجاه الـ pH.",
+                          "سجّل الاسم."]),
+           ("بلّغ", ["الاسم الكامل.",
+                    "أي تدهور."])],
+    tips=["نفس الشكل، والفرق في اتجاه الـ pH بس."],
+))

@@ -1,0 +1,97 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="Negative pressure", ico="drop",
+    title="الـ Negative Pressure Ventilator",
+    key="mv5_neg",
+    dc_head="Negative Pressure Ventilator",
+    paras=[
+        "الصفحة بتقسم الفنتليتور لنوعين: " + EN("Negative pressure") + " و " + EN("Positive pressure") + ".",
+        "النوع الأول بيطبق " + EN("negative pressure") + " على الصدر بـ " + EN("vacuum") + " عشان يسحب الهوا جوه الرئة.",
+        "وفكرته إنه بيكوّن " + EN("negative pressure") + " داخل الرئة، وبالتالي بيساعد الهوا إنه يدخل للرئة.",
+        "والنوع دا مش بيحتاج " + EN("invasive airway") + ".",
+        "وطبعاً مفيش حد بيستخدمه دلوقتي، واسمه الـ " + EN("iron lung") + "، وأكبر مشكلته كانت الـ " + EN("lack of care") + ".",
+    ],
+    rows=[
+        ("اسمه", EN("iron lung")),
+        ("فكرته", EN("negative pressure") + " على الصدر بـ " + EN("vacuum") + " لسحب الهوا."),
+        ("بيحتاج invasive airway؟", "لأ."),
+        ("بيستخدم دلوقتي؟", "لأ، مفيش حد بيستخدمه."),
+        ("أكبر مشكلته", EN("lack of care")),
+    ],
+    rfl=["بيسحب الهوا بـ negative pressure مش بدفع الهوا.",
+         "مش بيحتاج invasive airway.",
+         "مش مستخدم دلوقتي، وأكبر مشكلته lack of care."],
+    prec=["لو شفت جهاز قديم اسمه iron lung اعرف إنه negative pressure.",
+          "متخلطش بينه وبين أجهزة الـ ICU الحديثة.",
+          "سجّل نوع الجهاز في الملف."],
+    nurse=[("قبل التسجيل", ["نوع الجهاز.",
+                          "وجود invasive airway.",
+                          "الـ SpO2."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي تغير في نوع الدعم."])],
+    tips=["Negative pressure = vacuum على الصدر، من غير invasive airway، ومش مستخدم دلوقتي."],
+))
+
+CARDS.append(dict(
+    tile="Positive pressure", ico="vial",
+    title="الـ Positive Pressure Ventilator",
+    key="mv5_pos",
+    dc_head="Positive Pressure Ventilator",
+    paras=[
+        "النوع التاني هو اللي بنشتغل بيه دلوقتي: بيدفع " + EN("positive pressure") + " عشان يدخل الغاز للرئة.",
+        "وعشان كده بيحتاج " + EN("artificial airway") + "، يا " + EN("ETT") + " يا " + EN("tracheostomy") + ".",
+        "والجهاز ده ممكن يكون " + EN("volume cycled") + " أو " + EN("pressure cycled") + " أو " + EN("time cycled") + ".",
+        "وعملياً أي فنتليتور حديث في الـ ICU من النوع ده.",
+    ],
+    rows=[
+        ("فكرته", EN("positive pressure") + " لدفع الغاز للرئة."),
+        ("بيحتاج إيه", EN("artificial airway") + " زي " + EN("ETT") + " أو " + EN("tracheostomy") + "."),
+        ("أنواعه", EN("volume cycled") + " / " + EN("pressure cycled") + " / " + EN("time cycled") + "."),
+    ],
+    rfl=["بيدفع الغاز بـ positive pressure.",
+         "بيحتاج artificial airway زي ETT أو tracheostomy.",
+         "أنواعه volume cycled و pressure cycled و time cycled."],
+    prec=["راجع نوع الـ cycling على الجهاز.",
+          "راجع الـ artificial airway قبل الاستخدام.",
+          "راقب ضغط وكمية الهوا."],
+    nurse=[("قبل التسجيل", ["نوع الـ cycling.",
+                          "الـ artificial airway.",
+                          "الـ SpO2."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي إنذار من الجهاز."])],
+    tips=["Positive pressure = دفع الغاز للرئة، وبيحتاج ETT أو tracheostomy، وأنواعه volume/pressure/time cycled."],
+))
+
+CARDS.append(dict(
+    tile="الفرق بينهم", ico="steps",
+    title="الفرق بين النوعين",
+    key="mv5_cmp",
+    dc_head="Negative vs Positive",
+    paras=[
+        "المقارنة بين النوعين بتخلي الصورة أوضح.",
+        "النوع السلبي بيسحب الهوا بـ vacuum، والنوع الموجب بيدفع الغاز للرئة.",
+        "والنوع الموجب هو اللي بيحتاج " + EN("artificial airway") + "، أما السلبي فمش بيحتاج.",
+        "وعملياً أي جهاز في الـ ICU دلوقتي موجب، والسلبي بقى تاريخ.",
+    ],
+    rows=[
+        ("اتجاه الضغط", EN("negative pressure") + " بـ " + EN("vacuum") + " / " + EN("positive pressure") + " بالدفع."),
+        ("الـ invasive airway", "مش بيحتاج / بيحتاج " + EN("ETT") + " أو " + EN("tracheostomy") + "."),
+        ("بيستخدم دلوقتي", "لأ / أيوه."),
+        ("مثال", EN("iron lung") + " / فنتليتور الـ " + EN("ICU") + "."),
+    ],
+    rfl=["السلبي بيسحب بـ vacuum، والموجب بيدفع.",
+         "الموجب بيحتاج artificial airway والسلبي لأ.",
+         "الموجب هو المستخدم دلوقتي."],
+    prec=["اعرف نوع الجهاز قبل ما تتعامل معاه.",
+          "راجع إن كان فيه artificial airway ولا لأ.",
+          "سجّل النوع في الملف."],
+    nurse=[("قبل التسجيل", ["نوع الجهاز.",
+                          "وجود artificial airway.",
+                          "العلامات الحيوية."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي تغير في نوع الدعم."])],
+    tips=["السلبي = vacuum ومن غير airway، والموجب = دفع ومعاه airway، وهو المستخدم دلوقتي."],
+))

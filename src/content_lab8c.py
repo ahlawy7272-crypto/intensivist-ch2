@@ -1,0 +1,147 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="نظرة عامة", ico="drop",
+    title="Common tumor markers",
+    key="lab8_over",
+    dc_head="Common Tumor Markers",
+    paras=[
+        "الصفحة دي فيها دلالات الأورام الشائعة " + EN("Common tumor markers") + ".",
+        "والجدول عمودين بس: " + EN("Marker") + " يعني الدلالة، و" + EN("Significance") + " يعني معناها أو دلالتها.",
+        "وفيه ثمانية عناصر: واحد للكبد والأورام الجرثومية، وتلاتة لأورام معينة، وأربعة أجسام مضادة للأمراض المناعية.",
+    ],
+    rows=[
+        ("الدلالة", EN("Marker") + "، اسم التحليل."),
+        ("المعنى", EN("Significance") + "، بيرتبط بأنهي مرض."),
+    ],
+    rfl=["الصفحة دي جدول دلالات أورام وأجسام مضادة.",
+         "كل صف بيربط الدلالة بمرض معين.",
+         "مفيش أرقام غير للـ AFP."],
+    prec=["اقرا اسم الدلالة كامل بالحروف والأرقام.",
+          "اربطها بالمرض المكتوب جنبها.",
+          "خد بالك من كلمة high/low specificity."],
+    nurse=[("قبل التسجيل", ["اسم الدلالة زي ما هو.",
+                          "النتيجة (positive أو negative).",
+                          "المرض المرتبط بيها."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي نتيجة إيجابية."])],
+    tips=["Common tumor markers: AFP و CA 125 و CA 15-3 و CA 19-9 و ANA و Anti-ds-DNA و Anti-CCP و Anti-SCL 70."],
+))
+
+CARDS.append(dict(
+    tile="الـ AFP", ico="chart",
+    title="Alpha fetoprotein (AFP)",
+    key="lab8_afp",
+    dc_head="Alpha Fetoprotein (AFP)",
+    paras=[
+        "أول دلالة هي " + EN("Alpha fetoprotein (AFP)") + ".",
+        "والكتاب كاتب إن معدلها الطبيعي " + EN("&lt; 40 mg/dl") + ".",
+        "وبتزيد في " + EN("hepatoma") + " و" + EN("germ cell tumors") + ".",
+    ],
+    rows=[
+        ("المعدل الطبيعي", EN("&lt; 40 mg/dl") + "."),
+        ("بتزيد في", EN("hepatoma") + " و" + EN("germ cell tumors") + "."),
+    ],
+    flag=["الكتاب كاتب معدل الـ " + EN("AFP") + " \"&lt; 40 mg/dl\". الوحدة المتعارف عليها للـ " + EN("AFP") + " هي " + EN("ng/mL") + " مش " + EN("mg/dl") + " (المدى الطبيعي في المراجع 0.7 – 9.3 ng/mL للرجال والستات غير الحوامل). الرقم في الجدول زي ما الكتاب كاتبه، والفرق في الوحدة بس."],
+    flag_src="المصدر: MedlinePlus — Alpha fetoprotein (AFP): الوحدة ng/mL والمدى الطبيعي 0.7 – 9.3 ng/mL.",
+    rfl=["معدل الـ AFP الطبيعي أقل من 40 mg/dl.",
+         "بيزيد في أورام الكبد (hepatoma).",
+         "وبيزيد كمان في أورام الخلايا الجرثومية."],
+    prec=["خد بالك إن الرقم بحد أقصى (أقل من 40).",
+          "اربطه بأورام الكبد والـ germ cell.",
+          "سجّل الرقم والوحدة."],
+    nurse=[("قبل التسجيل", ["رقم الـ AFP.",
+                          "الوحدة.",
+                          "التشخيص المرتبط."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي رقم فوق المعدل."])],
+    tips=["AFP: الطبيعي أقل من 40 mg/dl، وبيزيد في hepatoma و germ cell tumors."],
+))
+
+CARDS.append(dict(
+    tile="دلالات الأورام", ico="cog",
+    title="CA 125 و CA 15-3 و CA 19-9",
+    key="lab8_ca",
+    dc_head="CA Markers",
+    paras=[
+        "وبعدهم تلات دلالات مرتبطة بأورام معينة.",
+        "ودلالة " + EN("Cancer antigen (CA) 125") + " بترتبط بـ " + EN("Cancer ovary") + "، يعني سرطان المبيض.",
+        "والـ " + EN("Cancer antigen (CA) 15-3") + " بيرتبط بـ " + EN("Cancer breast") + "، يعني سرطان الثدي.",
+        "والـ " + EN("Cancer antigen (CA) 19-9") + " بيرتبط بـ " + EN("Colorectal & pancreatic cancer") + "، يعني سرطان القولون والمستقيم والبنكرياس.",
+    ],
+    rows=[
+        ("CA 125", EN("Cancer ovary") + "."),
+        ("CA 15-3", EN("Cancer breast") + "."),
+        ("CA 19-9", EN("Colorectal & pancreatic cancer") + "."),
+    ],
+    rfl=["دلالة CA 125 للمبيض.",
+         "ودلالة CA 15-3 للثدي.",
+         "ودلالة CA 19-9 للقولون والمستقيم والبنكرياس."],
+    prec=["خد بالك من الأرقام: 125 و15-3 و19-9.",
+          "اربط كل رقم بعضوه الصح.",
+          "متخلطش بين CA 15-3 و CA 19-9."],
+    nurse=[("قبل التسجيل", ["اسم الدلالة بالرقم.",
+                          "النتيجة.",
+                          "العضو المرتبط بيها."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي نتيجة إيجابية."])],
+    tips=["CA 125 مبيض، CA 15-3 ثدي، CA 19-9 قولون ومستقيم وبنكرياس."],
+))
+
+CARDS.append(dict(
+    tile="الـ ANA والـ ds-DNA", ico="drop",
+    title="ANA و Anti-ds-DNA",
+    key="lab8_ana",
+    dc_head="ANA & Anti-ds-DNA",
+    paras=[
+        "وبعدهم جسمين مضادين مرتبطين بالـ " + EN("SLE") + ".",
+        "والجسم المضاد " + EN("Anti-nuclear antibody (ANA)") + " بيرتبط بالـ " + EN("SLE") + "، والكتاب كاتب " + EN("High sensitivity and low specificity") + "، وبمعنى إنك لو لقيته " + EN("negative") + " استبعدها.",
+        "والـ " + EN("Anti-ds-DNA") + " كمان بيرتبط بالـ " + EN("SLE") + "، والكتاب كاتب " + EN("(high specificity and low sensitivity)") + "، وبمعنى إنك لو لقيته " + EN("positive") + " إذن دي " + EN("SLE") + ".",
+    ],
+    rows=[
+        ("ANA", EN("SLE") + "، " + EN("High sensitivity and low specificity") + "، ولو negative استبعدها."),
+        ("Anti-ds-DNA", EN("SLE") + "، " + EN("(high specificity and low sensitivity)") + "، ولو positive تبقى SLE."),
+    ],
+    rfl=["جسم ANA حساسيته عالية ونوعيته قليلة، فلو negative استبعد الـ SLE.",
+         "والـ Anti-ds-DNA نوعيته عالية وحساسيته قليلة، فلو positive تبقى SLE.",
+         "الاتنين مرتبطين بالـ SLE."],
+    prec=["خد بالك من الفرق: ANA ينفي، وAnti-ds-DNA يثبت.",
+          "سجّل positive أو negative بوضوح.",
+          "اربط النتيجة بالتشخيص."],
+    nurse=[("قبل التسجيل", ["اسم الجسم المضاد.",
+                          "النتيجة positive أو negative.",
+                          "التشخيص."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي نتيجة إيجابية."])],
+    tips=["ANA: حساسية عالية ونوعية قليلة (negative يستبعد SLE)، و Anti-ds-DNA: نوعية عالية وحساسية قليلة (positive يثبت SLE)."],
+))
+
+CARDS.append(dict(
+    tile="الـ Anti-CCP والـ SCL 70", ico="chart",
+    title="Anti-CCP و Anti-SCL 70",
+    key="lab8_ccp",
+    dc_head="Anti-CCP & Anti-SCL 70",
+    paras=[
+        "وآخر جسمين مضادين في الجدول.",
+        "والجسم المضاد " + EN("Anti-CCP") + " بيرتبط بـ " + EN("Rheumatoid arthritis") + "، والكتاب كاتب " + EN("(high sensitivity and specificity)") + ".",
+        "والـ " + EN("Anti-SCL 70") + " بيرتبط بـ " + EN("Scleroderma") + ".",
+    ],
+    rows=[
+        ("Anti-CCP", EN("Rheumatoid arthritis") + "، " + EN("(high sensitivity and specificity)") + "."),
+        ("Anti-SCL 70", EN("Scleroderma") + "."),
+    ],
+    rfl=["جسم Anti-CCP للروماتويد، وحساسيته ونوعيته عالية.",
+         "جسم Anti-SCL 70 للتصلب الجلدي (scleroderma).",
+         "كل جسم مضاد ليه مرض واحد واضح."],
+    prec=["خد بالك من اسم المرض: Rheumatoid arthritis مش أي التهاب مفاصل.",
+          "وجسم Anti-SCL 70 للتصلب الجلدي.",
+          "سجّل النتيجة والتشخيص."],
+    nurse=[("قبل التسجيل", ["اسم الجسم المضاد.",
+                          "النتيجة.",
+                          "التشخيص المرتبط."]),
+           ("بلّغ", ["الحالة الكاملة.",
+                    "أي نتيجة إيجابية."])],
+    tips=["Anti-CCP: Rheumatoid arthritis (حساسية ونوعية عالية)، و Anti-SCL 70: Scleroderma."],
+))
