@@ -1,0 +1,148 @@
+# -*- coding: utf-8 -*-
+EN = lambda s: f'<span class="en">{s}</span>'
+CARDS = []
+
+CARDS.append(dict(
+    tile="1", ico="clip",
+    title="التحضير",
+    tile_label="التحضير",
+    key="lab93_prep",
+    dc_head="Steps 1-3",
+    paras=[
+        "اغسل إيديك بالصابون والمية والبس الجوانتي، وبعدها جهّز المعدات اللي هتحتاجها.",
+        "اتأكد إن درجة حرارة المية بين " + EN("37 – 38.5 C") + "، وبعدها املأ كيس الـ " + EN("enema") + " واقفل الـ " + EN("clamp") + " بتاع الأنبوب.",
+    ],
+    rows=[
+        ("1", EN("Wash hands with soap and water and wear gloves.")),
+        ("2", EN("Prepare the necessary equipment.")),
+        ("3", EN("Make sure that the water temperature is between ( 37 – 38.5 C) then fill the enema bag and close the enema tubing clamp.")),
+    ],
+    rfl=["الخطوة 1: غسل الإيدين بالصابون والمية ولبس الجوانتي.",
+         "الخطوة 2: تجهيز المعدات.",
+         "الخطوة 3: درجة حرارة المية 37–38.5 ثم ملء الكيس وقفل الـ clamp."],
+    prec=["اتأكد من درجة حرارة المية.",
+          "اتأكد من قفل الـ clamp قبل الملء.",
+          "اتأكد من تجهيز كل المعدات."],
+    nurse=[("قبل الإجراء", ["غسل الإيدين والجوانتي.",
+                        "درجة حرارة المية.",
+                        "قفل الـ clamp."]),
+           ("بلّغ", ["أي نقص في المعدات."])],
+    tips=["الخطوة 1: اغسل إيديك بالصابون والمية والبس الجوانتي، الخطوة 2: جهّز المعدات، الخطوة 3: اتأكد إن حرارة المية 37–38.5 ثم املأ الكيس واقفل الـ clamp."],
+))
+
+CARDS.append(dict(
+    tile="2", ico="bed",
+    title="وضع المريض",
+    tile_label="وضع المريض",
+    key="lab93_position",
+    dc_head="Steps 4-5",
+    paras=[
+        "حط فوطة تحت المريض، وبعدها نيّم المريض على جانبه الشمال واثني ركبته اليمين.",
+        "وفيه وضعيات تانية مفيدة: " + EN("right side position") + "، و" + EN("knee chest position") + "، و" + EN("back position."),
+    ],
+    rows=[
+        ("4", EN("Place a towel under patient's.")),
+        ("5", EN("Position the patient on his left side and bend his right knee (other useful positions include : right side position , knee chest position and back position).")),
+    ],
+    rfl=["الخطوة 4: فوطة تحت المريض.",
+         "الخطوة 5: على الجانب الشمال مع ثني الركبة اليمين.",
+         "وضعيات بديلة: right side و knee chest و back position."],
+    prec=["اتأكد من وضع الفوطة.",
+          "اتأكد من وضع المريض وثني الركبة.",
+          "اتأكد إن المريض مرتاح."],
+    nurse=[("قبل الإجراء", ["الفوطة تحت المريض.",
+                        "وضع المريض.",
+                        "ثني الركبة اليمين."]),
+           ("بلّغ", ["أي عدم راحة أو ألم."])],
+    tips=["الخطوة 4: فوطة تحت المريض، الخطوة 5: نيّمه على الجانب الشمال مع ثني الركبة اليمين (وفيه وضعيات بديلة: right side و knee chest و back position)."],
+))
+
+CARDS.append(dict(
+    tile="3", ico="steps",
+    title="تزليق القسطرة والإدخال",
+    tile_label="القسطرة والإدخال",
+    key="lab93_insert",
+    dc_head="Steps 6-7",
+    paras=[
+        "زلق طرف قسطرة الـ " + EN("enema") + " بـ " + EN("KY gel") + " قبل ما تدخله في الـ " + EN("rectum."),
+        "واتأكد إن القسطرة مش فيها أي انسداد (" + EN("clogs") + ") أو كسر/التواء (" + EN("kinking") + ").",
+        "بعدها أدخل حوالي " + EN("3 – 4 inches") + " من الطرف المزلق داخل الـ " + EN("rectum."),
+    ],
+    rows=[
+        ("6", EN("Lubricate the tip of the enema catheter with KY gel before inserting it into the patient's rectum and ensure that it is free from any clogs or kinking.")),
+        ("7", EN("Insert about (3 – 4 inches) from the lubricated tip into the patient's rectum.")),
+    ],
+    rfl=["الخطوة 6: تزليق الطرف بـ KY gel والتأكد من عدم وجود انسداد أو التواء.",
+         "الخطوة 7: إدخال 3–4 inch داخل الـ rectum."],
+    prec=["اتأكد من التزليق.",
+          "اتأكد إن القسطرة مش مسدودة أو متلوية.",
+          "اتأكد من عمق الإدخال."],
+    nurse=[("وقت الإدخال", ["التزليق.",
+                        "خلو القسطرة من الانسداد.",
+                        "عمق الإدخال."]),
+           ("بلّغ", ["أي مقاومة أو ألم وقت الإدخال."])],
+    tips=["الخطوة 6: زلق طرف القسطرة بـ KY gel واتأكد إنها مش مسدودة أو متلوية، الخطوة 7: أدخل 3–4 inch داخل الـ rectum."],
+))
+
+CARDS.append(dict(
+    tile="4", ico="monitor",
+    title="أثناء الإعطاء",
+    tile_label="أثناء الإعطاء",
+    key="lab93_flow",
+    dc_head="Steps 8-10",
+    paras=[
+        "افتح الـ " + EN("clamp") + " بتاع أنبوب الـ " + EN("enema."),
+        "راقب المريض لأي علامة تقلص (" + EN("cramping") + ") زي شد عضلات البطن؛ لو حصل، وقّف التدفق واطلب من المريض ياخد كذا نفس عميق، وكمّل الـ " + EN("enema") + " لما يرتاح تاني.",
+        "ولما الجهاز يفضى، شيل طرف القسطرة من الـ " + EN("rectum."),
+    ],
+    rows=[
+        ("8", EN("Release the enema tubing clamp.")),
+        ("9", EN("Monitor the patients for any signs of cramping as abdominal muscles tension, stop the flow and ask your patient to take several deep breath and continue your enema once the patient becomes comfortable again.")),
+        ("10", EN("Remove the tip of the enema from the patient's rectum once the device is empty.")),
+    ],
+    rfl=["الخطوة 8: فتح الـ clamp.",
+         "الخطوة 9: مراقبة التقلص، إيقاف التدفق، نفس عميق، ثم الاستكمال.",
+         "الخطوة 10: شيل الطرف بعد ما الجهاز يفضى."],
+    prec=["اتأكد من فتح الـ clamp.",
+          "راقب شد عضلات البطن.",
+          "اتأكد من شيل الطرف بعد ما يفضى."],
+    nurse=[("وقت الإعطاء", ["علامات التقلص.",
+                        "سرعة التدفق.",
+                        "راحة المريض."]),
+           ("بلّغ", ["أي ألم شديد.",
+                    "أي نزيف."])],
+    tips=["الخطوة 8: افتح الـ clamp، الخطوة 9: راقب التقلص ولو حصل وقّف التدفق واطلب نفس عميق وكمّل لما يرتاح، الخطوة 10: شيل الطرف بعد ما الجهاز يفضى."],
+))
+
+CARDS.append(dict(
+    tile="5", ico="check",
+    title="بعد الإجراء والتوثيق",
+    tile_label="بعد الإجراء",
+    key="lab93_after",
+    dc_head="Steps 11-14",
+    paras=[
+        "سيب المريض في الوضع بعد الـ " + EN("enema") + " لمدة " + EN("30 – 60") + " دقيقة (الـ " + EN("retention") + ").",
+        "بعدها تخلّص من المعدات وشيل الجوانتي، واغسل إيديك بالصابون والمية لمدة " + EN("15") + " ثانية على الأقل.",
+        "وأخيراً وثّق: التاريخ والوقت ونوع الـ " + EN("enema") + " وكمية السائل المستخدمة.",
+    ],
+    rows=[
+        ("11", EN("keep the patient in position after enema for about 30 – 60 minutes (retentio).")),
+        ("12", EN("Dispose your equipment and remove gloves.")),
+        ("13", EN("Wash your hands with soap and water for at least 15 seconds.")),
+        ("14", EN("Documentation (Date, Time, type of enema and amount of fluid used).")),
+    ],
+    rfl=["الخطوة 11: الوضع بعد الـ enema من 30 لـ 60 دقيقة.",
+         "الخطوة 12: التخلص من المعدات وشيل الجوانتي.",
+         "الخطوة 13: غسل الإيدين 15 ثانية على الأقل.",
+         "الخطوة 14: التوثيق (تاريخ/وقت/نوع الـ enema/كمية السائل)."],
+    prec=["اتأكد من مدة الـ retention.",
+          "اتأكد من التخلص الآمن من المعدات.",
+          "اتأكد من التوثيق كامل."],
+    nurse=[("بعد الإجراء", ["مدة الـ retention.",
+                        "التخلص من المعدات.",
+                        "غسل الإيدين.",
+                        "التوثيق."]),
+           ("بلّغ", ["أي نزيف أو ألم.",
+                    "أي علامة جفاف."])],
+    tips=["الخطوة 11: سيب المريض في الوضع 30–60 دقيقة (retention)، الخطوة 12: تخلّص من المعدات وشيل الجوانتي، الخطوة 13: اغسل إيديك 15 ثانية على الأقل، الخطوة 14: وثّق التاريخ والوقت ونوع الـ enema وكمية السائل."],
+))
