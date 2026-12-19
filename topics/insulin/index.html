@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE INTENSIVIST | الإنسولين (Insulin)</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<div class="bknav">
+  <div class="lks">
+    <a class="lk" href="../../index.html">📖 فهرس الكتاب</a>
+    <a class="lk" href="../../ch2.html">الفصل الثاني: الأدوية</a>
+  </div>
+</div>
+<button class="tg" id="tg"></button>
+
+<div class="w">
+  <h1>
+    <span class="t1">THE INTENSIVIST</span>
+    <span class="t2">الفصل الثاني: الأدوية — أدوية الثلاجة</span>
+    <span class="t3 en">(Refrigerator Drugs: Insulin · p. 38)</span>
+  </h1>
+  <div class="sub">الإنسولين: الأنواع الخمسة، المواعيد، التحضير والـ Red Flags</div>
+
+  <div class="prog">
+    <div class="row"><span id="pgSec"></span><span id="pgFc"></span><span id="pgQz"></span></div>
+    <div class="bar"><i id="pgBar"></i></div>
+  </div>
+
+  <div class="srch">
+    <input id="srch" type="search" placeholder="ابحث في الإنسولين: Apidra، Actrapid، Lantus، Mixtard...">
+    <span id="srchN"></span>
+  </div>
+
+  <div class="tabs">
+    <button class="on" data-t="exp">الشرح</button>
+    <button data-t="fl">الكروت</button>
+    <button data-t="qz">الكويز</button>
+    <button data-t="ms">دفتر الغلطات</button>
+  </div>
+
+  <!-- 1) الشرح الكامل -->
+  <div class="mo on" id="exp">
+    <div id="home">
+      <div class="idxwrap"><a class="idxlink" href="../../ch2.html">فهرس الفصل الثاني</a></div>
+      <div class="hg">
+        <h2 class="hgt">أقسام موضوع الإنسولين (ص 38)</h2>
+        <div class="tiles">
+          <button class="tile intro" data-i="0" data-ico="vial">
+            <span class="tn">مقدمة: إيه هو الإنسولين؟</span>
+            <span class="ts">آلية العمل، حفظ الثلاجة، ومعنى Onset و Duration</span>
+          </button>
+          <button class="tile" data-i="1" data-ico="syr">
+            <span class="tn">Rapid &amp; Short Acting Insulin</span>
+            <span class="ts">الأنواع السريعة والقصيرة (لتغطية الوجبات والطوارئ)</span>
+          </button>
+          <button class="tile" data-i="2" data-ico="drop">
+            <span class="tn">Intermediate, Long &amp; Mixed</span>
+            <span class="ts">الأنواع المتوسطة والطويلة والمخلوطة</span>
+          </button>
+          <button class="tile" data-i="3" data-ico="vial">
+            <span class="tn">التحضير، الجرعات، والـ Red Flags</span>
+            <span class="ts">سرنجة الإنسولين، الوريد vs تحت الجلد، وهبوط السكر</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم 0: مقدمة للمبتدئ -->
+    <div class="card" id="c0">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">مقدمة أساسية</span>
+        <span class="en">Insulin Basics &amp; Storage</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">إيه هو الإنسولين وبيشتغل إزاي؟ (للمبتدئ من الصفر)</div>
+        <p class="ab">الجسم بيحتاج السكر (<span class="en">Glucose</span>) عشان الخلايا تطلع طاقة. السكر بيفضل ماشي في الدم، ومحتاج "مفتاح" يفتح باب الخلية عشان يدخل جواها. <b>الإنسولين (<span class="en">Insulin</span>)</b> هو المفتاح ده؛ هرمون بيفرزه البنكرياس، ولما ينقص أو ميعرفش يشتغل، السكر بيعلى في الدم (<span class="en">Hyperglycemia</span>) ونضطر ندي إنسولين من بره.</p>
+
+        <h3>يعني إيه <span class="en">Onset</span> و <span class="en">Duration</span>؟</h3>
+        <p class="ab">• <span class="en">Onset</span> (بداية المفعول): الدواء هيبدأ يشتغل ويقلل السكر بعد قد إيه من الحقن؟<br>• <span class="en">Duration</span> (مدة المفعول): الدواء هيفضل شغال في الجسم كام ساعة قبل ما تأثيره يخلص؟</p>
+
+        <h3>حفظ الإنسولين في الثلاجة</h3>
+        <p class="ab">• العبوات المقفولة لازم تتحفظ في التلاجة (<span class="en">2°C – 8°C</span>) بعيد عن الفريزر تماماً، لأن لو اتجمد بيبوظ وميتاخدش حتى لو فك.<br>• بعد ما نفتح القلم أو الفيال، غالباً بيتحفظ في درجة حرارة الغرفة (أو حسب نشرة كل نوع) بعيد عن الشمس والحرارة المباشرة لمدة تقارب 28 يوماً، مع كتابة تاريخ الفتح على العبوة.</p>
+      </div>
+    </div>
+
+    <!-- قسم 1: Rapid & Short Acting -->
+    <div class="card" id="c1">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">ص 38 من الكتاب</span>
+        <span class="en">Rapid &amp; Short Acting Insulin</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">النوع الأول والثاني: السريع والقصير المفعول</div>
+        <p class="ab">الكتاب بيقسم الإنسولين إلى <b>5 أنواع</b>، أول اتنين هم اللي بيشتغلوا بسرعة لتنزيل السكر العالي أو تغطية الوجبات:</p>
+
+        <div class="tblwrap">
+          <table class="dtbl">
+            <thead><tr><th>النوع</th><th><span class="en">Onset</span> (في الكتاب)</th><th><span class="en">Duration</span> (في الكتاب)</th><th>الأمثلة (في الكتاب)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="en"><b>1) Rapid Acting Insulin</b></td>
+                <td class="en">10–30 Min</td>
+                <td class="en">30–90 Min</td>
+                <td class="en">glulisine (Apidra Pen)<br>Lispro (Humalog Pen)</td>
+              </tr>
+              <tr>
+                <td class="en"><b>2) Short Acting Insulin</b></td>
+                <td class="en">30–60 Min</td>
+                <td class="en">2–5 Hours</td>
+                <td class="en">Actrapid (Vial)<br>Humulin R (Vial)<br>Novorapid (Pen)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flagbox">
+          <div class="flgh">⚑ تنبيهات للمراجعة (Flags F-08 و F-09 — قيد قرار محمد):</div>
+          <p>• <b>Flag F-08:</b> الكتاب حط <span class="en">Novorapid (Pen)</span> تحت <span class="en">Short Acting Insulin</span>، بينما عملياً في الفارما <span class="en">Novorapid (Insulin Aspart)</span> يُصنف ضمن <span class="en">Rapid Acting</span> زي <span class="en">Apidra</span> و <span class="en">Humalog</span>.<br>• <b>Flag F-09:</b> الكتاب ذكر <span class="en">Duration: 30–90 Min</span> للـ <span class="en">Rapid Acting</span>، بينما في المراجع <span class="en">30–90 Min</span> هو وقت الذروة (<span class="en">Peak</span>) والـ <span class="en">Duration</span> بيكون حوالي 3–5 ساعات.<br>احتفظنا بكلام الكتاب وأرقامه كما هي لحين قرار محمد.</p>
+        </div>
+
+        <h3>ملاحظة عملية للمبتدئ</h3>
+        <div class="druggrid">
+          <figure class="drugpic"><img src="img/apidra.jpg" alt="Apidra Rapid Acting Pen" loading="lazy"><figcaption>Apidra (Rapid Acting)</figcaption></figure>
+          <figure class="drugpic"><img src="img/actrapid.jpg" alt="Actrapid Short Acting" loading="lazy"><figcaption>Actrapid (Short Acting)</figcaption></figure>
+        </div>
+        <p class="ab">• الأنواع دي لونها <b>شفاف صافي (<span class="en">Clear</span>)</b>.<br>• الـ <span class="en">Rapid Acting</span> بيتاخد قبل الأكل مباشرة (أو بـ 5–15 دقيقة)، لأن بدايته سريعة جداً؛ لو المريض مخدش وجبته بعدها ممكن يدوخ ويهبط.<br>• الـ <span class="en">Short Acting</span> (زي <span class="en">Actrapid</span> و <span class="en">Humulin R</span>) بيتاخد قبل الأكل بـ 30 دقيقة، وده <b>النوع الأساسي اللي ينفع يتحقن وريد (<span class="en">IV</span>)</b> في الرعاية المركزة (مثل حالات <span class="en">DKA</span> أو محلول الجلوكوز والأنسولين).</p>
+      </div>
+    </div>
+
+    <!-- قسم 2: Intermediate, Long & Mixed -->
+    <div class="card" id="c2">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">ص 38 من الكتاب</span>
+        <span class="en">Intermediate, Long &amp; Mixed Insulins</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">الأنواع الثالث والرابع والخامس</div>
+        <p class="ab">الأنواع دي بتغطي السكر الأساسي في الجسم على مدار اليوم أو بتجمع بين نوعين مع بعض:</p>
+
+        <div class="tblwrap">
+          <table class="dtbl">
+            <thead><tr><th>النوع</th><th><span class="en">Onset</span></th><th><span class="en">Duration</span></th><th>الأمثلة (في الكتاب)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td class="en"><b>3) Intermediate Acting</b></td>
+                <td class="en">1.5 – 4 Hours</td>
+                <td class="en">12 Hours</td>
+                <td class="en">Humulin N (Vial)<br>Insulatard (Vial – Pen)</td>
+              </tr>
+              <tr>
+                <td class="en"><b>4) Long Acting</b></td>
+                <td class="en">1 – 5 Hours</td>
+                <td class="en">24 Hours</td>
+                <td class="en">Glargine: Lantus (Pen)<br>Detemir: Levemir (Vial – Pen)</td>
+              </tr>
+              <tr>
+                <td class="en"><b>5) Mixed Insulins</b></td>
+                <td colspan="2">خليط من <span class="en">Short + Intermediate Acting</span></td>
+                <td class="en">Novomix 30-70 (Pen)<br>Humalog Mix 25-75 (Pen)<br>Mixtard 30-100 IU/Ml (Vial)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>فرق شكلي مهم جداً للممرض</h3>
+        <div class="druggrid">
+          <figure class="drugpic"><img src="img/insulatard.jpg" alt="Insulatard Intermediate Acting Pen" loading="lazy"><figcaption>Insulatard (Intermediate)</figcaption></figure>
+        </div>
+        <p class="ab">• <span class="en">Humulin N</span> و <span class="en">Insulatard</span> و <span class="en">Mixed Insulins</span> شكلهم <b>عكر أو لبني (<span class="en">Cloudy</span>)</b>؛ قبل ما تسحب الجرعة بتدحرج الفيال أو القلم بين كفوف إيدك بالراحة عشان يتجانس، <b>وممنوع الرج العنيف</b> عشان ميعملش رغاوي وتكسر البروتين.<br>• <span class="en">Lantus</span> و <span class="en">Levemir</span> شكلهم <b>صافي شفاف (<span class="en">Clear</span>)</b> وبيدوا تغطية ثابتة على مدار 24 ساعة من غير قمة عالية، وممنوع خلطهم في سرنجة واحدة مع أي أنسولين تاني!</p>
+
+        <figure class="fig" aria-label="مقارنة مدة عمل أنواع الإنسولين">
+          <svg viewBox="0 0 360 175" width="100%" style="background:var(--card2);border:1px solid var(--line);border-radius:12px">
+            <text x="180" y="22" text-anchor="middle" fill="var(--gold)" font-size="13" font-weight="700">مقارنة مدة المفعول (Duration) حسب الكتاب</text>
+            <text x="16" y="54" fill="var(--txt)" font-size="11.5" font-weight="700">Rapid</text>
+            <rect x="95" y="42" width="38" height="16" rx="6" fill="#3fbf7f"/>
+            <text x="142" y="54" fill="var(--mut)" font-size="11">30–90 Min</text>
+
+            <text x="16" y="84" fill="var(--txt)" font-size="11.5" font-weight="700">Short</text>
+            <rect x="95" y="72" width="75" height="16" rx="6" fill="#dfa84e"/>
+            <text x="178" y="84" fill="var(--mut)" font-size="11">2–5 Hours</text>
+
+            <text x="16" y="114" fill="var(--txt)" font-size="11.5" font-weight="700">Intermediate</text>
+            <rect x="95" y="102" width="145" height="16" rx="6" fill="#0e8a8a"/>
+            <text x="248" y="114" fill="var(--mut)" font-size="11">12 Hours</text>
+
+            <text x="16" y="144" fill="var(--txt)" font-size="11.5" font-weight="700">Long</text>
+            <rect x="95" y="132" width="220" height="16" rx="6" fill="#6aa6ff"/>
+            <text x="322" y="144" fill="var(--mut)" font-size="11">24h</text>
+          </svg>
+        </figure>
+      </div>
+    </div>
+
+    <!-- قسم 3: التحضير والجرعات والـ Red Flags -->
+    <div class="card" id="c3">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">التطبيق العملي في الـ ICU</span>
+        <span class="en">Preparation, Dosing &amp; Red Flags</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">الجرعات، التحضير، وسرعة الحقن</div>
+        <p class="ab">• <b>وحدة القياس:</b> الإنسولين بيتقاس بالوحدات الدولية (<span class="en">IU</span>). لو بتسحب من فيال تركيزه <span class="en">100 IU/ml</span> لازم تستخدم <b>سرنجة إنسولين مدرجة للـ 100 وحدة</b>؛ استخدام سرنجة عادية (<span class="en">ml</span>) كارثة بتضاعف الجرعة 10 مرات!<br>• <b>الحقن تحت الجلد (<span class="en">SC</span>):</b> بيتاخد في البطن (حوالين السرة بمسافة 2–5 سم)، أو الفخذ، أو الذراع، مع تبديل المكان كل مرة لمنع تكتل الدهون (<span class="en">Lipodystrophy</span>).<br>• <b>الإعطاء الوريدي (<span class="en">IV Infusion</span>):</b> في الرعاية المركزة، بنحضر الـ <span class="en">Regular Insulin (Actrapid / Humulin R)</span> في محلول ملح (<span class="en">Normal Saline 0.9%</span>) بنسبة قياسية (غالباً 50 وحدة في 50 مل = 1 وحدة/مل) على <span class="en">Syringe Pump</span> بسرعة الحقن المكتوبة في بروتوكول الطبيب مع قياس السكر كل ساعة.</p>
+      </div>
+
+      <details class="nurse warn" open>
+        <summary>الاحتياطات والـ Red Flags — الإنسولين</summary>
+        <h4>ممنوعات وأخطاء قاتلة</h4>
+        <ul>
+          <li><b>ممنوع حقن <span class="en">Lantus / Levemir / Humulin N / Mixed</span> في الوريد (<span class="en">IV</span>):</b> الوريدي للـ <span class="en">Regular (Short Acting)</span> فقط (وبعض الـ Rapid في بروتوكولات خاصة).</li>
+          <li><b>ممنوع إعطاء إنسولين الوجبات ومريض مش هياكل</b> أو صايم للعمليات بدون أوامر واضحة.</li>
+          <li><b>ممنوع خلط <span class="en">Lantus</span> أو <span class="en">Levemir</span> مع أي نوع تاني</b> في نفس السرنجة.</li>
+        </ul>
+        <h4 class="w">علامات الخطر (Red Flags) — تصرف فوراً:</h4>
+        <ul>
+          <li><b>هبوط السكر الحاد (<span class="en">Hypoglycemia &lt; 70 mg/dL</span>):</b> عرق بارد غزير، رعشة، تسارع ضربات القلب، دوخة، توهان، أو غيبوبة. لو المريض واعي إديله سكر فموي سريع، ولو فاقد الوعي أو في الرعاية جهز <span class="en">Glucose 25% / 50% IV</span> وبلغ الدكتور فوراً!</li>
+          <li><b>نقص البوتاسيوم (<span class="en">Hypokalemia</span>):</b> الإنسولين الوريدي بيدخل البوتاسيوم جوه الخلايا، فممكن يوقع بوتاسيوم الدم ويعمل اضطراب في رسم القلب — راقب تحليل البوتاسيوم باستمرار.</li>
+        </ul>
+      </details>
+    </div>
+    <div class="topicnav"><a href="../blood-thinners/index.html">← السابق: أدوية السيولة</a><a href="../anemia/index.html">الموضوع التالي: الأنيميا و N-Plate →</a></div>
+  </div>
+
+  <!-- 2) الكروت -->
+  <div class="mo" id="fl">
+    <div class="toolbar">
+      <button id="flRevOnly">كروت "راجعني" بس</button>
+      <button id="flShuf">خلط</button>
+      <button id="flReset">تصفير الكروت</button>
+    </div>
+    <div class="fc" id="fc"></div>
+    <div class="fctl">
+      <button class="know" id="flKnow">عرفتها</button>
+      <button class="rev" id="flRev">راجعني</button>
+    </div>
+    <div class="fctl">
+      <button id="flPrev">السابق</button>
+      <button id="flNext">التالي</button>
+    </div>
+    <div class="pg">
+      <span id="flPg"></span>
+      <div class="bar"><i id="flBar"></i></div>
+    </div>
+  </div>
+
+  <!-- 3) الكويز -->
+  <div class="mo" id="qz">
+    <div class="modes">
+      <button class="on" data-m="all">كل الأسئلة</button>
+      <button data-m="case">حالات ICU</button>
+      <button data-m="rand">10 عشوائي</button>
+      <button data-m="due">مراجعة الغلطات</button>
+    </div>
+    <div id="qbox"></div>
+    <div class="pg">
+      <span id="qPg"></span>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+  </div>
+
+  <!-- 4) دفتر الغلطات -->
+  <div class="mo" id="ms">
+    <div id="mlist"></div>
+  </div>
+</div>
+
+<script>
+const AUDIO={};
+const LS="intensivist_ch2_02_insulin_";
+const FC=[
+  ["كام نوع للإنسولين في الكتاب؟", "5 أنواع: Rapid Acting، Short Acting، Intermediate Acting، Long Acting، و Mixed Insulins."],
+  ["بداية ومدى مفعول Rapid Acting Insulin في الكتاب؟", "Onset: 10–30 Min | Duration: 30–90 Min (عليه Flag مراجعة F-09)."],
+  ["أمثلة Rapid Acting Insulin في الكتاب؟", "glulisine (Apidra Pen) و Lispro (Humalog Pen)."],
+  ["بداية ومدى مفعول Short Acting Insulin في الكتاب؟", "Onset: 30–60 Min | Duration: 2–5 Hours."],
+  ["أمثلة Short Acting Insulin في الكتاب؟", "Actrapid (Vial)، Humulin R (Vial)، و Novorapid (Pen) — وعليه Flag مراجعة F-08."],
+  ["بداية ومدى مفعول Intermediate Acting Insulin في الكتاب؟", "Onset: 1.5–4 Hours | Duration: 12 Hours."],
+  ["أمثلة Intermediate Acting Insulin في الكتاب؟", "Humulin N (Vial) و Insulatard (Vial – Pen)."],
+  ["بداية ومدى مفعول Long Acting Insulin في الكتاب؟", "Onset: 1–5 Hours | Duration: 24 Hours."],
+  ["أمثلة Long Acting Insulin في الكتاب؟", "Glargine (Lantus Pen) و Detemir (Levemir Vial – Pen)."],
+  ["مكونات وأمثلة Mixed Insulins في الكتاب؟", "خليط من Short + Intermediate Acting: Novomix 30-70، Humalog Mix 25-75، و Mixtard 30-100 IU/Ml."],
+  ["أي نوع إنسولين يتاخد وريد (IV) في حالات الطوارئ بالرعاية؟", "Short Acting Regular Insulin (Actrapid / Humulin R)."],
+  ["هل ينفع نخلط Lantus أو Levemir في نفس السرنجة مع إنسولين تاني؟", "لا، ممنوع خلطهم نهائياً."],
+  ["إزاي نقلب الإنسولين العكر (Cloudy) زي Humulin N أو Mixtard؟", "ندحرجه بالراحة بين كفوف الإيد بدون رج عنيف (No shaking)."],
+  ["أخطر Red Flag مع الإنسولين؟", "هبوط السكر الحاد (Hypoglycemia < 70 mg/dL) ونقص البوتاسيوم (Hypokalemia) مع الوريدي."]
+];
+const QZ=[
+  {q:"كام نوع إنسولين مذكورين في الكتاب (ص 38)؟", o:["3 أنواع", "4 أنواع", "5 أنواع", "6 أنواع"], a:2, w:"الكتاب يقسم الإنسولين إلى 5 أنواع: Rapid، Short، Intermediate، Long، و Mixed.", c:""},
+  {q:"أي من التالي مثال على Rapid Acting Insulin في الكتاب؟", o:["Actrapid", "Apidra (glulisine)", "Humulin N", "Lantus"], a:1, w:"أمثلة Rapid Acting في الكتاب هي Apidra (glulisine) و Humalog (Lispro).", c:""},
+  {q:"الـ Onset و الـ Duration للـ Intermediate Acting Insulin (Humulin N / Insulatard) في الكتاب:", o:["10-30 Min / 30-90 Min", "30-60 Min / 2-5 Hours", "1.5-4 Hours / 12 Hours", "1-5 Hours / 24 Hours"], a:2, w:"الـ Intermediate Acting يبدأ خلال 1.5–4 ساعات ويستمر 12 ساعة.", c:""},
+  {q:"أي من التالي Long Acting Insulin يستمر مفعوله 24 ساعة؟", o:["Mixtard 30", "Lantus (Glargine) و Levemir (Detemir)", "Novomix 30-70", "Humulin R"], a:1, w:"Lantus و Levemir هما أمثلة الـ Long Acting Insulin ومدتهما 24 ساعة.", c:""},
+  {q:"مريض DKA في الرعاية المركزة مطلوب له محلول إنسولين وريدي على Syringe Pump. أي نوع نسحب منه؟", o:["Lantus", "Mixtard 30", "Actrapid أو Humulin R (Short Acting)", "Humulin N"], a:2, w:"النوع الأساسي الذي يُعطى وريدياً هو Short Acting Regular Insulin (Actrapid / Humulin R).", c:"مريض DKA في الـ ICU يحتاج Insulin IV Infusion."},
+  {q:"مريض بياخد جرعة الصبح من Insulatard (عكر). إزاي تجهز الفايل قبل السحب؟", o:["ترجه بعنف عشان يدوب", "تدحرجه بالراحة بين كفوف إيدك بدون رج عنيف", "تحله بماء مقطر", "تسحبه بسلنجة 3 سم عادية"], a:1, w:"الإنسولين العكر يتدحرج بلطف بين الكفين فقط بدون رج عنيف، ويتسحب بسرنجة إنسولين.", c:"مريض سكري على Insulatard SC."},
+  {q:"مريض أخد جرعة Rapid Acting (Apidra) وبعدها مرضيش ياكل، وبعد ساعة بدأ يعرق عرق بارد وعنده رعشة وتوهان. ده يشير لإيه؟", o:["ارتفاع السكر", "هبوط السكر الحاد (Hypoglycemia) ويستوجب قياس سكر وتدخل فوري", "تأثير طبيعي للدواء", "حساسية من القلم"], a:1, w:"العرق البارد والرعشة والتوهان علامات Hypoglycemia (Red Flag) تستدعي قياس السكر والتدخل فوراً.", c:"مريض أخذ Apidra ولم يتناول وجبته."},
+  {q:"أثناء متابعة مريض ماشي على Regular Insulin وريدي في الـ ICU، إيه التحليل المهم اللي لازم تراقبه مع السكر عشان تتجنب اضطراب ضربات القلب؟", o:["البولينا", "البوتاسيوم (Serum Potassium)", "الهيموجلوبين", "الكالسيوم فقط"], a:1, w:"الإنسولين الوريدي يدخل البوتاسيوم للخلايا وقد يسبب Hypokalemia.", c:"مريض على Insulin IV Infusion في الرعاية."},
+  {q:"أي من التالي ينتمي للـ Mixed Insulins في الكتاب؟", o:["Humalog Mix 25-75", "Apidra", "Levemir", "Humulin R"], a:0, w:"أمثلة Mixed Insulins في الكتاب: Novomix 30-70، Humalog Mix 25-75، و Mixtard 30-100.", c:""},
+  {q:"درجة حفظ عبوات الإنسولين المقفولة قبل الاستخدام هي:", o:["في الفريزر تحت الصفر", "في التلاجة (2 إلى 8 درجات مئوية) بدون تجميد", "في الشمس", "على الدفاية"], a:1, w:"الإنسولين من أدوية الثلاجة (2–8°C) وممنوع تجميده تماماً.", c:""}
+];
+</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

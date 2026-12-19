@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE INTENSIVIST | أدوية السيولة (Anticoagulants &amp; Thrombolytics)</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<div class="bknav">
+  <div class="lks">
+    <a class="lk" href="../../index.html">📖 فهرس الكتاب</a>
+    <a class="lk" href="../../ch2.html">الفصل الثاني: الأدوية</a>
+  </div>
+</div>
+<button class="tg" id="tg"></button>
+
+<div class="w">
+  <h1>
+    <span class="t1">THE INTENSIVIST</span>
+    <span class="t2">الفصل الثاني: الأدوية — أدوية الثلاجة</span>
+    <span class="t3 en">(Refrigerator Drugs: Blood Thinners · p. 36–37)</span>
+  </h1>
+  <div class="sub">أدوية السيولة: مضادات التجلط ومذيبات الجلطات</div>
+
+  <div class="prog">
+    <div class="row"><span id="pgSec"></span><span id="pgFc"></span><span id="pgQz"></span></div>
+    <div class="bar"><i id="pgBar"></i></div>
+  </div>
+
+  <div class="srch">
+    <input id="srch" type="search" placeholder="ابحث في أدوية السيولة: Heparin، Clexan، Streptase، Alteplase...">
+    <span id="srchN"></span>
+  </div>
+
+  <div class="tabs">
+    <button class="on" data-t="exp">الشرح</button>
+    <button data-t="fl">الكروت</button>
+    <button data-t="qz">الكويز</button>
+    <button data-t="ms">دفتر الغلطات</button>
+  </div>
+
+  <!-- 1) الشرح الكامل -->
+  <div class="mo on" id="exp">
+    <div id="home">
+      <div class="idxwrap"><a class="idxlink" href="../../ch2.html">فهرس الفصل الثاني</a></div>
+      <div class="hg">
+        <h2 class="hgt">أقسام الموضوع (ص 36–37)</h2>
+        <div class="tiles">
+          <button class="tile intro" data-i="0" data-ico="vial">
+            <span class="tn">مقدمة: يعني إيه أدوية سيولة؟</span>
+            <span class="ts">الفرق بين المنع والإذابة + حفظ الثلاجة</span>
+          </button>
+          <button class="tile" data-i="1" data-ico="syr">
+            <span class="tn">(1) Anticoagulant Drugs</span>
+            <span class="ts">مضادات التجلط: الهيبارين ومشتقاته (ص 36)</span>
+          </button>
+          <button class="tile" data-i="2" data-ico="drop">
+            <span class="tn">(2) Thrombolytic Drugs</span>
+            <span class="ts">مذيبات الجلطات: Streptokinase &amp; Alteplase (ص 37)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- قسم 0: مقدمة للمبتدئ -->
+    <div class="card" id="c0">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">مقدمة أساسية</span>
+        <span class="en">Overview &amp; Storage</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">يعني إيه أدوية السيولة؟ (للمبتدئ من الصفر)</div>
+        <p class="ab">في الرعاية المركزة (<span class="en">ICU</span>)، لما نقول "دواء سيولة" لازم نفرق فوراً بين حاجتين مختلفتين تماماً في الشغل والهدف:</p>
+        <h3>1. مضادات التجلط (<span class="en">Anticoagulant Drugs</span>)</h3>
+        <p class="ab">دي أدوية <b>بتمنع تكوين جلطة جديدة</b> (أو بتمنع جلطة موجودة إنها تكبر). يعني بتشتغل كـ <b>وقاية (<span class="en">Prophylaxis</span>)</b> أو تحكم في التجلط، لكنها مش بتدوب جلطة اتكونت خلاص.</p>
+        <h3>2. مذيبات الجلطات (<span class="en">Thrombolytic Drugs</span>)</h3>
+        <p class="ab">دي أدوية طوارئ قوية جداً <b>بتدوب جلطة متكونة بالفعل</b> وسادة شريان أو وريد مهم (زي جلطة القلب أو المخ أو الرئة).</p>
+        <h3>ليه موجودين تحت عنوان أدوية الثلاجة (<span class="en">Refrigerator Drugs</span>)؟</h3>
+        <p class="ab">الأدوية دي حساسة للحرارة، ولازم تتحفظ في التلاجة (عادة من <span class="en">2°C</span> إلى <span class="en">8°C</span>) بعيد عن الفريزر تماماً، لأن التجميد بيكسر المادة الفعالة ويبوظ الدواء.</p>
+      </div>
+    </div>
+
+    <!-- قسم 1: Anticoagulant Drugs (p. 36) -->
+    <div class="card" id="c1">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">ص 36 من الكتاب</span>
+        <span class="en">(1) Anticoagulant Drugs</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">مضادات التجلط — كلام الكتاب والشرح العملي</div>
+        <p class="ab">ودي أدوية <b>بتمنع تكوين الجلطات</b> وبنعطيها دايماً للأشخاص الأكثر عرضة لحدوث الجلطات زي الحوامل ومرضى القلب، بمعنى تاني بنستعملها <span class="en">as a Prophylaxis</span> (كوقاية من الجلطات). ودي بتشمل <b>الهيبارين ومشتقاته</b>.</p>
+
+        <h3>بيشتغل إزاي؟ (للمبتدئ)</h3>
+        <p class="ab">الجسم فيه عوامل بتساعد الدم يتجلط لما يحصل جرح. الهيبارين ومشتقاته بينشطوا مادة طبيعية في الدم اسمها <span class="en">Antithrombin III</span>، فبيوقفوا شلال التجلط ويمنعوا الدم إنه يعمل جلطات جوه الأوعية الدموية.</p>
+
+        <h3>مميزاتها وطريقة الإعطاء (حسب الكتاب)</h3>
+        <p class="ab">الكتاب يذكر إن مميزاتها: <span class="en">Fast Onset and Longer Duration</span> (تأثير سريع ومدة عمل أطول). وبنعطيها <b>تحت الجلد (<span class="en">Subcutaneous</span>)</b>، وأفضل مكان للإعطاء هو <b>حوالين السرة</b>.</p>
+
+        <figure class="fig" aria-label="أماكن الحقن حوالين السرة">
+          <svg viewBox="0 0 360 180" width="100%" style="background:var(--card2);border:1px solid var(--line);border-radius:12px">
+            <text x="180" y="22" text-anchor="middle" fill="var(--gold)" font-size="13" font-weight="700">أماكن حقن تحت الجلد حوالين السرة (2–5 سم)</text>
+            <ellipse cx="180" cy="100" rx="115" ry="58" fill="none" stroke="var(--line)" stroke-width="2" stroke-dasharray="5 4"/>
+            <circle cx="180" cy="100" r="18" fill="rgba(229,72,77,.16)" stroke="var(--bad)" stroke-width="1.8"/>
+            <circle cx="180" cy="100" r="4" fill="var(--bad)"/>
+            <text x="180" y="130" text-anchor="middle" fill="var(--bad)" font-size="10.5">ممنوع داخل السرة</text>
+            <circle cx="115" cy="90" r="7" fill="var(--ok)"/>
+            <circle cx="128" cy="115" r="7" fill="var(--ok)"/>
+            <circle cx="245" cy="90" r="7" fill="var(--ok)"/>
+            <circle cx="232" cy="115" r="7" fill="var(--ok)"/>
+            <text x="95" y="75" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">يمين / يسار</text>
+            <text x="265" y="75" text-anchor="middle" fill="var(--ok)" font-size="11" font-weight="700">بدّل المكان كل مرة</text>
+            <text x="180" y="170" text-anchor="middle" fill="var(--mut)" font-size="10.5">نقاط خضراء = أماكن آمنة على بُعد 2–5 سم من السرة</text>
+          </svg>
+        </figure>
+
+        <h3>أمثلة الهيبارين (<span class="en">Heparin Examples</span>)</h3>
+        <div class="druggrid">
+          <figure class="drugpic"><img src="img/heparin.jpg" alt="Heparin 5000 IU Vial" loading="lazy"><figcaption>Heparin 5000 IU/ml Vial</figcaption></figure>
+          <figure class="drugpic"><img src="img/clexane.jpg" alt="Clexane Prefilled Syringe" loading="lazy"><figcaption>Clexane (Enoxaparin) Syringe</figcaption></figure>
+        </div>
+        <div class="tblwrap">
+          <table class="dtbl">
+            <thead><tr><th>الاسم في الكتاب</th><th>التركيز / الشكل المذكور</th><th>طريقة الإعطاء</th></tr></thead>
+            <tbody>
+              <tr><td class="en">Cal Heparin</td><td class="en">5000 I.U. Anticoagulant (5 Ampoules)</td><td class="en">S.C. or IV Infusion Drip</td></tr>
+              <tr><td class="en">Heparin Sodium</td><td>أمبولات / فيال هيبارين صوديوم</td><td class="en">SC / IV</td></tr>
+              <tr><td class="en">Heparin Lithium</td><td>مذكور في الكتاب ضمن أمثلة الهيبارين</td><td>راجع التنبيه بالأسفل</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="flagbox">
+          <div class="flgh">⚑ تنبيه للمراجعة (Flag F-07 — قيد قرار محمد):</div>
+          <p>الكتاب ذكر <span class="en">Heparin Lithium</span> ضمن أمثلة الهيبارين الدوائية، لكن عملياً في الرعاية والمعامل <span class="en">Lithium Heparin</span> معروف كمادة مانعة للتجلط داخل أنابيب سحب عينات الدم المعملية (الأنبوبة الخضراء) ومش دواء بيتحقن للمريض. احتفظنا بنص الكتاب زي ما هو لحين قرار محمد.</p>
+        </div>
+
+        <h3>أمثلة مشتقات الهيبارين (<span class="en">Heparin Derivatives Examples</span>)</h3>
+        <p class="ab">دي حقن جاهزة معبأة مسبقاً (<span class="en">Pre-filled Syringes</span>) منخفضة الوزن الجزيئي (<span class="en">LMWH</span>) أو شبيهاتها، بتتاخد تحت الجلد بجرعات محددة:</p>
+        <div class="tblwrap">
+          <table class="dtbl">
+            <thead><tr><th>الاسم التجاري (كما في الكتاب)</th><th>المادة الفعالة (كما في الكتاب)</th><th>التركيزات المذكورة</th></tr></thead>
+            <tbody>
+              <tr><td class="en">Clexan</td><td class="en">Enoxaparine</td><td class="en">20, 40, 60, 80</td></tr>
+              <tr><td class="en">Arixtra</td><td class="en">Foundaparinux</td><td class="en">2.5 – 7.5</td></tr>
+              <tr><td class="en">Innohip</td><td class="en">Tinazaparine</td><td class="en">4500, 10000, 14000, 18000</td></tr>
+              <tr><td class="en">Fraxiparine</td><td class="en">Nadroparine</td><td class="en">0.3 – 0.6 Ml</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>التحضير والجرعة وسرعة الحقن</h3>
+        <p class="ab">• الحقن الجاهزة (<span class="en">Clexan, Arixtra, Innohip, Fraxiparine</span>) لا تحتاج تحضير ولا تخفيف؛ بتتحقن ببطء تحت الجلد (<span class="en">SC</span>) حوالين السرة على بُعد 2–5 سم من السرة (مع تبديل الجهة يمين وشمال كل مرة).<br>• ممنوع تفرّغ فقاعة الهواء الصغيرة الموجودة جوه السرنجة الجاهزة في حقن <span class="en">LMWH</span> لأنها مصممة تدفع آخر نقطة من الدواء وتقفل المسار تحت الجلد فتقلل الكدمات.<br>• <span class="en">Cal Heparin / Heparin Sodium</span> لو هيمشي وريد (<span class="en">IV Infusion</span>) بيتحضر على <span class="en">Infusion Pump</span> أو <span class="en">Syringe Pump</span> بالجرعة والمعدل اللي يحدده الطبيب بدقة شديدة.</p>
+      </div>
+
+      <details class="nurse warn" open>
+        <summary>الاحتياطات والـ Red Flags — مضادات التجلط</summary>
+        <h4>ممنوعات وأخطاء قاتلة</h4>
+        <ul>
+          <li><b>ممنوع الحقن العضلي (<span class="en">IM</span>):</b> بيعمل ورم دموي (<span class="en">Hematoma</span>) شديد ومؤلم جداً.</li>
+          <li><b>ممنوع التدليك (<span class="en">No Massage</span>):</b> بعد حقنة تحت الجلد متدعكش المكان أبداً عشان متعملش نزيف وكدمات تحت الجلد.</li>
+          <li><b>الحقن الوريدي بالخطأ:</b> حقن <span class="en">Clexan</span> أو <span class="en">Fraxiparine</span> في الوريد بدون أمر طبي مباشر خطأ خطير.</li>
+        </ul>
+        <h4 class="w">علامات الخطر (Red Flags) — بلغ الدكتور فوراً لو شوفت:</h4>
+        <ul>
+          <li>أي علامة نزيف: نزيف من اللثة أو الأنف، دم في البول (<span class="en">Hematuria</span>)، أو براز أسود زي القطران (<span class="en">Melena</span>).</li>
+          <li>كدمات كبيرة منتشرة بسرعة أو نزيف مستمر من مكان الكانيولا.</li>
+          <li>انخفاض مفاجئ في الصفائح الدموية (<span class="en">Thrombocytopenia / HIT</span>) أو ارتفاع شديد في الـ <span class="en">aPTT</span> مع الهيبارين.</li>
+        </ul>
+      </details>
+    </div>
+
+    <!-- قسم 2: Thrombolytic Drugs (p. 37) -->
+    <div class="card" id="c2">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">ص 37 من الكتاب</span>
+        <span class="en">(2) Thrombolytic Drugs</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">مذيبات الجلطات — كلام الكتاب والشرح العملي</div>
+        <p class="ab">ودي أدوية <b>بتدوب الجلطات (بتدوب جلطة متكونة بالفعل)</b>. بتتحقن <b>وريد (<span class="en">IV</span>)</b> وموجودة في مادتين فعالتين أساسيتين.</p>
+
+        <h3>بيشتغل إزاي؟ (للمبتدئ)</h3>
+        <p class="ab">الجلطة بتتكون من شبكة خيوط بروتين اسمها <span class="en">Fibrin</span>. مذيبات الجلطات بتحوّل مادة في الدم اسمها <span class="en">Plasminogen</span> إلى <span class="en">Plasmin</span>، والـ <span class="en">Plasmin</span> ده بيشتغل زي المقص اللي بيكسر شبكة الـ <span class="en">Fibrin</span> ويدوب الجلطة ويفتح الوعاء الدموي تاني.</p>
+
+        <h3>الحالات اللي بنستعملها فيها (من الكتاب)</h3>
+        <p class="ab">• <span class="en">Pulmonary Embolism (PE)</span>: جلطة في الشريان الرئوي.<br>• <span class="en">Myocardial Infarction (MI)</span>: جلطة الشريان التاجي (ذبحة قلبية حادة).<br>• <span class="en">Ischemic Stroke</span>: جلطة في شريان بالمخ (سكتة دماغية إقفارية).<br>• <span class="en">Deep Venous Thrombosis (DVT)</span>: جلطة الأوردة العميقة (غالباً في الساق).</p>
+
+        <h3>المادتين الفعالتين والأمثلة (من الكتاب)</h3>
+        <div class="tblwrap">
+          <table class="dtbl">
+            <thead><tr><th>المادة الفعالة</th><th>الأمثلة في الكتاب</th><th>التركيز المذكور</th><th>طريقة الإعطاء</th></tr></thead>
+            <tbody>
+              <tr><td class="en">Streptokinase</td><td class="en">Sedonase · Streptase</td><td class="en">750,000 – 1,500,000 IU</td><td class="en">IV Infusion</td></tr>
+              <tr><td class="en">Alteplase</td><td class="en">TPA (Alteplase Activase)</td><td>فيال + ماء مخصص للحقن</td><td class="en">IV (Bolus / Infusion)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>التحضير والتخفيف وسرعة الحقن (قاعدة ذهبية من الكتاب)</h3>
+        <p class="ab">الكتاب يشدد في تنبيه مهم جداً: وأنت بتحل الأدوية دي <b>ممنوع إنك تعمل <span class="en">Shaking</span> (ترجها)</b> لأن كده أنت هتبوّظ الفيال، ودي أدوية غالية جداً خصوصاً الـ <span class="en">Alteplase</span>. الصح إنك تسحب الماء المخصص للحقن اللي جاي معاها، و<b>تنزله على جدار الفيال بالراحة</b> بدون ما تعمل <span class="en">Shaking</span> (ولو احتاجت مساعدة في الذوبان بتلف الفيال بين إيديك بحركة دائرية لطيفة جداً).<br>بعد الحل، الدواء بيتسحب ويتوصل على <span class="en">Infusion Pump</span> أو <span class="en">Syringe Pump</span> بسرعة الحقن الدقيقة اللي كاتبها الطبيب (لأن السرعة بتختلف حسب الحالة: <span class="en">MI</span> غير <span class="en">PE</span> غير <span class="en">Stroke</span>).</p>
+
+        <figure class="fig" aria-label="طريقة حل مذيبات الجلطات">
+          <svg viewBox="0 0 360 155" width="100%" style="background:var(--card2);border:1px solid var(--line);border-radius:12px">
+            <rect x="12" y="14" width="160" height="126" rx="10" fill="rgba(229,72,77,.1)" stroke="var(--bad)" stroke-width="1.5"/>
+            <text x="92" y="36" text-anchor="middle" fill="var(--bad)" font-size="13" font-weight="700">✖ ممنوع Shaking</text>
+            <rect x="74" y="54" width="36" height="52" rx="5" fill="none" stroke="var(--bad)" stroke-width="2" transform="rotate(-12 92 80)"/>
+            <path d="M52 72 Q46 82 52 92 M132 72 Q138 82 132 92" fill="none" stroke="var(--bad)" stroke-width="2" stroke-linecap="round"/>
+            <text x="92" y="128" text-anchor="middle" fill="var(--txt)" font-size="11">الرج بيكسر المادة الفعالة</text>
+
+            <rect x="188" y="14" width="160" height="126" rx="10" fill="rgba(63,191,127,.1)" stroke="var(--ok)" stroke-width="1.5"/>
+            <text x="268" y="36" text-anchor="middle" fill="var(--ok)" font-size="13" font-weight="700">✔ الصح: على الجدار</text>
+            <rect x="250" y="56" width="36" height="50" rx="5" fill="none" stroke="var(--ok)" stroke-width="2"/>
+            <path d="M276 46 L276 74" stroke="var(--gold)" stroke-width="2.5" stroke-linecap="round"/>
+            <circle cx="276" cy="80" r="2.5" fill="var(--gold)"/>
+            <text x="268" y="128" text-anchor="middle" fill="var(--txt)" font-size="11">نزل الماء على جدار الفيال بالراحة</text>
+          </svg>
+        </figure>
+      </div>
+
+      <details class="nurse warn" open>
+        <summary>الاحتياطات والـ Red Flags — مذيبات الجلطات</summary>
+        <h4>احتياطات قبل وأثناء الإعطاء</h4>
+        <ul>
+          <li><b>تأكد من عدم وجود موانع (<span class="en">Contraindications</span>):</b> مثل نزيف نشط، جلطة نزيفية في المخ، عملية جراحية أو إصابة رأس حديثة، أو ضغط دم مرتفع جداً غير متحكم فيه.</li>
+          <li><b>تحضير كانيولا منفصلة:</b> يفضّل تخصيص لاين وريدي مستقل للدواء، وتقليل أي شكشكات أو سحب عينات غير ضرورية أثناء التسريب.</li>
+          <li><b>حساسية الـ <span class="en">Streptokinase</span>:</b> ممكن يسبب حساسية أو هبوط في الضغط لأن مصدره بكتيري، فراقب الضغط والحساسية باستمرار.</li>
+        </ul>
+        <h4 class="w">علامات الخطر (Red Flags) — أوقف التسريب وبلغ فوراً:</h4>
+        <ul>
+          <li><b>أي تغير مفاجئ في الوعي أو صداع شديد مفاجئ أو قيء:</b> ده ممكن يكون نزيف مخي (<span class="en">Intracranial Hemorrhage</span>).</li>
+          <li>هبوط حاد في ضغط الدم (<span class="en">Hypotension</span>) أو اضطراب نبضات القلب (<span class="en">Reperfusion Arrhythmias</span>).</li>
+          <li>نزيف شديد من الفم، الأنف، مكان القسطرة، أو في البول/البراز.</li>
+        </ul>
+      </details>
+    </div>
+  </div>
+
+    <div class="topicnav"><a href="../../ch2.html">← فهرس الفصل الثاني</a><a href="../insulin/index.html">الموضوع التالي: الإنسولين →</a></div>
+  </div>
+
+  <!-- 2) الكروت -->
+  <div class="mo" id="fl">
+    <div class="toolbar">
+      <button id="flRevOnly">كروت "راجعني" بس</button>
+      <button id="flShuf">خلط</button>
+      <button id="flReset">تصفير الكروت</button>
+    </div>
+    <div class="fc" id="fc"></div>
+    <div class="fctl">
+      <button class="know" id="flKnow">عرفتها</button>
+      <button class="rev" id="flRev">راجعني</button>
+    </div>
+    <div class="fctl">
+      <button id="flPrev">السابق</button>
+      <button id="flNext">التالي</button>
+    </div>
+    <div class="pg">
+      <span id="flPg"></span>
+      <div class="bar"><i id="flBar"></i></div>
+    </div>
+  </div>
+
+  <!-- 3) الكويز -->
+  <div class="mo" id="qz">
+    <div class="modes">
+      <button class="on" data-m="all">كل الأسئلة</button>
+      <button data-m="case">حالات ICU</button>
+      <button data-m="rand">10 عشوائي</button>
+      <button data-m="due">مراجعة الغلطات</button>
+    </div>
+    <div id="qbox"></div>
+    <div class="pg">
+      <span id="qPg"></span>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+  </div>
+
+  <!-- 4) دفتر الغلطات -->
+  <div class="mo" id="ms">
+    <div id="mlist"></div>
+  </div>
+</div>
+
+<script>
+const AUDIO={};
+const LS="intensivist_ch2_01_";
+const FC=[
+  ["الفرق الأساسي بين Anticoagulants و Thrombolytics؟", "الـ Anticoagulants بتمنع تكوين جلطات جديدة (وقاية)، أما الـ Thrombolytics بتدوب جلطة متكونة بالفعل."],
+  ["درجة حفظ أدوية الثلاجة؟", "في التلاجة من 2 إلى 8 درجات مئوية، وممنوع التجميد في الفريزر."],
+  ["أهم استخدام للـ Anticoagulants حسب الكتاب؟", "بتتاخد as a Prophylaxis للأشخاص الأكثر عرضة للجلطات زي الحوامل ومرضى القلب."],
+  ["مميزات مضادات التجلط وطريقة ومكان إعطائها في الكتاب؟", "Fast Onset and Longer Duration — بتتاخد Subcutaneous وأفضل مكان حوالين السرة."],
+  ["أمثلة الهيبارين في الكتاب؟", "Cal Heparin و Heparin Sodium (والكتاب ذكر أيضاً Heparin Lithium — عليه Flag مراجعة)."],
+  ["المادة الفعالة وتركيزات Clexan في الكتاب؟", "Enoxaparine — تركيزات 20, 40, 60, 80."],
+  ["المادة الفعالة وتركيزات Arixtra في الكتاب؟", "Foundaparinux — تركيزات 2.5 – 7.5."],
+  ["المادة الفعالة وتركيزات Innohip في الكتاب؟", "Tinazaparine — تركيزات 4500, 10000, 14000, 18000."],
+  ["المادة الفعالة وتركيزات Fraxiparine في الكتاب؟", "Nadroparine — تركيزات 0.3 – 0.6 Ml."],
+  ["هل نفرّغ فقاعة الهواء من سرنجة Clexan قبل الحقن؟", "لا، تترك كما هي لتدفع آخر نقطة دواء وتقلل الكدمات، وممنوع التدليك بعد الحقن."],
+  ["الحالات الـ 4 لاستعمال Thrombolytic Drugs في الكتاب؟", "Pulmonary Embolism، Myocardial Infarction، Ischemic Stroke، و Deep Venous Thrombosis (DVT)."],
+  ["أمثلة Streptokinase في الكتاب؟", "Sedonase و Streptase (750,000 – 1,500,000)."],
+  ["مثال Alteplase في الكتاب؟", "TPA (Alteplase Activase)."],
+  ["القاعدة الذهبية عند حل Streptase أو Alteplase؟", "ممنوع Shaking (الرج) تماماً؛ بنسحب الماء المخصص للحقن وننزله على جدار الفيال بالراحة."]
+];
+const QZ=[
+  {q:"إيه الفرق الرئيسي بين Anticoagulants و Thrombolytics؟", o:["الاتنين بيدوبوا الجلطات", "الأول بيمنع تكوين الجلطات والثاني بيدوب جلطة متكونة بالفعل", "الأول للوريد فقط والثاني تحت الجلد فقط", "مفيش فرق"], a:1, w:"مضادات التجلط تمنع التكوين (وقاية)، ومذيبات الجلطات تدوب الجلطة المتكونة.", c:""},
+  {q:"أفضل مكان لحقن مضادات التجلط تحت الجلد (Subcutaneous) حسب الكتاب؟", o:["عضلة الكتف", "حوالين السرة", "الوريد الطرفي", "عضلة الفخذ الأمامية"], a:1, w:"أفضل مكان للإعطاء تحت الجلد هو حوالين السرة مع تبديل الجهة.", c:""},
+  {q:"أي دواء من التالي مادته الفعالة Enoxaparine؟", o:["Arixtra", "Innohip", "Clexan", "Fraxiparine"], a:2, w:"Clexan مادته الفعالة Enoxaparine بتركيزات 20، 40، 60، 80.", c:""},
+  {q:"المادة الفعالة لدواء Innohip هي:", o:["Tinazaparine", "Foundaparinux", "Nadroparine", "Streptokinase"], a:0, w:"Innohip مادته الفعالة Tinazaparine.", c:""},
+  {q:"أي من التالي ينتمي لمذيبات الجلطات (Thrombolytics)؟", o:["Cal Heparin", "Arixtra", "Alteplase (TPA)", "Fraxiparine"], a:2, w:"Alteplase و Streptokinase هما المادتان الفعالتان لمذيبات الجلطات في الكتاب.", c:""},
+  {q:"مريض محجوز في الـ ICU وعنده Clexan 40 mg تحت الجلد. بعد ما حقنت الدواء حوالين السرة، إيه التصرف الصحيح؟", o:["تدليك المكان بقوة لتوزيع الدواء", "تفريغ فقاعة الهواء قبل الحقن", "عدم تدليك المكان لتجنب الكدمات والنزيف", "حقنها في العضل في المرة القادمة"], a:2, w:"ممنوع التدليك بعد حقن مضادات التجلط تحت الجلد عشان متعملش كدمات أو نزيف.", c:"مريض ICU يأخذ Clexan 40 mg SC يومياً."},
+  {q:"وأنت بتحضر فيال Alteplase (TPA) لمريض Ischemic Stroke، لقيت البودرة لسه مدابتش. تعمل إيه؟", o:["ترج الفيال بقوة (Shaking) عشان يدوب بسرعة", "تنزل الماء المخصص على جدار الفيال بالراحة بدون Shaking", "تحله في ماء عادي من الحنفية", "تحطه في الفريزر الأول"], a:1, w:"الكتاب يحذر: ممنوع Shaking لأنك هتبوظ الفيال؛ نزل الماء على جدار الفيال بالراحة.", c:"مريض طوارئ Ischemic Stroke محتاج TPA فوراً."},
+  {q:"أثناء تسريب Streptase لمريض جلطة رئوية (PE)، المريض اشتكى فجأة من صداع شديد جداً وحصل له قيء وتشوش في الوعي. أول تصرف؟", o:["تزود سرعة المحلول عشان الجلطة تدوب أسرع", "توقف التسريب فوراً وتبلغ الطبيب لاحتمال وجود نزيف مخي", "تديله مسكن وتكمل التسريب", "تدلك مكان الكانيولا"], a:1, w:"الصداع الشديد المفاجئ والقيء وتغير الوعي أثناء مذيب الجلطات Red Flag لاحتمال نزيف مخي.", c:"مريض PE على Streptase IV Infusion."},
+  {q:"تركيزات دواء Fraxiparine المذكورة في الكتاب هي:", o:["2.5 – 7.5", "0.3 – 0.6 Ml", "20, 40, 60, 80", "750,000 – 1,500,000"], a:1, w:"Fraxiparine (Nadroparine) مذكور في الكتاب بتركيزات 0.3 – 0.6 Ml.", c:""},
+  {q:"مريض بياخد Cal Heparin، لقيت إن البراز بتاعه بقى أسود زي القطران (Melena) ومعاه نزيف من اللثة. ده يعتبر:", o:["عرض طبيعي عادي", "Red Flag لعلامات نزيف ويستوجب إبلاغ الطبيب فوراً", "علامة إن الجرعة قليلة", "حساسية بسيطة"], a:1, w:"البراز الأسود ونزيف اللثة علامات نزيف (Red Flags) تستوجب إبلاغ الطبيب فوراً.", c:"مريض على Cal Heparin في الرعاية."}
+];
+</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>

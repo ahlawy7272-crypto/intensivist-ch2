@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE INTENSIVIST | عنوان الموضوع</title>
+<link rel="stylesheet" href="../../assets/fonts.css">
+<link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+<div class="bknav">
+  <div class="lks">
+    <a class="lk" href="../../index.html">📖 فهرس الكتاب</a>
+    <a class="lk" href="../../ch2.html">الفصل الثاني: الأدوية</a>
+  </div>
+</div>
+<button class="tg" id="tg"></button>
+
+<div class="w">
+  <h1>
+    <span class="t1">THE INTENSIVIST</span>
+    <span class="t2">الفصل الثاني: الأدوية</span>
+    <span class="t3 en">(Topic English Title)</span>
+  </h1>
+  <div class="sub">العنوان الفرعي بالعربي</div>
+
+  <div class="prog">
+    <div class="row"><span id="pgSec"></span><span id="pgFc"></span><span id="pgQz"></span></div>
+    <div class="bar"><i id="pgBar"></i></div>
+  </div>
+
+  <div class="srch">
+    <input id="srch" type="search" placeholder="ابحث في الموضوع...">
+    <span id="srchN"></span>
+  </div>
+
+  <div class="tabs">
+    <button class="on" data-t="exp">الشرح</button>
+    <button data-t="fl">الكروت</button>
+    <button data-t="qz">الكويز</button>
+    <button data-t="ms">دفتر الغلطات</button>
+  </div>
+
+  <!-- 1) الشرح الكامل -->
+  <div class="mo on" id="exp">
+    <div id="home">
+      <div class="idxwrap"><a class="idxlink" href="../../ch2.html">فهرس الفصل</a></div>
+      <div class="hg">
+        <h2 class="hgt">أقسام الموضوع</h2>
+        <div class="tiles">
+          <button class="tile intro" data-i="0" data-ico="vial">
+            <span class="tn">نظرة عامة / مقدمة</span>
+            <span class="ts">من الكتاب</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card" id="c0">
+      <button class="hmbtn" onclick="goHome()">← كل الأقسام</button>
+      <div class="ch">
+        <span class="bg">مقدمة</span>
+        <span class="en">Overview</span>
+      </div>
+      <div class="bgs">
+        <div class="bgh">الشرح من الكتاب</div>
+        <p class="ab">يُملأ المحتوى من صور صفحات الكتاب فقط.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2) الكروت -->
+  <div class="mo" id="fl">
+    <div class="toolbar">
+      <button id="flRevOnly">كروت "راجعني" بس</button>
+      <button id="flShuf">خلط</button>
+      <button id="flReset">تصفير الكروت</button>
+    </div>
+    <div class="fc" id="fc"></div>
+    <div class="fctl">
+      <button class="know" id="flKnow">عرفتها</button>
+      <button class="rev" id="flRev">راجعني</button>
+    </div>
+    <div class="fctl">
+      <button id="flPrev">السابق</button>
+      <button id="flNext">التالي</button>
+    </div>
+    <div class="pg">
+      <span id="flPg"></span>
+      <div class="bar"><i id="flBar"></i></div>
+    </div>
+  </div>
+
+  <!-- 3) الكويز -->
+  <div class="mo" id="qz">
+    <div class="modes">
+      <button class="on" data-m="all">كل الأسئلة</button>
+      <button data-m="case">حالات ICU</button>
+      <button data-m="rand">10 عشوائي</button>
+      <button data-m="due">مراجعة الغلطات</button>
+    </div>
+    <div id="qbox"></div>
+    <div class="pg">
+      <span id="qPg"></span>
+      <div class="bar"><i id="qBar"></i></div>
+    </div>
+  </div>
+
+  <!-- 4) دفتر الغلطات -->
+  <div class="mo" id="ms">
+    <div id="mlist"></div>
+  </div>
+</div>
+
+<script>
+const AUDIO={};
+const LS="intensivist_template_";
+const FC=[
+  ["سؤال كارت تجريبي؟", "إجابة الكارت التجريبي"]
+];
+const QZ=[
+  {q:"سؤال تجريبي؟", o:["اختيار 1", "اختيار 2"], a:0, w:"سبب الاختيار الصحيح", c:""}
+];
+</script>
+<script src="../../assets/app.js"></script>
+</body>
+</html>
